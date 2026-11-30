@@ -1,5 +1,11 @@
 # @strapi/icons
 
+## 2.5.0
+
+### Patch Changes
+
+- [#2111](https://github.com/strapi/design-system/pull/2111) [`473b4dd`](https://github.com/strapi/design-system/commit/473b4dd0368469a570aa610d83b74deca15d2665) Thanks [@valfur03](https://github.com/valfur03)! - fix: flip the regular `KeyIcon` horizontally
+
 ## 2.4.0
 
 ### Minor Changes
