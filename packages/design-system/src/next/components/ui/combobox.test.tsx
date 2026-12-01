@@ -134,6 +134,38 @@ describe('Combobox', () => {
     expect(screen.queryByRole('button', { name: 'Remove Apple' })).not.toBeInTheDocument();
   });
 
+  it('closes an open list on Escape and keeps the chips', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
+    await screen.findByRole('listbox');
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument();
+  });
+
+  it('keeps the chips on Escape when the list is closed and lets the key reach the parent', async () => {
+    const onValueChange = jest.fn();
+    const onParentKeyDown = jest.fn();
+    const { user } = render(
+      <div role="presentation" onKeyDown={(event) => onParentKeyDown(event.key)}>
+        <MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />
+      </div>,
+    );
+
+    await user.tab();
+    expect(screen.getByRole('combobox', { name: 'Fruits' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove Cherry' })).toBeInTheDocument();
+    expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
+  });
+
   it('removes the last chip on Backspace in the empty input', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);

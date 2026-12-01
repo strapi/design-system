@@ -229,11 +229,18 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
 );
 
 const ComboboxChipsInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input.Props>(
-  ({ className, ...props }, ref) => {
+  ({ className, onKeyDown, ...props }, ref) => {
     return (
       <ComboboxPrimitive.Input
         ref={ref}
         data-slot="combobox-chips-input"
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          // Base UI clears every chip on Escape when the list is closed. Skip it, so the key reaches the parent
+          if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') {
+            event.preventBaseUIHandler();
+          }
+        }}
         className={cn(
           // The chips box shows the focus. Only `!` beats the global `:focus-visible` outline of the old DS
           'h-7 min-w-16 flex-1 border-0 bg-transparent px-1.5 outline-none!',
