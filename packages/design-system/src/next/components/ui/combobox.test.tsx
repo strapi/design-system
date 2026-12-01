@@ -199,6 +199,19 @@ describe('Combobox', () => {
     expect(remove).toHaveClass('shrink-0');
   });
 
+  it('shows one focus ring on a focused chip', async () => {
+    const { user } = render(<MultipleExample defaultValue={['Apple']} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
+    await user.keyboard('{Escape}{ArrowLeft}');
+
+    const chip = document.querySelector('[data-slot="combobox-chip"]');
+
+    expect(chip).toHaveFocus();
+    // Only `!` beats the global `:focus-visible` outline of the old DS, as on the inputs
+    expect(chip).toHaveClass('outline-none!');
+  });
+
   it('requires a remove label on every chip', () => {
     // @ts-expect-error The remove button is always there and shows only an icon
     const noLabel: React.ComponentProps<typeof ComboboxChip> = {};
