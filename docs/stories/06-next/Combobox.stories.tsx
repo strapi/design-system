@@ -22,6 +22,7 @@ const FRUITS = [
   'Banana',
   'Blueberry',
   'Cherry',
+  'Dragon fruit from the night market, picked ripe and sold the same morning',
   'Grape',
   'Kiwi',
   'Lemon',
@@ -76,7 +77,10 @@ export const Base = {
 export const Multiple = {
   name: 'multiple',
   render: function Render() {
-    const [value, setValue] = useState<string[]>(['Apple', 'Cherry']);
+    const [value, setValue] = useState<string[]>([
+      'Apple',
+      'Dragon fruit from the night market, picked ripe and sold the same morning',
+    ]);
 
     return (
       <Combobox items={FRUITS} multiple value={value} onValueChange={setValue}>

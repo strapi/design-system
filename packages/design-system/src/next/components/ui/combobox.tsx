@@ -206,17 +206,17 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
         ref={ref}
         data-slot="combobox-chip"
         className={cn(
-          'flex h-7 items-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground outline-none',
+          'flex h-7 max-w-full items-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground outline-none',
           'focus-visible:ring-2 focus-visible:ring-ring data-disabled:opacity-50',
           className,
         )}
         {...props}
       >
-        {children}
+        <span className="min-w-0 truncate">{children}</span>
         <ComboboxPrimitive.ChipRemove
           aria-label={removeLabel}
           data-slot="combobox-chip-remove"
-          className="flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
+          className="flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
         >
           <XIcon className="size-3" />
         </ComboboxPrimitive.ChipRemove>

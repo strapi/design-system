@@ -179,6 +179,26 @@ describe('Combobox', () => {
     expect(screen.getByRole('group')).toContainElement(screen.getByRole('combobox', { name: 'Fruits' }));
   });
 
+  it('keeps a chip with a long label inside the field', () => {
+    const label = 'A very long fruit name that is wider than the field';
+
+    render(
+      <Combobox items={[label]} multiple defaultValue={[label]}>
+        <ComboboxChips>
+          <ComboboxChip removeLabel={`Remove ${label}`}>{label}</ComboboxChip>
+          <ComboboxChipsInput aria-label="Fruits" />
+        </ComboboxChips>
+      </Combobox>,
+    );
+
+    const remove = screen.getByRole('button', { name: `Remove ${label}` });
+
+    // jsdom computes no layout, so check the classes that keep the chip in the field
+    expect(document.querySelector('[data-slot="combobox-chip"]')).toHaveClass('max-w-full');
+    expect(screen.getByText(label)).toHaveClass('truncate');
+    expect(remove).toHaveClass('shrink-0');
+  });
+
   it('requires a remove label on every chip', () => {
     // @ts-expect-error The remove button is always there and shows only an icon
     const noLabel: React.ComponentProps<typeof ComboboxChip> = {};
