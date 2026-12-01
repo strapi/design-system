@@ -166,6 +166,19 @@ describe('Combobox', () => {
     expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
   });
 
+  it('keeps the input group that anchors the popup to the chips box', () => {
+    render(
+      <Combobox items={FRUITS} multiple defaultValue={[]}>
+        {/* @ts-expect-error The chips box renders the input group, so callers cannot replace it */}
+        <ComboboxChips render={<div />}>
+          <ComboboxChipsInput aria-label="Fruits" />
+        </ComboboxChips>
+      </Combobox>,
+    );
+
+    expect(screen.getByRole('group')).toContainElement(screen.getByRole('combobox', { name: 'Fruits' }));
+  });
+
   it('removes the last chip on Backspace in the empty input', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
