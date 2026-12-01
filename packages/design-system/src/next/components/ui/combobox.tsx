@@ -181,16 +181,16 @@ const ComboboxItemIndicator = React.forwardRef<HTMLSpanElement, ComboboxPrimitiv
   },
 );
 
-const ComboboxChips = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Chips.Props>(
+const ComboboxChips = React.forwardRef<HTMLDivElement, Omit<ComboboxPrimitive.Chips.Props, 'render'>>(
   ({ className, ...props }, ref) => {
     return (
       <ComboboxPrimitive.Chips
         ref={ref}
-        // The input group is the default anchor of the popup, so the popup aligns with the chips box
-        render={<ComboboxPrimitive.InputGroup />}
         data-slot="combobox-chips"
         className={cn(inputGroupClassName, 'flex-wrap gap-1.5 px-1.5 py-1.5', className)}
         {...props}
+        // The input group is the default anchor of the popup, so the popup aligns with the chips box
+        render={<ComboboxPrimitive.InputGroup />}
       />
     );
   },
