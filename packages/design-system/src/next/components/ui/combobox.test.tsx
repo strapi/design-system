@@ -259,6 +259,13 @@ describe('Combobox', () => {
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
   });
 
+  it('shows the focus of the input group in forced colors', () => {
+    render(<Example />);
+
+    // Forced colors drop the ring shadow, and the inputs have no border or outline
+    expect(screen.getByRole('group')).toHaveClass('forced-colors:focus-within:outline-2');
+  });
+
   it('adds no space for the empty text when items match', async () => {
     const { user } = render(<Example />);
 
