@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as AvatarStories from './Avatar.stories';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A picture of a person, built on the Base UI `Avatar`. It shows a fallback, such as initials, until the image loads or when it does not load.
+
+## Imports
+
+```js
+import { Avatar, AvatarFallback, AvatarImage } from '@strapi/design-system/next';
+```
+
+## Usage
+
+<Canvas of={AvatarStories.Base} />
+
+## Fallback
+
+`size` sets the size of the Avatar.
+
+<Canvas of={AvatarStories.Fallback} />
+
+## With a badge
+
+`AvatarBadge` puts a dot at the bottom right, for example to show a status.
+
+<Canvas of={AvatarStories.WithBadge} />
+
+## Group
+
+`AvatarGroup` stacks the Avatars. `AvatarGroupCount` shows the number of the other Avatars.
+
+<Canvas of={AvatarStories.Group} />
+
+## Props
+
+<ArgTypes of={AvatarStories} />
