@@ -19,6 +19,8 @@ const Combobox = ComboboxPrimitive.Root;
 const inputGroupClassName = cn(
   'flex min-h-10 w-full items-center gap-0.5 rounded-md border border-border bg-background pr-2 text-sm',
   'focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
+  // Forced colors drop the ring shadow, and the inputs have no border or outline
+  'forced-colors:focus-within:outline-2',
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',
 );
 
