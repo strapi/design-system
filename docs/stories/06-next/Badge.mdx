@@ -1,0 +1,31 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label, such as a status or a count, built on the Base UI `useRender` hook.
+
+## Imports
+
+```js
+import { Badge } from '@strapi/design-system/next';
+```
+
+## Usage
+
+`variant` sets the look of the Badge.
+
+<Canvas of={BadgeStories.Variants} />
+
+## As a link
+
+Give an element to `render` to render the Badge as that element. The hover style of a variant applies only to a link.
+
+<Canvas of={BadgeStories.AsLink} />
+
+## Props
+
+<ArgTypes of={BadgeStories} />
