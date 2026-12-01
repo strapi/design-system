@@ -10,6 +10,8 @@ import { cn } from 'cn';
  *   (`showTrigger`, `showClear`) on its `input-group` registry item
  * - ComboboxItemIndicator is a part of its own. Base-vega builds the check into ComboboxItem
  * - ComboboxChip takes a `removeLabel`, and the highlight is `bg-muted`, not `bg-accent`
+ * - ComboboxContent scrolls. Base-vega keeps the popup `overflow-hidden` and scrolls ComboboxList
+ * - ComboboxEmpty stays in the layout and drops its padding with `empty:p-0`. Base-vega hides it until the list is empty
  * - No ComboboxValue, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator or useComboboxAnchor
  */
 
