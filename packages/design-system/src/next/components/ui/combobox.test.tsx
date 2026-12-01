@@ -179,6 +179,15 @@ describe('Combobox', () => {
     expect(screen.getByRole('group')).toContainElement(screen.getByRole('combobox', { name: 'Fruits' }));
   });
 
+  it('requires a remove label on every chip', () => {
+    // @ts-expect-error The remove button is always there and shows only an icon
+    const noLabel: React.ComponentProps<typeof ComboboxChip> = {};
+    // @ts-expect-error The remove button cannot be hidden
+    const noButton: React.ComponentProps<typeof ComboboxChip> = { showRemove: false };
+
+    expect([noLabel, noButton]).toHaveLength(2);
+  });
+
   it('removes the last chip on Backspace in the empty input', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
