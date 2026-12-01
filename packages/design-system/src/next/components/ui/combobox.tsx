@@ -24,6 +24,11 @@ const inputGroupClassName = cn(
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',
 );
 
+const iconButtonClassName = cn(
+  'flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none',
+  'hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+);
+
 const ComboboxInputGroup = React.forwardRef<HTMLDivElement, ComboboxPrimitive.InputGroup.Props>(
   ({ className, ...props }, ref) => {
     return (
@@ -60,11 +65,7 @@ const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Tr
       <ComboboxPrimitive.Trigger
         ref={ref}
         data-slot="combobox-trigger"
-        className={cn(
-          'flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none',
-          'hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
-          className,
-        )}
+        className={cn(iconButtonClassName, className)}
         {...props}
       >
         {children ?? (
@@ -83,11 +84,7 @@ const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clea
       <ComboboxPrimitive.Clear
         ref={ref}
         data-slot="combobox-clear"
-        className={cn(
-          'flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none',
-          'hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
-          className,
-        )}
+        className={cn(iconButtonClassName, className)}
         {...props}
       >
         {children ?? <XIcon className="size-3.5" />}
