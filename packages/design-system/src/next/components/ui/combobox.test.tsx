@@ -324,17 +324,20 @@ describe('Combobox', () => {
     const groupRef = React.createRef<HTMLDivElement>();
     const contentRef = React.createRef<HTMLDivElement>();
     const indicatorRef = React.createRef<HTMLSpanElement>();
+    const clearRef = React.createRef<HTMLButtonElement>();
+    const itemRef = React.createRef<HTMLDivElement>();
 
     const { user } = render(
       <Combobox items={FRUITS} defaultValue="Apple">
         <ComboboxInputGroup ref={groupRef}>
           <ComboboxInput ref={inputRef} aria-label="Fruit" />
+          <ComboboxClear ref={clearRef} aria-label="Clear" />
           <ComboboxTrigger ref={triggerRef} aria-label="Open" />
         </ComboboxInputGroup>
         <ComboboxContent ref={contentRef}>
           <ComboboxList>
             {(item: string) => (
-              <ComboboxItem key={item} value={item}>
+              <ComboboxItem key={item} ref={item === 'Apple' ? itemRef : undefined} value={item}>
                 {item}
                 <ComboboxItemIndicator ref={indicatorRef} />
               </ComboboxItem>
@@ -346,6 +349,7 @@ describe('Combobox', () => {
 
     expect(inputRef.current).toBe(screen.getByRole('combobox', { name: 'Fruit' }));
     expect(triggerRef.current).toBe(screen.getByRole('button', { name: 'Open' }));
+    expect(clearRef.current).toBe(screen.getByRole('button', { name: 'Clear' }));
     expect(groupRef.current).toBe(screen.getByRole('group'));
 
     await user.click(screen.getByRole('button', { name: 'Open' }));
@@ -353,6 +357,7 @@ describe('Combobox', () => {
     const option = await screen.findByRole('option', { name: 'Apple' });
 
     expect(contentRef.current).toContainElement(option);
+    expect(itemRef.current).toBe(option);
     expect(indicatorRef.current).toBeInstanceOf(HTMLSpanElement);
     expect(option).toContainElement(indicatorRef.current);
   });
