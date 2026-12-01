@@ -1,12 +1,16 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 
 import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxClear,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
+  ComboboxInputGroup,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
@@ -30,19 +34,7 @@ const FRUITS = [
   'Watermelon',
 ];
 
-const FIELD_STYLE = { position: 'relative', maxWidth: '32rem' } satisfies CSSProperties;
-
-const INPUT_STYLE = { paddingRight: '5.6rem' } satisfies CSSProperties;
-
-const ACTIONS_STYLE = {
-  position: 'absolute',
-  top: 0,
-  bottom: 0,
-  right: '0.4rem',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.2rem',
-} satisfies CSSProperties;
+const FIELD_STYLE = { maxWidth: '32rem' };
 
 const meta: Meta<typeof Combobox> = {
   title: 'Next/Combobox',
@@ -52,13 +44,11 @@ const meta: Meta<typeof Combobox> = {
 
     return (
       <Combobox items={FRUITS} value={value} onValueChange={setValue}>
-        <div style={FIELD_STYLE}>
-          <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" style={INPUT_STYLE} />
-          <div style={ACTIONS_STYLE}>
-            <ComboboxClear aria-label="Clear" />
-            <ComboboxTrigger aria-label="Open" />
-          </div>
-        </div>
+        <ComboboxInputGroup style={FIELD_STYLE}>
+          <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
+          <ComboboxClear aria-label="Clear" />
+          <ComboboxTrigger aria-label="Open" />
+        </ComboboxInputGroup>
         <ComboboxContent>
           <ComboboxEmpty>No fruit found</ComboboxEmpty>
           <ComboboxList>
@@ -81,4 +71,35 @@ type Story = StoryObj<typeof Combobox>;
 
 export const Base = {
   name: 'base',
+} satisfies Story;
+
+export const Multiple = {
+  name: 'multiple',
+  render: function Render() {
+    const [value, setValue] = useState<string[]>(['Apple', 'Cherry']);
+
+    return (
+      <Combobox items={FRUITS} multiple value={value} onValueChange={setValue}>
+        <ComboboxChips style={FIELD_STYLE}>
+          {value.map((item) => (
+            <ComboboxChip key={item} removeLabel={`Remove ${item}`}>
+              {item}
+            </ComboboxChip>
+          ))}
+          <ComboboxChipsInput aria-label="Fruits" placeholder={value.length ? '' : 'Pick fruits'} />
+        </ComboboxChips>
+        <ComboboxContent>
+          <ComboboxEmpty>No fruit found</ComboboxEmpty>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+                <ComboboxItemIndicator />
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    );
+  },
 } satisfies Story;

@@ -13,10 +13,14 @@ An input that filters a list of options, built on the Base UI `Combobox`. It sel
 ```js
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxClear,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
+  ComboboxInputGroup,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
@@ -26,9 +30,17 @@ import {
 
 ## Usage
 
-Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. `ComboboxContent` has the width of the input, and it opens above a `/next` Drawer. Give an `aria-label` to `ComboboxTrigger` and `ComboboxClear`, because they show only an icon.
+Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. Put `ComboboxInput`, `ComboboxClear` and `ComboboxTrigger` in `ComboboxInputGroup`, which draws the field and places the buttons. `ComboboxContent` has the width of the group, and it opens above a `/next` Drawer. Give an `aria-label` to `ComboboxTrigger` and `ComboboxClear`, because they show only an icon.
+
+The parts start from the hand-written Combobox of #2082, not from the shadcn base-vega output. A comment at the top of `combobox.tsx` lists the differences.
 
 <Canvas of={ComboboxStories.Base} />
+
+### Multiple
+
+With `multiple`, put a `ComboboxChip` for each selected value and a `ComboboxChipsInput` in `ComboboxChips`. The list opens under the chips box. Each chip has a remove button: give it a name with `removeLabel`, for example "Remove France", or turn it off with `showRemove={false}`. Backspace in the empty input removes the last chip. The arrow keys move between the chips, and Delete removes the focused chip.
+
+<Canvas of={ComboboxStories.Multiple} />
 
 ## Props
 
