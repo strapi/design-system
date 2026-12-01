@@ -16,17 +16,12 @@ describe('cn', () => {
     expect(cn).toBe(cnPackage);
   });
 
-  it.each(
-    VARIANTS.flatMap((variant) =>
-      SIZES.flatMap((size) => OVERRIDES.map((className) => ({ variant, size, className }))),
-    ),
-  )(
-    'merges the Button classes as twMerge(clsx()) does ($variant, $size, "$className")',
-    ({ variant, size, className }) => {
-      // `buttonVariants` only joins the classes. `Button` merges them with `cn`
-      const classes = buttonVariants({ variant, size });
+  it('merges the Button classes as twMerge(clsx()) does', () => {
+    // `buttonVariants` only joins the classes. `Button` merges them with `cn`
+    const cases = VARIANTS.flatMap((variant) =>
+      SIZES.flatMap((size) => OVERRIDES.map((className) => [buttonVariants({ variant, size }), className])),
+    );
 
-      expect(cn(classes, className)).toBe(twMerge(clsx(classes, className)));
-    },
-  );
+    expect(cases.map((args) => cn(...args))).toEqual(cases.map((args) => twMerge(clsx(...args))));
+  });
 });
