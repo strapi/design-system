@@ -1,20 +1,18 @@
-import type { ComponentProps, CSSProperties } from 'react';
+import type { ComponentProps } from 'react';
 
 import { Meta, StoryObj } from '@storybook/react-vite';
-import { Typography } from '@strapi/design-system';
-import { Button, Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@strapi/design-system/next';
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@strapi/design-system/next';
 import { fn } from 'storybook/test';
 
 type PopoverArgs = ComponentProps<typeof Popover>;
-
-const CONTENT_STYLE = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1.2rem',
-  maxWidth: '32rem',
-} satisfies CSSProperties;
-
-const FOOTER_STYLE = { display: 'flex', justifyContent: 'flex-end' } satisfies CSSProperties;
 
 const meta: Meta<PopoverArgs> = {
   title: 'Next/Popover',
@@ -42,12 +40,11 @@ const meta: Meta<PopoverArgs> = {
   render: (args) => (
     <Popover {...args}>
       <PopoverTrigger render={<Button variant="outline" />}>Open</PopoverTrigger>
-      <PopoverContent align="start" style={CONTENT_STYLE}>
-        <Typography fontWeight="bold">Schedule</Typography>
-        <Typography textColor="neutral600">A Popover can hold a form, a list or a calendar.</Typography>
-        <div style={FOOTER_STYLE}>
-          <PopoverClose render={<Button variant="ghost" />}>Close</PopoverClose>
-        </div>
+      <PopoverContent align="start">
+        <PopoverHeader>
+          <PopoverTitle>Schedule</PopoverTitle>
+          <PopoverDescription>A Popover can hold a form, a list or a calendar.</PopoverDescription>
+        </PopoverHeader>
       </PopoverContent>
     </Popover>
   ),

@@ -8,79 +8,67 @@ const Popover = (props: PopoverPrimitive.Root.Props) => <PopoverPrimitive.Root d
 const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverPrimitive.Trigger.Props>((props, ref) => {
   return <PopoverPrimitive.Trigger ref={ref} data-slot="popover-trigger" {...props} />;
 });
-PopoverTrigger.displayName = 'PopoverTrigger';
 
-const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverPrimitive.Close.Props>((props, ref) => {
-  return <PopoverPrimitive.Close ref={ref} data-slot="popover-close" {...props} />;
-});
-PopoverClose.displayName = 'PopoverClose';
-
-type PopoverContentProps = PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    | 'side'
-    | 'align'
-    | 'sideOffset'
-    | 'alignOffset'
-    | 'collisionAvoidance'
-    | 'collisionBoundary'
-    | 'collisionPadding'
-    | 'sticky'
-  > & {
-    /** Classes for the positioner wrapper, not the popup */
-    positionerClassName?: string;
-  };
-
-const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
-  (
-    {
-      className,
-      positionerClassName,
-      side = 'bottom',
-      align = 'center',
-      sideOffset = 4,
-      alignOffset,
-      collisionAvoidance,
-      collisionBoundary,
-      collisionPadding,
-      sticky,
-      ...props
-    },
-    ref,
-  ) => {
-    return (
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner
-          data-slot="popover-positioner"
-          side={side}
-          align={align}
-          sideOffset={sideOffset}
-          alignOffset={alignOffset}
-          collisionAvoidance={collisionAvoidance}
-          collisionBoundary={collisionBoundary}
-          collisionPadding={collisionPadding}
-          sticky={sticky}
+const PopoverContent = React.forwardRef<
+  HTMLDivElement,
+  PopoverPrimitive.Popup.Props &
+    Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+>(({ className, align = 'center', alignOffset = 0, side = 'bottom', sideOffset = 4, ...props }, ref) => {
+  return (
+    <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Positioner
+        align={align}
+        alignOffset={alignOffset}
+        side={side}
+        sideOffset={sideOffset}
+        className={cn(
+          'isolate z-50',
+          // Drift from shadcn: the layer of the old DS popovers, above the overlays
+          'z-(--z-index-popover)',
+        )}
+      >
+        <PopoverPrimitive.Popup
+          ref={ref}
+          data-slot="popover-content"
           className={cn(
-            'z-50',
-            // Drift from shadcn: the layer of the old DS popovers, above the overlays
-            'z-(--z-index-popover)',
-            positionerClassName,
+            // Drift from shadcn: no enter and exit animation, because the package has no tw-animate-css
+            'z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden',
+            className,
           )}
-        >
-          <PopoverPrimitive.Popup
-            ref={ref}
-            data-slot="popover-content"
-            className={cn(
-              'min-w-32 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-none',
-              className,
-            )}
-            {...props}
-          />
-        </PopoverPrimitive.Positioner>
-      </PopoverPrimitive.Portal>
+          {...props}
+        />
+      </PopoverPrimitive.Positioner>
+    </PopoverPrimitive.Portal>
+  );
+});
+
+const PopoverHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div ref={ref} data-slot="popover-header" className={cn('flex flex-col gap-1 text-sm', className)} {...props} />
     );
   },
 );
-PopoverContent.displayName = 'PopoverContent';
 
-export { Popover, PopoverTrigger, PopoverContent, PopoverClose };
+const PopoverTitle = React.forwardRef<HTMLHeadingElement, PopoverPrimitive.Title.Props>(
+  ({ className, ...props }, ref) => {
+    return (
+      <PopoverPrimitive.Title ref={ref} data-slot="popover-title" className={cn('font-medium', className)} {...props} />
+    );
+  },
+);
+
+const PopoverDescription = React.forwardRef<HTMLParagraphElement, PopoverPrimitive.Description.Props>(
+  ({ className, ...props }, ref) => {
+    return (
+      <PopoverPrimitive.Description
+        ref={ref}
+        data-slot="popover-description"
+        className={cn('text-muted-foreground', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+export { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger };
