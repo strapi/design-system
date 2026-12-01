@@ -1,0 +1,25 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as PopoverStories from './Popover.stories';
+
+<Meta of={PopoverStories} />
+
+# Popover
+
+A layer that opens next to its trigger, built on the Base UI `Popover`.
+
+## Imports
+
+```js
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@strapi/design-system/next';
+```
+
+## Usage
+
+`PopoverContent` gives the position props (`side`, `align`, `sideOffset`, `alignOffset`, `collisionAvoidance`, `collisionBoundary`, `collisionPadding`, `sticky`) to the Base UI positioner. The Popover opens above a `/next` Drawer.
+
+<Canvas of={PopoverStories.Base} />
+
+## Props
+
+<ArgTypes of={PopoverStories} />
