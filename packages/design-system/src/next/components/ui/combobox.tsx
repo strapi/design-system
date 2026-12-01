@@ -196,12 +196,11 @@ const ComboboxChips = React.forwardRef<HTMLDivElement, Omit<ComboboxPrimitive.Ch
   },
 );
 
-// The remove button shows only an icon, so a chip with one needs its name, e.g. "Remove France"
-type ComboboxChipProps = ComboboxPrimitive.Chip.Props &
-  ({ showRemove?: true; removeLabel: string } | { showRemove: false; removeLabel?: never });
+// The remove button shows only an icon, so it needs its name, e.g. "Remove France"
+type ComboboxChipProps = ComboboxPrimitive.Chip.Props & { removeLabel: string };
 
 const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
-  ({ className, children, showRemove = true, removeLabel, ...props }, ref) => {
+  ({ className, children, removeLabel, ...props }, ref) => {
     return (
       <ComboboxPrimitive.Chip
         ref={ref}
@@ -214,15 +213,13 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
         {...props}
       >
         {children}
-        {showRemove && (
-          <ComboboxPrimitive.ChipRemove
-            aria-label={removeLabel}
-            data-slot="combobox-chip-remove"
-            className="flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
-          >
-            <XIcon className="size-3" />
-          </ComboboxPrimitive.ChipRemove>
-        )}
+        <ComboboxPrimitive.ChipRemove
+          aria-label={removeLabel}
+          data-slot="combobox-chip-remove"
+          className="flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
+        >
+          <XIcon className="size-3" />
+        </ComboboxPrimitive.ChipRemove>
       </ComboboxPrimitive.Chip>
     );
   },
