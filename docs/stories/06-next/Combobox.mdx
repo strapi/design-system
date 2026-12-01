@@ -1,0 +1,35 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ComboboxStories from './Combobox.stories';
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+An input that filters a list of options, built on the Base UI `Combobox`. It selects one value, or more with `multiple`.
+
+## Imports
+
+```js
+import {
+  Combobox,
+  ComboboxClear,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxTrigger,
+} from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. `ComboboxContent` has the width of the input, and it opens above a `/next` Drawer. Give an `aria-label` to `ComboboxTrigger` and `ComboboxClear`, because they show only an icon.
+
+<Canvas of={ComboboxStories.Base} />
+
+## Props
+
+<ArgTypes of={ComboboxStories} />
