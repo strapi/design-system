@@ -4,10 +4,14 @@ import { fireEvent, render, screen, waitFor } from '@test/utils';
 
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxClear,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
+  ComboboxInputGroup,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
@@ -24,9 +28,11 @@ const Example = ({
   onValueChange?: (value: string | null) => void;
 }) => (
   <Combobox items={FRUITS} defaultValue={defaultValue} onValueChange={onValueChange}>
-    <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
-    <ComboboxClear aria-label="Clear" />
-    <ComboboxTrigger aria-label="Open" />
+    <ComboboxInputGroup>
+      <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
+      <ComboboxClear aria-label="Clear" />
+      <ComboboxTrigger aria-label="Open" />
+    </ComboboxInputGroup>
     <ComboboxContent>
       <ComboboxEmpty>No fruit found</ComboboxEmpty>
       <ComboboxList>
@@ -41,13 +47,54 @@ const Example = ({
   </Combobox>
 );
 
+const MultipleExample = ({
+  defaultValue = [],
+  onValueChange,
+}: {
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+}) => {
+  const [value, setValue] = React.useState(defaultValue);
+
+  return (
+    <Combobox
+      items={FRUITS}
+      multiple
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+        onValueChange?.(next);
+      }}
+    >
+      <ComboboxChips>
+        {value.map((item) => (
+          <ComboboxChip key={item} removeLabel={`Remove ${item}`}>
+            {item}
+          </ComboboxChip>
+        ))}
+        <ComboboxChipsInput aria-label="Fruits" />
+      </ComboboxChips>
+      <ComboboxContent>
+        <ComboboxEmpty>No fruit found</ComboboxEmpty>
+        <ComboboxList>
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+};
+
 describe('Combobox', () => {
   it('opens from its trigger and selects the clicked item', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<Example onValueChange={onValueChange} />);
 
     await user.click(screen.getByRole('button', { name: 'Open' }));
-    // The item prevents the default of pointerdown, so user-event drops the click. A browser does not
+    // The item prevents the default of pointerdown, so user-event 14.5 drops the click. A browser does not
     fireEvent.click(await screen.findByRole('option', { name: 'Banana' }));
 
     expect(onValueChange).toHaveBeenCalledWith('Banana', expect.anything());
@@ -64,27 +111,78 @@ describe('Combobox', () => {
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Banana');
   });
 
-  it('selects more than one item with multiple', async () => {
+  it('shows a chip for each item selected with multiple', async () => {
     const onValueChange = jest.fn();
-    const { user } = render(
-      <Combobox items={FRUITS} multiple onValueChange={onValueChange}>
-        <ComboboxInput aria-label="Fruits" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(item: string) => (
-              <ComboboxItem key={item} value={item}>
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
-    );
+    const { user } = render(<MultipleExample onValueChange={onValueChange} />);
 
     await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
     await user.keyboard('{ArrowDown}{Enter}{ArrowDown}{ArrowDown}{Enter}');
 
-    expect(onValueChange).toHaveBeenLastCalledWith(['Apple', 'Cherry'], expect.anything());
+    expect(onValueChange).toHaveBeenLastCalledWith(['Apple', 'Cherry']);
+    expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove Cherry' })).toBeInTheDocument();
+  });
+
+  it('removes a chip from the keyboard', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
+    await user.keyboard('{Escape}{ArrowLeft}{ArrowLeft}{Delete}');
+
+    expect(onValueChange).toHaveBeenLastCalledWith(['Cherry']);
+    expect(screen.queryByRole('button', { name: 'Remove Apple' })).not.toBeInTheDocument();
+  });
+
+  it('removes the last chip on Backspace in the empty input', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
+    await user.keyboard('{Backspace}');
+
+    expect(onValueChange).toHaveBeenLastCalledWith(['Apple']);
+    expect(screen.queryByRole('button', { name: 'Remove Cherry' })).not.toBeInTheDocument();
+  });
+
+  it('filters the list from the chips input', async () => {
+    const { user } = render(<MultipleExample defaultValue={['Apple']} />);
+
+    await user.type(screen.getByRole('combobox', { name: 'Fruits' }), 'Cher');
+
+    expect(await screen.findByRole('option', { name: 'Cherry' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Banana' })).not.toBeInTheDocument();
+  });
+
+  it('removes a chip from its remove button', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
+
+    await user.click(screen.getByRole('button', { name: 'Remove Apple' }));
+
+    expect(onValueChange).toHaveBeenLastCalledWith(['Cherry']);
+  });
+
+  it('opens the list from a press on the input group around the input', async () => {
+    const { user } = render(<Example />);
+
+    await user.click(screen.getByRole('group'));
+
+    expect(await screen.findByRole('option', { name: 'Apple' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
+  });
+
+  it('adds no space for the empty text when items match', async () => {
+    const { user } = render(<Example />);
+
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await screen.findByRole('option', { name: 'Apple' });
+
+    const empty = document.querySelector('[data-slot="combobox-empty"]');
+
+    // Base UI keeps the element mounted for its live region, and jsdom computes no padding
+    expect(empty).toBeEmptyDOMElement();
+    expect(empty).toHaveClass('empty:p-0');
   });
 
   it('filters the list from the input', async () => {
@@ -129,17 +227,22 @@ describe('Combobox', () => {
   it('forwards its refs', async () => {
     const inputRef = React.createRef<HTMLInputElement>();
     const triggerRef = React.createRef<HTMLButtonElement>();
+    const groupRef = React.createRef<HTMLDivElement>();
     const contentRef = React.createRef<HTMLDivElement>();
+    const indicatorRef = React.createRef<HTMLSpanElement>();
 
     const { user } = render(
-      <Combobox items={FRUITS}>
-        <ComboboxInput ref={inputRef} aria-label="Fruit" />
-        <ComboboxTrigger ref={triggerRef} aria-label="Open" />
+      <Combobox items={FRUITS} defaultValue="Apple">
+        <ComboboxInputGroup ref={groupRef}>
+          <ComboboxInput ref={inputRef} aria-label="Fruit" />
+          <ComboboxTrigger ref={triggerRef} aria-label="Open" />
+        </ComboboxInputGroup>
         <ComboboxContent ref={contentRef}>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}
+                <ComboboxItemIndicator ref={indicatorRef} />
               </ComboboxItem>
             )}
           </ComboboxList>
@@ -149,11 +252,35 @@ describe('Combobox', () => {
 
     expect(inputRef.current).toBe(screen.getByRole('combobox', { name: 'Fruit' }));
     expect(triggerRef.current).toBe(screen.getByRole('button', { name: 'Open' }));
+    expect(groupRef.current).toBe(screen.getByRole('group'));
 
     await user.click(screen.getByRole('button', { name: 'Open' }));
 
     const option = await screen.findByRole('option', { name: 'Apple' });
 
     expect(contentRef.current).toContainElement(option);
+    expect(indicatorRef.current).toBeInstanceOf(HTMLSpanElement);
+    expect(option).toContainElement(indicatorRef.current);
+  });
+
+  it('forwards the refs of the chips parts', () => {
+    const chipsRef = React.createRef<HTMLDivElement>();
+    const chipRef = React.createRef<HTMLDivElement>();
+    const chipsInputRef = React.createRef<HTMLInputElement>();
+
+    render(
+      <Combobox items={FRUITS} multiple defaultValue={['Apple']}>
+        <ComboboxChips ref={chipsRef}>
+          <ComboboxChip ref={chipRef} removeLabel="Remove Apple">
+            Apple
+          </ComboboxChip>
+          <ComboboxChipsInput ref={chipsInputRef} aria-label="Fruits" />
+        </ComboboxChips>
+      </Combobox>,
+    );
+
+    expect(chipsInputRef.current).toBe(screen.getByRole('combobox', { name: 'Fruits' }));
+    expect(chipsRef.current).toContainElement(chipRef.current);
+    expect(chipRef.current).toContainElement(screen.getByRole('button', { name: 'Remove Apple' }));
   });
 });

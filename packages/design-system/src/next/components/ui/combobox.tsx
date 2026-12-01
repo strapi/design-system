@@ -4,10 +4,36 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { CaretDownIcon, CheckIcon, XIcon } from '@strapi/icons/regular';
 import { cn } from 'cn';
 
+/*
+ * Starts from the hand-written Combobox of #2082, not the shadcn base-vega output. The main differences:
+ * - ComboboxInputGroup holds the input, ComboboxTrigger and ComboboxClear. Base-vega folds them into ComboboxInput
+ *   (`showTrigger`, `showClear`) on its `input-group` registry item
+ * - ComboboxItemIndicator is a part of its own. Base-vega builds the check into ComboboxItem
+ * - ComboboxChip takes a `removeLabel`, and the highlight is `bg-muted`, not `bg-accent`
+ * - No ComboboxValue, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator or useComboboxAnchor
+ */
+
 // The root keeps the Base UI generics for the item type, so it has no wrapper
 const Combobox = ComboboxPrimitive.Root;
 
-const ComboboxValue = ComboboxPrimitive.Value;
+const inputGroupClassName = cn(
+  'flex min-h-10 w-full items-center gap-0.5 rounded-md border border-border bg-background pr-2 text-sm',
+  'focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
+  'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+);
+
+const ComboboxInputGroup = React.forwardRef<HTMLDivElement, ComboboxPrimitive.InputGroup.Props>(
+  ({ className, ...props }, ref) => {
+    return (
+      <ComboboxPrimitive.InputGroup
+        ref={ref}
+        data-slot="combobox-input-group"
+        className={cn(inputGroupClassName, className)}
+        {...props}
+      />
+    );
+  },
+);
 
 const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input.Props>(
   ({ className, ...props }, ref) => {
@@ -16,9 +42,8 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input
         ref={ref}
         data-slot="combobox-input"
         className={cn(
-          'h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none',
-          'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
-          'disabled:cursor-not-allowed disabled:opacity-50',
+          // The group shows the focus. Only `!` beats the global `:focus-visible` outline of the old DS
+          'h-10 min-w-0 flex-1 border-0 bg-transparent px-3 outline-none! disabled:cursor-not-allowed',
           className,
         )}
         {...props}
@@ -26,7 +51,6 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input
     );
   },
 );
-ComboboxInput.displayName = 'ComboboxInput';
 
 const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Trigger.Props>(
   ({ className, children, ...props }, ref) => {
@@ -50,7 +74,6 @@ const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Tr
     );
   },
 );
-ComboboxTrigger.displayName = 'ComboboxTrigger';
 
 const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clear.Props>(
   ({ className, children, ...props }, ref) => {
@@ -70,18 +93,12 @@ const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clea
     );
   },
 );
-ComboboxClear.displayName = 'ComboboxClear';
 
 type ComboboxContentProps = ComboboxPrimitive.Popup.Props &
-  Pick<ComboboxPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset'> & {
-    positionerClassName?: string;
-  };
+  Pick<ComboboxPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset'>;
 
 const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
-  (
-    { className, positionerClassName, side = 'bottom', align = 'start', sideOffset = 4, alignOffset, ...props },
-    ref,
-  ) => {
+  ({ className, side = 'bottom', align = 'start', sideOffset = 4, alignOffset, ...props }, ref) => {
     return (
       <ComboboxPrimitive.Portal>
         <ComboboxPrimitive.Positioner
@@ -92,9 +109,8 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
           alignOffset={alignOffset}
           className={cn(
             'z-50',
-            // Drift from shadcn: the layer of the old DS popovers, above the overlays
+            // Drift from #2082: the layer of the old DS popovers, above the overlays
             'z-(--z-index-popover)',
-            positionerClassName,
           )}
         >
           <ComboboxPrimitive.Popup
@@ -112,7 +128,6 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
     );
   },
 );
-ComboboxContent.displayName = 'ComboboxContent';
 
 const ComboboxEmpty = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Empty.Props>(
   ({ className, ...props }, ref) => {
@@ -120,18 +135,16 @@ const ComboboxEmpty = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Empty.P
       <ComboboxPrimitive.Empty
         ref={ref}
         data-slot="combobox-empty"
-        className={cn('px-2 py-1.5 text-sm text-muted-foreground', className)}
+        className={cn('px-2 py-1.5 text-sm text-muted-foreground empty:p-0', className)}
         {...props}
       />
     );
   },
 );
-ComboboxEmpty.displayName = 'ComboboxEmpty';
 
 const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxPrimitive.List.Props>((props, ref) => {
   return <ComboboxPrimitive.List ref={ref} data-slot="combobox-list" {...props} />;
 });
-ComboboxList.displayName = 'ComboboxList';
 
 const ComboboxItem = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Item.Props>(
   ({ className, children, ...props }, ref) => {
@@ -152,56 +165,89 @@ const ComboboxItem = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Item.Pro
     );
   },
 );
-ComboboxItem.displayName = 'ComboboxItem';
 
-const ComboboxItemIndicator = ({ className, children, ...props }: ComboboxPrimitive.ItemIndicator.Props) => {
-  return (
-    <ComboboxPrimitive.ItemIndicator
-      data-slot="combobox-item-indicator"
-      className={cn('flex size-4 items-center justify-center text-primary', className)}
-      {...props}
-    >
-      {children ?? <CheckIcon className="size-4" />}
-    </ComboboxPrimitive.ItemIndicator>
-  );
-};
+const ComboboxItemIndicator = React.forwardRef<HTMLSpanElement, ComboboxPrimitive.ItemIndicator.Props>(
+  ({ className, children, ...props }, ref) => {
+    return (
+      <ComboboxPrimitive.ItemIndicator
+        ref={ref}
+        data-slot="combobox-item-indicator"
+        className={cn('flex size-4 items-center justify-center text-primary', className)}
+        {...props}
+      >
+        {children ?? <CheckIcon className="size-4" />}
+      </ComboboxPrimitive.ItemIndicator>
+    );
+  },
+);
 
-const ComboboxGroup = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Group.Props>((props, ref) => {
-  return <ComboboxPrimitive.Group ref={ref} data-slot="combobox-group" {...props} />;
-});
-ComboboxGroup.displayName = 'ComboboxGroup';
-
-const ComboboxGroupLabel = React.forwardRef<HTMLDivElement, ComboboxPrimitive.GroupLabel.Props>(
+const ComboboxChips = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Chips.Props>(
   ({ className, ...props }, ref) => {
     return (
-      <ComboboxPrimitive.GroupLabel
+      <ComboboxPrimitive.Chips
         ref={ref}
-        data-slot="combobox-group-label"
-        className={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground', className)}
+        // The input group is the default anchor of the popup, so the popup aligns with the chips box
+        render={<ComboboxPrimitive.InputGroup />}
+        data-slot="combobox-chips"
+        className={cn(inputGroupClassName, 'flex-wrap gap-1.5 px-1.5 py-1.5', className)}
         {...props}
       />
     );
   },
 );
-ComboboxGroupLabel.displayName = 'ComboboxGroupLabel';
 
-const ComboboxSeparator = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Separator.Props>(
+// The remove button shows only an icon, so a chip with one needs its name, e.g. "Remove France"
+type ComboboxChipProps = ComboboxPrimitive.Chip.Props &
+  ({ showRemove?: true; removeLabel: string } | { showRemove: false; removeLabel?: never });
+
+const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
+  ({ className, children, showRemove = true, removeLabel, ...props }, ref) => {
+    return (
+      <ComboboxPrimitive.Chip
+        ref={ref}
+        data-slot="combobox-chip"
+        className={cn(
+          'flex h-7 items-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground outline-none',
+          'focus-visible:ring-2 focus-visible:ring-ring data-disabled:opacity-50',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {showRemove && (
+          <ComboboxPrimitive.ChipRemove
+            aria-label={removeLabel}
+            data-slot="combobox-chip-remove"
+            className="flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
+          >
+            <XIcon className="size-3" />
+          </ComboboxPrimitive.ChipRemove>
+        )}
+      </ComboboxPrimitive.Chip>
+    );
+  },
+);
+
+const ComboboxChipsInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input.Props>(
   ({ className, ...props }, ref) => {
     return (
-      <ComboboxPrimitive.Separator
+      <ComboboxPrimitive.Input
         ref={ref}
-        data-slot="combobox-separator"
-        className={cn('-mx-1 my-1 h-px bg-border', className)}
+        data-slot="combobox-chips-input"
+        className={cn(
+          // The chips box shows the focus. Only `!` beats the global `:focus-visible` outline of the old DS
+          'h-7 min-w-16 flex-1 border-0 bg-transparent px-1.5 outline-none!',
+          className,
+        )}
         {...props}
       />
     );
   },
 );
-ComboboxSeparator.displayName = 'ComboboxSeparator';
 
 export {
   Combobox,
-  ComboboxValue,
+  ComboboxInputGroup,
   ComboboxInput,
   ComboboxTrigger,
   ComboboxClear,
@@ -210,7 +256,7 @@ export {
   ComboboxList,
   ComboboxItem,
   ComboboxItemIndicator,
-  ComboboxGroup,
-  ComboboxGroupLabel,
-  ComboboxSeparator,
+  ComboboxChips,
+  ComboboxChip,
+  ComboboxChipsInput,
 };
