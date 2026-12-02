@@ -4,17 +4,6 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { CaretDownIcon, CheckIcon, XIcon } from '@strapi/icons/regular';
 import { cn } from 'cn';
 
-/*
- * Starts from the hand-written Combobox of #2082, not the shadcn base-vega output. The main differences:
- * - ComboboxInputGroup holds the input, ComboboxTrigger and ComboboxClear. Base-vega folds them into ComboboxInput
- *   (`showTrigger`, `showClear`) on its `input-group` registry item
- * - ComboboxItemIndicator is a part of its own. Base-vega builds the check into ComboboxItem
- * - ComboboxChip takes a `removeLabel`, and the highlight is `bg-muted`, not `bg-accent`
- * - ComboboxContent scrolls. Base-vega keeps the popup `overflow-hidden` and scrolls ComboboxList
- * - ComboboxEmpty stays in the layout and drops its padding with `empty:p-0`. Base-vega hides it until the list is empty
- * - No ComboboxValue, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator or useComboboxAnchor
- */
-
 // The root keeps the Base UI generics for the item type, so it has no wrapper
 const Combobox = ComboboxPrimitive.Root;
 
@@ -111,11 +100,7 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
           align={align}
           sideOffset={sideOffset}
           alignOffset={alignOffset}
-          className={cn(
-            'z-50',
-            // Drift from #2082: the layer of the old DS popovers, above the overlays
-            'z-(--z-index-popover)',
-          )}
+          className="z-(--z-index-popover)"
         >
           <ComboboxPrimitive.Popup
             ref={ref}
