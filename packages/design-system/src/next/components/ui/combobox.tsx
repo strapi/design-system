@@ -23,7 +23,10 @@ const inputGroupClassName = cn(
   'focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
   // Forced colors drop the ring shadow, and the inputs have no border or outline
   'forced-colors:focus-within:outline-2',
-  'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+  'data-disabled:cursor-not-allowed data-disabled:bg-input/80 data-disabled:opacity-50',
+  // A Field.Root sets `data-invalid` on the group. A bare input carries `aria-invalid`
+  'data-invalid:border-destructive data-invalid:focus-within:border-destructive data-invalid:focus-within:ring-destructive/20 dark:data-invalid:focus-within:ring-destructive/40',
+  'has-aria-invalid:border-destructive has-aria-invalid:focus-within:border-destructive has-aria-invalid:focus-within:ring-destructive/20 dark:has-aria-invalid:focus-within:ring-destructive/40',
 );
 
 const iconButtonClassName = cn(
@@ -52,7 +55,7 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.Input
         data-slot="combobox-input"
         className={cn(
           // The group shows the focus. Only `!` beats the global `:focus-visible` outline of the old DS
-          'h-10 min-w-0 flex-1 border-0 bg-transparent px-3 outline-none! disabled:cursor-not-allowed',
+          'h-10 min-w-0 flex-1 border-0 bg-transparent pr-3 pl-4 outline-none! disabled:cursor-not-allowed',
           className,
         )}
         {...props}
