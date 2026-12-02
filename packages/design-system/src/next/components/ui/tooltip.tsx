@@ -20,7 +20,6 @@ const TooltipContent = React.forwardRef<
   TooltipPrimitive.Popup.Props &
     Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 >(({ className, side = 'top', sideOffset = 8, align = 'center', alignOffset = 0, children, ...props }, ref) => {
-  // Drift from shadcn: no arrow and an 8px side offset, as in the old DS tooltip
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -28,17 +27,12 @@ const TooltipContent = React.forwardRef<
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className={cn(
-          'isolate z-50',
-          // Drift from shadcn: the layer of the old DS tooltips, above the overlays and the popovers
-          'z-(--z-index-tooltip)',
-        )}
+        className="isolate z-(--z-index-tooltip)"
       >
         <TooltipPrimitive.Popup
           ref={ref}
           data-slot="tooltip-content"
           className={cn(
-            // Drift from shadcn: no enter and exit animation, because the package has no tw-animate-css
             'z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm',
             className,
           )}
