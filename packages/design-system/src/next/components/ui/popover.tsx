@@ -21,17 +21,12 @@ const PopoverContent = React.forwardRef<
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className={cn(
-          'isolate z-50',
-          // Drift from shadcn: the layer of the old DS popovers, above the overlays
-          'z-(--z-index-popover)',
-        )}
+        className="isolate z-(--z-index-popover)"
       >
         <PopoverPrimitive.Popup
           ref={ref}
           data-slot="popover-content"
           className={cn(
-            // Drift from shadcn: no enter and exit animation, because the package has no tw-animate-css
             'z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden',
             className,
           )}
