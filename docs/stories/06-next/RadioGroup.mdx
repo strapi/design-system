@@ -1,0 +1,33 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as RadioGroupStories from './RadioGroup.stories';
+
+<Meta of={RadioGroupStories} />
+
+# RadioGroup
+
+A set of options where the user checks one, built on the Base UI `RadioGroup` and `Radio`.
+
+## Imports
+
+```js
+import { RadioGroup, RadioGroupItem } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give each `RadioGroupItem` a `value`. Put the item in a `<label>` with its text to give it a name, or give it an `aria-label`. Give the `RadioGroup` an `aria-label` or an `aria-labelledby` to name the group.
+
+The arrow keys move the check from one item to the next.
+
+<Canvas of={RadioGroupStories.Base} />
+
+## Radio cards
+
+To show an option as a card with a title and a description, put the item, the title and the description in one `<label>`. A click anywhere on the card checks the item.
+
+<Canvas of={RadioGroupStories.Cards} />
+
+## Props
+
+<ArgTypes of={RadioGroupStories} />

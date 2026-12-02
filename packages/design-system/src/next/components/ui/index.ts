@@ -6,5 +6,6 @@ export * from './drawer';
 export * from './input';
 export * from './input-group';
 export * from './popover';
+export * from './radio-group';
 export * from './textarea';
 export * from './tooltip';
