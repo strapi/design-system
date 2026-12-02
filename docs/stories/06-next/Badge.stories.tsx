@@ -6,7 +6,18 @@ import { Badge } from '@strapi/design-system/next';
 type BadgeArgs = ComponentProps<typeof Badge>;
 type Variant = NonNullable<BadgeArgs['variant']>;
 
-const VARIANTS = ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'] satisfies Variant[];
+const VARIANTS = [
+  'default',
+  'secondary',
+  'destructive',
+  'success',
+  'warning',
+  'notice',
+  'muted',
+  'outline',
+  'ghost',
+  'link',
+] satisfies Variant[];
 
 const ROW_STYLE = { display: 'flex', flexWrap: 'wrap', gap: '0.8rem' } satisfies CSSProperties;
 
