@@ -1,0 +1,31 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label, such as a status or a count, built on the Base UI `useRender` hook.
+
+## Imports
+
+```js
+import { Badge } from '@strapi/design-system/next';
+```
+
+## Usage
+
+`variant` sets the look of the Badge. The `destructive`, `success`, `warning` and `notice` variants show a status on a pale surface of their colour. The `muted` variant is for a neutral label.
+
+<Canvas of={BadgeStories.Variants} />
+
+## As a link
+
+Give an element to `render` to render the Badge as that element. The `default`, `secondary`, `destructive`, `success`, `warning`, `notice` and `outline` variants change on hover only as a link. The `muted` variant does not change on hover. The `ghost` and `link` variants change on hover always.
+
+<Canvas of={BadgeStories.AsLink} />
+
+## Props
+
+<ArgTypes of={BadgeStories} />
