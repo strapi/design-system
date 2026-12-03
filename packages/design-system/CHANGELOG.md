@@ -1,5 +1,14 @@
 # @strapi/design-system
 
+## 2.5.1
+
+### Patch Changes
+
+- [#2112](https://github.com/strapi/design-system/pull/2112) [`0bafa07`](https://github.com/strapi/design-system/commit/0bafa07f5b0b564e72317da49fd407f9569caccf) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - `/next` merges its classes with the `cn` package. It replaces `clsx` and `tailwind-merge`, so a Strapi app installs about 620 KB less. The `cn` export of `@strapi/design-system/next` gives the same result as before.
+
+- Updated dependencies []:
+  - @strapi/ui-primitives@2.5.1
+
 ## 2.5.0
 
 ### Minor Changes
