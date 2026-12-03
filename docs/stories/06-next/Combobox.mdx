@@ -1,0 +1,59 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ComboboxStories from './Combobox.stories';
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+An input that filters a list of options, built on the Base UI `Combobox`. It selects one value, or more with `multiple`.
+
+## Imports
+
+```js
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxClear,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxInputGroup,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxTrigger,
+} from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. Put `ComboboxInput`, `ComboboxClear` and `ComboboxTrigger` in `ComboboxInputGroup`, which draws the field and places the buttons. `ComboboxContent` has the width of the group, and it opens above a `/next` Drawer. Give an `aria-label` to `ComboboxTrigger` and `ComboboxClear`, because they show only an icon.
+
+The parts start from the hand-written Combobox of #2082, not from the shadcn base-vega output.
+
+<Canvas of={ComboboxStories.Base} />
+
+### Invalid
+
+Set `aria-invalid` on `ComboboxInput` to show an error, and point `aria-describedby` at the error message. The field gets a destructive border, and its focus ring turns destructive. Inside a Base UI `Field.Root`, an invalid field gets the same look without `aria-invalid`.
+
+<Canvas of={ComboboxStories.Invalid} />
+
+### Disabled
+
+Set `disabled` on the root. The field gets a grey surface and fades to half opacity.
+
+<Canvas of={ComboboxStories.Disabled} />
+
+### Multiple
+
+With `multiple`, put a `ComboboxChip` for each selected value and a `ComboboxChipsInput` in `ComboboxChips`. The list opens under the chips box. Each chip has a remove button: give it a name with `removeLabel`, for example "Remove France". Backspace in the empty input removes the last chip. The arrow keys move between the chips, and Delete removes the focused chip.
+
+<Canvas of={ComboboxStories.Multiple} />
+
+## Props
+
+<ArgTypes of={ComboboxStories} />
