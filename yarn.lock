@@ -4094,7 +4094,7 @@ __metadata:
     "@uiw/react-codemirror": 4.22.2
     "@vitejs/plugin-react-swc": ^3.7.0
     class-variance-authority: 0.7.1
-    clsx: 2.1.1
+    cn: 0.5.2
     jest: 29.7.0
     lodash: 4.18.1
     postcss: 8.5.6
@@ -4103,7 +4103,6 @@ __metadata:
     react-remove-scroll: 2.5.10
     rimraf: 5.0.7
     styled-components: 6.1.11
-    tailwind-merge: 3.6.0
     tailwindcss: 4.3.3
     typescript: 5.4.5
     vite: ^5.4.21
@@ -6298,7 +6297,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"clsx@npm:2.1.1, clsx@npm:^2.1.1":
+"clsx@npm:^2.1.1":
   version: 2.1.1
   resolution: "clsx@npm:2.1.1"
   checksum: acd3e1ab9d8a433ecb3cc2f6a05ab95fe50b4a3cfc5ba47abb6cbf3754585fcb87b84e90c822a1f256c4198e3b41c7f6c391577ffc8678ad587fc0976b24fd57
@@ -6311,6 +6310,15 @@ __metadata:
   bin:
     cn: bin/cn.mjs
   checksum: bc603ab4b979c58c769121f455c31b60e41ce9039cf71022e759b492315fca78df775e69a0bb936141891e4497a2653ece5a76dbe6678770928462a52ccca900
+  languageName: node
+  linkType: hard
+
+"cn@npm:0.5.2":
+  version: 0.5.2
+  resolution: "cn@npm:0.5.2"
+  bin:
+    cn: bin/cn.mjs
+  checksum: f4661875d3f067e4a74d8f8d5e19eb702fd0b3306962fef5a5480d9fee1685f120df44bb71f1cd6bc9f7d2f3bc03c2e343f0af71bcc3dc63928c804950ec9157
   languageName: node
   linkType: hard
 
@@ -12543,13 +12551,6 @@ __metadata:
   version: 3.2.4
   resolution: "symbol-tree@npm:3.2.4"
   checksum: 6e8fc7e1486b8b54bea91199d9535bb72f10842e40c79e882fc94fb7b14b89866adf2fd79efa5ebb5b658bc07fb459ccce5ac0e99ef3d72f474e74aaf284029d
-  languageName: node
-  linkType: hard
-
-"tailwind-merge@npm:3.6.0":
-  version: 3.6.0
-  resolution: "tailwind-merge@npm:3.6.0"
-  checksum: 617e86a01d99f17e02706cc2219bd203d1910b95a05f41fe1e5548b58a7975043ce5b6ef86d4cdcf10fa3c8362b796b9822de2f62024c69d5479e96d6e5be63f
   languageName: node
   linkType: hard
 
