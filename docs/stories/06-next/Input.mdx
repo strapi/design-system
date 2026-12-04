@@ -1,0 +1,47 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as InputStories from './Input.stories';
+
+<Meta of={InputStories} />
+
+# Input
+
+A text field, built on the Base UI `Input`.
+
+## Imports
+
+```js
+import { Input } from '@strapi/design-system/next';
+```
+
+## Usage
+
+The Input takes the props of a native `input`. It fills the width of its parent.
+
+<Canvas of={InputStories.Base} />
+
+## With a label
+
+Give the Input an `id`, and give the same value to the `htmlFor` of the label.
+
+<Canvas of={InputStories.WithLabel} />
+
+## Disabled
+
+<Canvas of={InputStories.Disabled} />
+
+## Invalid
+
+Set `aria-invalid` to show the error colour. Screen readers then announce the Input as invalid.
+
+<Canvas of={InputStories.Invalid} />
+
+## File
+
+With `type="file"`, the Input shows a button to pick a file.
+
+<Canvas of={InputStories.FileType} />
+
+## Props
+
+<ArgTypes of={InputStories} />

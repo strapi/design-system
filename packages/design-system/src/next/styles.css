@@ -122,4 +122,28 @@
     color: inherit;
     background-color: transparent;
   }
+
+  /* All the Preflight declarations for the file button, limited to the Input on purpose. The Preflight
+     selector would also change the file inputs of the host app */
+  [data-slot='input']::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+    margin-inline-end: 4px;
+    appearance: button;
+  }
+
+  /* Firefox lowers the placeholder opacity. Limited to the Input on purpose, like the rule above */
+  [data-slot='input']::placeholder {
+    opacity: 1;
+  }
 }
