@@ -2,6 +2,7 @@ import { useState, type ComponentProps, type CSSProperties } from 'react';
 
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup, RadioGroupItem } from '@strapi/design-system/next';
+import { default as outdent } from 'outdent';
 import { fn } from 'storybook/test';
 
 type RadioGroupArgs = ComponentProps<typeof RadioGroup>;
@@ -106,4 +107,46 @@ export const Cards = {
     defaultValue: { table: { disable: true } },
   },
   render: (args) => <RadioCards {...args} />,
+  parameters: {
+    docs: {
+      source: {
+        code: outdent`
+          const [value, setValue] = React.useState('central');
+
+          <RadioGroup aria-label="Content availability" value={value} onValueChange={setValue}>
+            <label
+              style={{
+                display: 'flex',
+                gap: '1.2rem',
+                padding: '1.6rem',
+                border: '1px solid',
+                borderColor: value === 'central' ? 'var(--primary)' : 'var(--border)',
+              }}
+            >
+              <RadioGroupItem value="central" />
+              <span style={{ display: 'flex', flexDirection: 'column' }}>
+                <span>Central</span>
+                <span>Every space shares the same documents.</span>
+              </span>
+            </label>
+            <label
+              style={{
+                display: 'flex',
+                gap: '1.2rem',
+                padding: '1.6rem',
+                border: '1px solid',
+                borderColor: value === 'per-space' ? 'var(--primary)' : 'var(--border)',
+              }}
+            >
+              <RadioGroupItem value="per-space" />
+              <span style={{ display: 'flex', flexDirection: 'column' }}>
+                <span>Per space</span>
+                <span>Each space has its own documents.</span>
+              </span>
+            </label>
+          </RadioGroup>
+        `,
+      },
+    },
+  },
 } satisfies Story;
