@@ -124,8 +124,10 @@
   }
 
   /* All the Preflight declarations for the file button, limited to the Input on purpose. The Preflight
-     selector would also change the file inputs of the host app */
-  [data-slot='input']::file-selector-button {
+     selector would also change the file inputs of the host app. Inside an InputGroup, the Input has the slot
+     `input-group-control` */
+  [data-slot='input']::file-selector-button,
+  [data-slot='input-group-control']::file-selector-button {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -143,9 +145,10 @@
   }
 
   /* Firefox lowers the placeholder opacity. Limited to the Input and the Textarea on purpose, like the
-     rule above */
+     rule above. Inside an InputGroup, they have the slot `input-group-control` */
   [data-slot='input']::placeholder,
-  [data-slot='textarea']::placeholder {
+  [data-slot='textarea']::placeholder,
+  [data-slot='input-group-control']::placeholder {
     opacity: 1;
   }
 
