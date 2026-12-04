@@ -17,6 +17,12 @@ describe('Badge', () => {
     expect(screen.getByRole('link', { name: 'Releases' })).toHaveAttribute('href', '/releases');
   });
 
+  it('marks a link with the badge slot, which the link reset of the stylesheet selects', () => {
+    render(<Badge render={<a href="/releases">Releases</a>} />);
+
+    expect(screen.getByRole('link', { name: 'Releases' })).toHaveAttribute('data-slot', 'badge');
+  });
+
   it('forwards its ref', () => {
     const ref = React.createRef<HTMLSpanElement>();
 

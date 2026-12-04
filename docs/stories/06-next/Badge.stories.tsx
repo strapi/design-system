@@ -50,19 +50,28 @@ export const Base = {
 } satisfies Story;
 
 export const Variants = {
-  render: (args) => (
+  render: ({ children: _children, ...args }) => (
     <div style={ROW_STYLE}>
-      {VARIANTS.map((variant) => (
-        <Badge key={variant} {...args} variant={variant}>
-          {variant}
-        </Badge>
-      ))}
+      {VARIANTS.map((variant) =>
+        variant === 'link' ? (
+          <Badge key={variant} {...args} variant={variant} render={<a href="#releases">{variant}</a>} />
+        ) : (
+          <Badge key={variant} {...args} variant={variant}>
+            {variant}
+          </Badge>
+        ),
+      )}
     </div>
   ),
   name: 'variants',
 } satisfies Story;
 
 export const AsLink = {
-  render: () => <Badge variant="outline" render={<a href="#releases">Releases</a>} />,
+  render: () => (
+    <div style={ROW_STYLE}>
+      <Badge variant="outline" render={<a href="#releases">Releases</a>} />
+      <Badge variant="link" render={<a href="#releases">Releases</a>} />
+    </div>
+  ),
   name: 'as link',
 } satisfies Story;

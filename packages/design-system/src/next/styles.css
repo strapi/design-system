@@ -159,4 +159,12 @@
   textarea[data-slot='textarea'] {
     resize: vertical;
   }
+
+  /* The Preflight link reset, but only for a Badge that renders as a link. Without it, the browser underlines
+     that Badge. Preflight uses the selector `a`, which would also change the links of the host app */
+  a[data-slot='badge'] {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
 }
