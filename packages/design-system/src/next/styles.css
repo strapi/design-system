@@ -142,8 +142,16 @@
     appearance: button;
   }
 
-  /* Firefox lowers the placeholder opacity. Limited to the Input on purpose, like the rule above */
-  [data-slot='input']::placeholder {
+  /* Firefox lowers the placeholder opacity. Limited to the Input and the Textarea on purpose, like the
+     rule above */
+  [data-slot='input']::placeholder,
+  [data-slot='textarea']::placeholder {
     opacity: 1;
+  }
+
+  /* A Preflight reset, limited to the Textarea on purpose. Without it, the user can drag the Textarea
+     wider than its parent */
+  textarea[data-slot='textarea'] {
+    resize: vertical;
   }
 }

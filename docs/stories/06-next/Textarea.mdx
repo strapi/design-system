@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as TextareaStories from './Textarea.stories';
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+A text field for text on many lines.
+
+## Imports
+
+```js
+import { Textarea } from '@strapi/design-system/next';
+```
+
+## Usage
+
+The Textarea takes the props of a native `textarea`. It fills the width of its parent. It grows with its text in browsers that support `field-sizing`.
+
+<Canvas of={TextareaStories.Base} />
+
+## With a label
+
+Give the Textarea an `id`, and give the same value to the `htmlFor` of the label.
+
+<Canvas of={TextareaStories.WithLabel} />
+
+## Disabled
+
+<Canvas of={TextareaStories.Disabled} />
+
+## Invalid
+
+Set `aria-invalid` to show the error colour. Screen readers then announce the Textarea as invalid.
+
+<Canvas of={TextareaStories.Invalid} />
+
+## Props
+
+<ArgTypes of={TextareaStories} />
