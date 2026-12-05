@@ -16,43 +16,62 @@ import {
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
-  ComboboxClear,
+  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
   ComboboxInput,
-  ComboboxInputGroup,
   ComboboxItem,
-  ComboboxItemIndicator,
+  ComboboxLabel,
   ComboboxList,
+  ComboboxSeparator,
   ComboboxTrigger,
+  ComboboxValue,
+  useComboboxAnchor,
 } from '@strapi/design-system/next';
 ```
 
 ## Usage
 
-Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. Put `ComboboxInput`, `ComboboxClear` and `ComboboxTrigger` in `ComboboxInputGroup`, which draws the field and places the buttons. `ComboboxContent` has the width of the group, and it opens above a `/next` Drawer. Give an `aria-label` to `ComboboxTrigger` and `ComboboxClear`, because they show only an icon.
+Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. `ComboboxItem` shows a check mark when its item is selected.
 
-The parts start from the hand-written Combobox of #2082, not from the shadcn base-vega output.
+`ComboboxInput` draws the field. It shows a button that opens the list. Set `showTrigger={false}` to hide it. Set `showClear` to show a button that clears the value. When the field has a value, the clear button takes the place of the open button.
+
+`ComboboxContent` has the width of the field, and it opens above a `/next` Drawer. `ComboboxEmpty` shows its text when no option matches.
 
 <Canvas of={ComboboxStories.Base} />
 
 ### Invalid
 
-Set `aria-invalid` on `ComboboxInput` to show an error, and point `aria-describedby` at the error message. The field gets a destructive border, and its focus ring turns destructive. Inside a Base UI `Field.Root`, an invalid field gets the same look without `aria-invalid`.
+Set `aria-invalid` on `ComboboxInput` to show an error, and point `aria-describedby` at the error message. The field gets a destructive border and ring. Inside a Base UI `Field.Root`, an invalid field gets the same look without `aria-invalid`.
 
 <Canvas of={ComboboxStories.Invalid} />
 
 ### Disabled
 
-Set `disabled` on the root. The field gets a grey surface and fades to half opacity.
+Set `disabled` on the root. The field gets a grey surface, and its text and buttons fade.
 
 <Canvas of={ComboboxStories.Disabled} />
 
 ### Multiple
 
-With `multiple`, put a `ComboboxChip` for each selected value and a `ComboboxChipsInput` in `ComboboxChips`. The list opens under the chips box. Each chip has a remove button: give it a name with `removeLabel`, for example "Remove France". Backspace in the empty input removes the last chip. The arrow keys move between the chips, and Delete removes the focused chip.
+With `multiple`, put a `ComboboxChip` for each selected value and a `ComboboxChipsInput` in `ComboboxChips`. To open the list under the chips box, get a ref from `useComboboxAnchor()`. Give it to `ComboboxChips` as `ref` and to `ComboboxContent` as `anchor`.
+
+Each chip has a remove button: give it a name with `removeLabel`, for example "Remove France". Backspace in the empty input removes the last chip. The arrow keys move between the chips, and Delete removes the focused chip. Escape closes the list, and it does not remove the chips.
 
 <Canvas of={ComboboxStories.Multiple} />
+
+### Groups
+
+Give the root a list of groups as `items`. Each group has a `value` and its own `items`. In the function child of `ComboboxList`, render a `ComboboxGroup` for each group, with a `ComboboxLabel` and a `ComboboxCollection`. The label names the group for screen readers. Put a `ComboboxSeparator` between two groups to draw a line.
+
+<Canvas of={ComboboxStories.Groups} />
+
+### With a trigger
+
+To open the list from a button, render `ComboboxTrigger` as a `Button` with `render`, and put it in the root. Put a `ComboboxInput` in `ComboboxContent`, and set `showTrigger={false}` on that input. `ComboboxValue` shows the selected value in the trigger. The list has the width of the trigger, so give the trigger a width.
+
+<Canvas of={ComboboxStories.WithTrigger} />
 
 ## Props
 

@@ -1,45 +1,45 @@
 import * as React from 'react';
 
-import { fireEvent, render, screen, waitFor } from '@test/utils';
+import { fireEvent, render, screen, waitFor, within } from '@test/utils';
 
 import {
   Combobox,
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
-  ComboboxClear,
+  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
   ComboboxInput,
-  ComboboxInputGroup,
   ComboboxItem,
-  ComboboxItemIndicator,
+  ComboboxLabel,
   ComboboxList,
+  ComboboxSeparator,
   ComboboxTrigger,
+  ComboboxValue,
+  useComboboxAnchor,
 } from './combobox';
 
 const FRUITS = ['Apple', 'Banana', 'Cherry'];
 
 const Example = ({
   defaultValue = null,
+  disabled,
   onValueChange,
 }: {
   defaultValue?: string | null;
+  disabled?: boolean;
   onValueChange?: (value: string | null) => void;
 }) => (
-  <Combobox items={FRUITS} defaultValue={defaultValue} onValueChange={onValueChange}>
-    <ComboboxInputGroup>
-      <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" />
-      <ComboboxClear aria-label="Clear" />
-      <ComboboxTrigger aria-label="Open" />
-    </ComboboxInputGroup>
+  <Combobox items={FRUITS} defaultValue={defaultValue} disabled={disabled} onValueChange={onValueChange}>
+    <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
     <ComboboxContent>
       <ComboboxEmpty>No fruit found</ComboboxEmpty>
       <ComboboxList>
         {(item: string) => (
           <ComboboxItem key={item} value={item}>
             {item}
-            <ComboboxItemIndicator />
           </ComboboxItem>
         )}
       </ComboboxList>
@@ -55,6 +55,7 @@ const MultipleExample = ({
   onValueChange?: (value: string[]) => void;
 }) => {
   const [value, setValue] = React.useState(defaultValue);
+  const anchor = useComboboxAnchor();
 
   return (
     <Combobox
@@ -66,7 +67,7 @@ const MultipleExample = ({
         onValueChange?.(next);
       }}
     >
-      <ComboboxChips>
+      <ComboboxChips ref={anchor}>
         {value.map((item) => (
           <ComboboxChip key={item} removeLabel={`Remove ${item}`}>
             {item}
@@ -74,7 +75,7 @@ const MultipleExample = ({
         ))}
         <ComboboxChipsInput aria-label="Fruits" />
       </ComboboxChips>
-      <ComboboxContent>
+      <ComboboxContent anchor={anchor}>
         <ComboboxEmpty>No fruit found</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
@@ -88,12 +89,20 @@ const MultipleExample = ({
   );
 };
 
+const getInputGroup = (name: string) =>
+  screen.getByRole('combobox', { name }).closest<HTMLElement>('[data-slot="input-group"]');
+
+// Outside a labelled Field, the trigger and the clear button have no name. The trigger is the button with
+// `aria-expanded`, and the list is closed when the tests look for it. The clear button has only its slot
+const getTrigger = () => screen.getByRole('button', { expanded: false });
+const getClear = () => document.querySelector<HTMLButtonElement>('[data-slot="combobox-clear"]');
+
 describe('Combobox', () => {
   it('opens from its trigger and selects the clicked item', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<Example onValueChange={onValueChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await user.click(getTrigger());
     // The item prevents the default of pointerdown, so user-event 14.5 drops the click. A browser does not
     fireEvent.click(await screen.findByRole('option', { name: 'Banana' }));
 
@@ -166,17 +175,21 @@ describe('Combobox', () => {
     expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
   });
 
-  it('keeps the input group that anchors the popup to the chips box', () => {
-    render(
-      <Combobox items={FRUITS} multiple defaultValue={[]}>
-        {/* @ts-expect-error The chips box renders the input group, so callers cannot replace it */}
-        <ComboboxChips render={<div />}>
-          <ComboboxChipsInput aria-label="Fruits" />
-        </ComboboxChips>
-      </Combobox>,
-    );
+  it('anchors the popup to the chips box through the anchor ref', async () => {
+    const { user } = render(<MultipleExample defaultValue={['Apple']} />);
 
-    expect(screen.getByRole('group')).toContainElement(screen.getByRole('combobox', { name: 'Fruits' }));
+    const chips = document.querySelector<HTMLElement>('[data-slot="combobox-chips"]');
+
+    // jsdom computes no layout, so give the chips box a width. The input keeps a width of 0
+    chips!.getBoundingClientRect = () =>
+      ({ x: 0, y: 0, top: 0, left: 0, right: 320, bottom: 40, width: 320, height: 40, toJSON: () => ({}) }) as DOMRect;
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
+    await screen.findByRole('listbox');
+
+    const positioner = document.querySelector<HTMLElement>('[data-slot="combobox-content"]')?.parentElement;
+
+    await waitFor(() => expect(positioner?.style.getPropertyValue('--anchor-width')).toBe('320px'));
   });
 
   it('keeps a chip with a long label inside the field', () => {
@@ -253,7 +266,7 @@ describe('Combobox', () => {
   it('opens the list from a press on the input group around the input', async () => {
     const { user } = render(<Example />);
 
-    await user.click(screen.getByRole('group'));
+    await user.click(getInputGroup('Fruit')!);
 
     expect(await screen.findByRole('option', { name: 'Apple' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
@@ -263,13 +276,13 @@ describe('Combobox', () => {
     render(<Example />);
 
     // Forced colors drop the ring shadow, and the inputs have no border or outline
-    expect(screen.getByRole('group')).toHaveClass('forced-colors:focus-within:outline-2');
+    expect(getInputGroup('Fruit')).toHaveClass('forced-colors:focus-within:outline-2');
   });
 
   it('adds no space for the empty text when items match', async () => {
     const { user } = render(<Example />);
 
-    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await user.click(getTrigger());
     await screen.findByRole('option', { name: 'Apple' });
 
     const empty = document.querySelector('[data-slot="combobox-empty"]');
@@ -297,49 +310,142 @@ describe('Combobox', () => {
   });
 
   it('shows an icon in the trigger, the clear button and the selected item', async () => {
+    // Without a value, the trigger shows and the clear button is not there
+    const { unmount } = render(<Example />);
+
+    expect(getTrigger().querySelector('svg')).toBeInTheDocument();
+    expect(getClear()).not.toBeInTheDocument();
+
+    unmount();
+
+    // With a value, the clear button takes the place of the trigger, so the list opens from the input
     const { user } = render(<Example defaultValue="Banana" />);
 
-    expect(screen.getByRole('button', { name: 'Open' }).querySelector('svg')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Clear' }).querySelector('svg')).toBeInTheDocument();
+    expect(getClear()?.querySelector('svg')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }));
 
     expect((await screen.findByRole('option', { name: 'Banana' })).querySelector('svg')).toBeInTheDocument();
     expect(screen.getByRole('option', { name: 'Apple' }).querySelector('svg')).not.toBeInTheDocument();
+  });
+
+  it('disables the input and its buttons from the root', () => {
+    // Without a value, the trigger shows
+    const { unmount } = render(<Example disabled />);
+
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeDisabled();
+    expect(getTrigger()).toBeDisabled();
+
+    unmount();
+
+    // With a value, the clear button shows
+    render(<Example defaultValue="Banana" disabled />);
+
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeDisabled();
+    expect(getClear()).toBeDisabled();
   });
 
   it('clears the value from the clear button', async () => {
     const onValueChange = jest.fn();
     const { user } = render(<Example defaultValue="Banana" onValueChange={onValueChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    await user.click(getClear()!);
 
     await waitFor(() => expect(onValueChange).toHaveBeenCalledWith(null, expect.anything()));
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('');
   });
 
+  it('shows the selected value in a trigger with ComboboxValue', async () => {
+    const triggerRef = React.createRef<HTMLButtonElement>();
+
+    const { user } = render(
+      <Combobox items={FRUITS} defaultValue="Banana">
+        <ComboboxTrigger ref={triggerRef} aria-label="Fruit">
+          <ComboboxValue />
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput aria-label="Search fruits" showTrigger={false} />
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+
+    // With the input in the popup, the trigger is the combobox
+    const trigger = screen.getByRole('combobox', { name: 'Fruit' });
+
+    expect(triggerRef.current).toBe(trigger);
+    expect(trigger).toHaveTextContent('Banana');
+
+    await user.click(trigger);
+    fireEvent.click(await screen.findByRole('option', { name: 'Cherry' }));
+
+    await waitFor(() => expect(trigger).toHaveTextContent('Cherry'));
+  });
+
+  it('names each group of items with its ComboboxLabel', async () => {
+    const groups = [
+      { value: 'Fruits', items: ['Apple', 'Banana'] },
+      { value: 'Vegetables', items: ['Carrot', 'Leek'] },
+    ];
+
+    const { user } = render(
+      <Combobox items={groups}>
+        <ComboboxInput aria-label="Food" />
+        <ComboboxContent>
+          <ComboboxList>
+            {(group: (typeof groups)[number], index: number) => (
+              <ComboboxGroup key={group.value} items={group.items}>
+                <ComboboxLabel>{group.value}</ComboboxLabel>
+                <ComboboxCollection>
+                  {(item: string) => (
+                    <ComboboxItem key={item} value={item}>
+                      {item}
+                    </ComboboxItem>
+                  )}
+                </ComboboxCollection>
+                {index < groups.length - 1 && <ComboboxSeparator />}
+              </ComboboxGroup>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+
+    await user.click(getTrigger());
+
+    const fruits = await screen.findByRole('group', { name: 'Fruits' });
+    const vegetables = screen.getByRole('group', { name: 'Vegetables' });
+
+    expect(within(fruits).getByRole('option', { name: 'Apple' })).toBeInTheDocument();
+    expect(within(vegetables).getByRole('option', { name: 'Leek' })).toBeInTheDocument();
+
+    // A listbox holds only options and groups, so Base UI gives the separator `role="presentation"`
+    const separators = document.querySelectorAll('[data-slot="combobox-separator"]');
+
+    expect(separators).toHaveLength(1);
+    expect(fruits).toContainElement(separators[0] as HTMLElement);
+    expect(separators[0]).toHaveAttribute('role', 'presentation');
+  });
+
   it('forwards its refs', async () => {
     const inputRef = React.createRef<HTMLInputElement>();
-    const triggerRef = React.createRef<HTMLButtonElement>();
-    const groupRef = React.createRef<HTMLDivElement>();
     const contentRef = React.createRef<HTMLDivElement>();
-    const indicatorRef = React.createRef<HTMLSpanElement>();
-    const clearRef = React.createRef<HTMLButtonElement>();
     const itemRef = React.createRef<HTMLDivElement>();
 
     const { user } = render(
       <Combobox items={FRUITS} defaultValue="Apple">
-        <ComboboxInputGroup ref={groupRef}>
-          <ComboboxInput ref={inputRef} aria-label="Fruit" />
-          <ComboboxClear ref={clearRef} aria-label="Clear" />
-          <ComboboxTrigger ref={triggerRef} aria-label="Open" />
-        </ComboboxInputGroup>
+        <ComboboxInput ref={inputRef} aria-label="Fruit" />
         <ComboboxContent ref={contentRef}>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} ref={item === 'Apple' ? itemRef : undefined} value={item}>
                 {item}
-                <ComboboxItemIndicator ref={indicatorRef} />
               </ComboboxItem>
             )}
           </ComboboxList>
@@ -348,18 +454,13 @@ describe('Combobox', () => {
     );
 
     expect(inputRef.current).toBe(screen.getByRole('combobox', { name: 'Fruit' }));
-    expect(triggerRef.current).toBe(screen.getByRole('button', { name: 'Open' }));
-    expect(clearRef.current).toBe(screen.getByRole('button', { name: 'Clear' }));
-    expect(groupRef.current).toBe(screen.getByRole('group'));
 
-    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await user.click(getTrigger());
 
     const option = await screen.findByRole('option', { name: 'Apple' });
 
     expect(contentRef.current).toContainElement(option);
     expect(itemRef.current).toBe(option);
-    expect(indicatorRef.current).toBeInstanceOf(HTMLSpanElement);
-    expect(option).toContainElement(indicatorRef.current);
   });
 
   it('forwards the refs of the chips parts', () => {
