@@ -67,6 +67,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   --z-index-overlay: 300; /* same as `zIndices.overlay` of the old DS */
+  --z-index-popover: 500; /* same as `zIndices.popover` of the old DS */
 }
 
 @theme inline {
