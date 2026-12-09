@@ -42,11 +42,11 @@ type Story = StoryObj<typeof Field>;
 
 export const Base = {
   name: 'base',
-  render: function Render() {
+  render: function Render(args) {
     const id = useId();
 
     return (
-      <Field>
+      <Field {...args}>
         <FieldLabel htmlFor={`${id}-title`}>Title</FieldLabel>
         <Input id={`${id}-title`} placeholder="My first article" aria-describedby={`${id}-description`} />
         <FieldDescription id={`${id}-description`}>The title shows in the list of articles.</FieldDescription>
@@ -80,11 +80,11 @@ export const Base = {
 
 export const Invalid = {
   name: 'invalid',
-  render: function Render() {
+  render: function Render(args) {
     const id = useId();
 
     return (
-      <Field data-invalid>
+      <Field {...args} data-invalid>
         <FieldLabel htmlFor={`${id}-slug`}>Slug</FieldLabel>
         <Input id={`${id}-slug`} defaultValue="My article" aria-invalid aria-describedby={`${id}-error`} />
         <FieldError
@@ -130,6 +130,7 @@ export const Invalid = {
 
 export const Fieldset = {
   name: 'fieldset',
+  argTypes: { orientation: { control: false } },
   render: function Render() {
     const id = useId();
 

@@ -39,11 +39,6 @@ const meta: Meta<RadioGroupArgs> = {
       </div>
     ),
   ],
-  args: {
-    defaultValue: 'central',
-    disabled: false,
-    onValueChange: fn(),
-  },
   argTypes: {
     defaultValue: {
       control: 'select',
@@ -62,6 +57,11 @@ type Story = StoryObj<RadioGroupArgs>;
 
 export const Base = {
   name: 'base',
+  args: {
+    defaultValue: 'central',
+    disabled: false,
+    onValueChange: fn(),
+  },
   render: function Render(args) {
     const id = useId();
 
