@@ -160,6 +160,21 @@
     resize: vertical;
   }
 
+  /* The Preflight resets for a fieldset and its legend, limited to FieldSet and FieldLegend on purpose. Without
+     them, the browser draws a border and a padding around the set */
+  fieldset[data-slot='field-set'],
+  legend[data-slot='field-legend'] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* shadcn gives every border this default. Limited to FieldLabel on purpose: a choice card draws a border
+     with no colour class */
+  [data-slot='field-label'] {
+    border-color: var(--border);
+  }
+
   /* The Preflight link reset, but only for a Badge that renders as a link. Without it, the browser underlines
      that Badge. Preflight uses the selector `a`, which would also change the links of the host app */
   a[data-slot='badge'] {
