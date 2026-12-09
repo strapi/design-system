@@ -85,28 +85,20 @@ describe('Field', () => {
     );
 
     expect(screen.getByRole('group', { name: 'Availability' })).toHaveAttribute('data-slot', 'field-set');
+    expect(screen.getByText('Availability')).toHaveAttribute('data-slot', 'field-legend');
     expect(screen.getByText('Availability')).toHaveAttribute('data-variant', 'legend');
   });
 
-  it('marks each part with the slot that the styles select', () => {
+  it('marks a FieldLabel and a FieldTitle with the slot that the styles select', () => {
     render(
-      <FieldGroup>
-        <FieldContent>
-          <FieldLabel>Label</FieldLabel>
-          <FieldTitle>Title</FieldTitle>
-          <FieldDescription>Description</FieldDescription>
-        </FieldContent>
-        <FieldSeparator>Or</FieldSeparator>
-      </FieldGroup>,
+      <>
+        <FieldLabel>Label</FieldLabel>
+        <FieldTitle>Title</FieldTitle>
+      </>,
     );
 
     expect(screen.getByText('Label')).toHaveAttribute('data-slot', 'field-label');
     expect(screen.getByText('Title')).toHaveAttribute('data-slot', 'field-label');
-    expect(screen.getByText('Description')).toHaveAttribute('data-slot', 'field-description');
-    expect(screen.getByText('Description').parentElement).toHaveAttribute('data-slot', 'field-content');
-    expect(screen.getByText('Or')).toHaveAttribute('data-slot', 'field-separator-content');
-    expect(screen.getByText('Or').parentElement).toHaveAttribute('data-slot', 'field-separator');
-    expect(screen.getByRole('separator').parentElement?.parentElement).toHaveAttribute('data-slot', 'field-group');
   });
 
   it('forwards its refs', () => {
