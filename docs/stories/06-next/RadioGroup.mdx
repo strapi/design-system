@@ -16,7 +16,7 @@ import { RadioGroup, RadioGroupItem } from '@strapi/design-system/next';
 
 ## Usage
 
-Give each `RadioGroupItem` a `value`, and set `defaultValue` on the `RadioGroup` to check an item on the first render. Put each item and its `FieldLabel` in a `Field` with `orientation="horizontal"`. Give the item an `id`, and give the same value to `htmlFor` on the label. `useId` makes ids that stay unique when the group shows more than once. Give the `RadioGroup` an `aria-label` or an `aria-labelledby` to name the group, or put it in a fieldset.
+Give each `RadioGroupItem` a `value`, and set `defaultValue` on the `RadioGroup` to check an item on the first render. Put each item and its `FieldLabel` in a `Field` with `orientation="horizontal"`. Give the item an `id`, and give the same value to `htmlFor` on the label. `useId` makes ids that stay unique when the group shows more than once. Give the `RadioGroup` an `aria-label` or an `aria-labelledby` to name the group.
 
 The arrow keys move the check from one item to the next. Give the `RadioGroup` a `name` to send its value with a native `<form>`.
 
@@ -30,7 +30,7 @@ Put the `FieldLabel` and a `FieldDescription` in a `FieldContent`, after the ite
 
 ### Fieldset
 
-Put the `RadioGroup` in a `FieldSet`. The `FieldLegend` names the group, so the `RadioGroup` needs no `aria-label`. `variant="label"` gives the legend the size of a label.
+Put the `RadioGroup` in a `FieldSet`. The `FieldLegend` names the fieldset, but not the `RadioGroup` in it. A screen reader that goes directly to the radio group reads no name. To name the `RadioGroup` too, give the legend an `id` and point `aria-labelledby` on the `RadioGroup` at it. `variant="label"` gives the legend the size of a label.
 
 <Canvas of={RadioGroupStories.Fieldset} />
 
