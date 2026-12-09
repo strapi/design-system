@@ -412,10 +412,9 @@ describe('Combobox', () => {
     const chip = document.querySelector('[data-slot="combobox-chip"]');
 
     expect(chip).toHaveFocus();
-    // Only `!` beats the global `:focus-visible` outline of the old DS, as on the inputs
-    expect(chip).toHaveClass('outline-none!');
+    expect(chip).toHaveClass('outline-none', 'focus-visible:ring-2');
     // Forced colors drop the ring shadow, so the chip needs its own outline
-    expect(chip).toHaveClass('forced-colors:focus-visible:outline-2!', 'forced-colors:focus-visible:outline-solid!');
+    expect(chip).toHaveClass('forced-colors:focus-visible:outline-2', 'forced-colors:focus-visible:outline-solid');
   });
 
   it('requires a remove label on a chip whose remove button can show', () => {
