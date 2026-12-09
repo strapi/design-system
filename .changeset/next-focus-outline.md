@@ -2,4 +2,4 @@
 '@strapi/design-system': patch
 ---
 
-Keep the global `:focus-visible` outline off the `/next` parts, so a focused `/next` part shows only its own ring.
+The global `:focus-visible` outline no longer applies to elements that have a `data-slot` attribute. Every `/next` part sets `data-slot`, so the old outline no longer shows on top of their own focus style. Your own elements with `data-slot` now show their own focus style, or the browser default outline.
