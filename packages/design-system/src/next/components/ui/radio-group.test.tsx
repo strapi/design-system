@@ -96,6 +96,17 @@ describe('RadioGroup', () => {
     expect(radio).toHaveClass('data-disabled:cursor-not-allowed', 'data-disabled:opacity-50');
   });
 
+  it('shows only its own focus ring, without the outline of the old DS', () => {
+    render(
+      <RadioGroup aria-label="Availability">
+        <RadioGroupItem value="central" aria-label="Central" />
+      </RadioGroup>,
+    );
+
+    // Only `!` beats the global `:focus-visible` outline of the old DS, as on the inputs
+    expect(screen.getByRole('radio', { name: 'Central' })).toHaveClass('outline-none!');
+  });
+
   it('forwards its refs', () => {
     const groupRef = React.createRef<HTMLDivElement>();
     const itemRef = React.createRef<HTMLSpanElement>();
