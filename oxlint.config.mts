@@ -84,13 +84,6 @@ export default defineConfig({
       },
     },
     {
-      files: ['docs/stories/06-next/RadioGroup.stories.tsx'],
-      rules: {
-        // A radio card nests its title and description one level deeper than the default depth of 2
-        'jsx-a11y/label-has-associated-control': ['error', { controlComponents: ['RadioGroupItem'], depth: 3 }],
-      },
-    },
-    {
       files: ['**/*.{spec,test}.{ts,tsx,js,jsx}'],
       env: {
         jest: true,
