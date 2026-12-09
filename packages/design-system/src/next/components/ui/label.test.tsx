@@ -17,6 +17,18 @@ describe('Label', () => {
     expect(screen.getByRole('textbox', { name: 'Title' })).toBeInTheDocument();
   });
 
+  it('fades next to a disabled native input', () => {
+    render(
+      <>
+        <input id="title" className="peer" disabled />
+        <Label htmlFor="title">Title</Label>
+      </>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Title' })).toBeDisabled();
+    expect(screen.getByText('Title')).toHaveClass('peer-disabled:opacity-50');
+  });
+
   it('fades next to a disabled radio, which sets data-disabled and not the disabled attribute', () => {
     render(
       <RadioGroup aria-label="Availability">
