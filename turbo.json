@@ -24,7 +24,8 @@
       "dependsOn": ["^build"]
     },
     "test:unit": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "env": ["CI"]
     },
     "test:ts": {
       "dependsOn": ["^build"]

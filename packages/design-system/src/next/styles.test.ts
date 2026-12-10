@@ -47,6 +47,7 @@ let source: Root;
 let tokens: Root;
 let tailwindTheme: Root;
 let consumer: Awaited<ReturnType<typeof compile>>;
+let shadcnStylesheetPath: string;
 
 beforeAll(async () => {
   const sourceCss = await readFile(join(__dirname, 'styles.css'), 'utf8');
@@ -73,6 +74,7 @@ beforeAll(async () => {
   const consumerCss = await readFile(join(__dirname, 'source.css'), 'utf8');
 
   if (!shadcnPath) throw new Error('Tailwind did not resolve the shadcn stylesheet');
+  shadcnStylesheetPath = shadcnPath;
   if (!consumerCss.includes(BUILT_STYLES_IMPORT)) throw new Error('source.css no longer imports the built stylesheet');
 
   consumer = await compile(consumerCss.replace(BUILT_STYLES_IMPORT, ''), {
@@ -170,8 +172,10 @@ describeBuilt('the built package', () => {
   it('ships the shadcn licence with the shadcn copy', async () => {
     const css = await readFile(join(DIST, 'shadcn-tailwind.css'), 'utf8');
 
-    expect(css).toMatch(/^\/\*! shadcn@\d+\.\d+\.\d+\/tailwind\.css\n\nMIT License\n\nCopyright \(c\) \d{4} shadcn\n/);
-    expect(css.slice(0, css.indexOf('*/'))).toContain('THE SOFTWARE IS PROVIDED "AS IS"');
+    const licence = await readFile(join(shadcnStylesheetPath, '../../LICENSE.md'), 'utf8');
+
+    expect(css).toMatch(/^\/\*! shadcn@\d+\.\d+\.\d+\/tailwind\.css\n/);
+    expect(css.slice(0, css.indexOf('*/'))).toContain(licence.trim());
   });
 });
 
