@@ -5,12 +5,12 @@ import { render, screen } from '@testing-library/react';
 import { Separator } from './separator';
 
 describe('Separator', () => {
-  it('sizes each orientation with data-orientation, which Base UI writes', () => {
+  it('sizes each orientation with the shadcn variants', () => {
     render(<Separator />);
 
     const separator = screen.getByRole('separator');
 
-    expect(separator).toHaveClass('data-[orientation=horizontal]:h-px', 'data-[orientation=vertical]:w-px');
+    expect(separator).toHaveClass('data-horizontal:h-px', 'data-vertical:w-px');
   });
 
   it('forwards its ref', () => {

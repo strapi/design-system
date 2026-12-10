@@ -54,7 +54,7 @@ beforeAll(async () => {
     readFile(tailwindThemePath, 'utf8'),
   ]);
 
-  stylesheet = parse(compiler.build(['bg-primary']));
+  stylesheet = parse(compiler.build(['bg-primary', 'data-horizontal:h-px']));
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
@@ -69,6 +69,17 @@ describe('the compiled stylesheet', () => {
 
     expect(utilities).toHaveLength(1);
     expect(utilities[0].parent?.type).toBe('root');
+  });
+
+  it('compiles the shadcn data-horizontal variant to the data-orientation attribute that Base UI writes', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules(/data-horizontal/, (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(rules[0].selector).toContain('[data-orientation="horizontal"]');
+    expect(properties(rules[0], /^height$/).get('height')).toBe('1px');
   });
 });
 
