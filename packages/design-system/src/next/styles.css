@@ -162,8 +162,7 @@
     resize: vertical;
   }
 
-  /* The Preflight resets for a fieldset and its legend, limited to FieldSet and FieldLegend on purpose. Without
-     them, the browser draws a border and a padding around the set */
+  /* Removes the browser border and padding from FieldSet and FieldLegend */
   fieldset[data-slot='field-set'],
   legend[data-slot='field-legend'] {
     margin: 0;
@@ -171,8 +170,7 @@
     border: 0;
   }
 
-  /* shadcn gives every border this default. Limited to FieldLabel on purpose: a choice card draws a border
-     with no colour class */
+  /* shadcn border color default, only for FieldLabel: a choice card has a border with no color class */
   [data-slot='field-label'] {
     border-color: var(--border);
   }
