@@ -274,7 +274,7 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
         data-slot="combobox-chip"
         className={cn(
           'flex h-[calc(--spacing(5.5))] w-fit max-w-full items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0',
-          'outline-none! focus-visible:ring-2 focus-visible:ring-ring forced-colors:focus-visible:outline-2! forced-colors:focus-visible:outline-solid!',
+          'outline-none focus-visible:ring-2 focus-visible:ring-ring forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid',
           className,
         )}
         {...props}
@@ -309,7 +309,7 @@ const ComboboxChipsInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.
           }
         }}
         className={cn(
-          'min-w-16 flex-1 border-0 p-0 outline-none! placeholder:text-muted-foreground',
+          'min-w-16 flex-1 border-0 p-0 outline-none placeholder:text-muted-foreground',
           className,
         )}
         {...props}
