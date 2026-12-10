@@ -45,13 +45,26 @@ const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clea
   },
 );
 
-type ComboboxInputProps = ComboboxPrimitive.Input.Props & {
-  showTrigger?: boolean;
-  showClear?: boolean;
-};
+// Without `ref` here, `forwardRef` splits the union and the error no longer names the missing label
+type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, 'ref'> &
+  ({ showTrigger: false; triggerLabel?: string } | { showTrigger?: boolean; triggerLabel: string }) &
+  ({ showClear?: false; clearLabel?: string } | { showClear: boolean; clearLabel: string });
 
 const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
-  ({ className, children, disabled = false, showTrigger = true, showClear = false, ...props }, ref) => {
+  (
+    {
+      className,
+      children,
+      disabled = false,
+      showTrigger = true,
+      showClear = false,
+      triggerLabel,
+      clearLabel,
+      onKeyDown,
+      ...props
+    },
+    ref,
+  ) => {
     return (
       <ComboboxPrimitive.InputGroup
         render={
@@ -68,6 +81,13 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
         <ComboboxPrimitive.Input
           ref={ref}
           disabled={disabled}
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+            // Base UI clears the value on Escape when the list is closed
+            if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') {
+              event.preventBaseUIHandler();
+            }
+          }}
           render={<InputGroupInput className="pl-4" />}
           {...props}
         />
@@ -80,9 +100,11 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
               data-slot="input-group-button"
               className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
               disabled={disabled}
+              tabIndex={-1}
+              aria-label={triggerLabel}
             />
           )}
-          {showClear && <ComboboxClear disabled={disabled} />}
+          {showClear && <ComboboxClear disabled={disabled} aria-label={clearLabel} />}
         </InputGroupAddon>
         {children}
       </ComboboxPrimitive.InputGroup>
@@ -91,12 +113,16 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
 );
 
 type ComboboxContentProps = ComboboxPrimitive.Popup.Props &
-  Pick<ComboboxPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'>;
+  Pick<ComboboxPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'> &
+  Pick<ComboboxPrimitive.Portal.Props, 'container'>;
 
 const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
-  ({ className, side = 'bottom', sideOffset = 6, align = 'start', alignOffset = 0, anchor, ...props }, ref) => {
+  (
+    { className, side = 'bottom', sideOffset = 6, align = 'start', alignOffset = 0, anchor, container, ...props },
+    ref,
+  ) => {
     return (
-      <ComboboxPrimitive.Portal>
+      <ComboboxPrimitive.Portal container={container}>
         <ComboboxPrimitive.Positioner
           side={side}
           sideOffset={sideOffset}
@@ -110,7 +136,7 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
             data-slot="combobox-content"
             data-chips={!!anchor}
             className={cn(
-              'group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none',
+              'group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none',
               className,
             )}
             {...props}
@@ -238,7 +264,7 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
         data-slot="combobox-chip"
         className={cn(
           'flex h-[calc(--spacing(5.5))] w-fit max-w-full items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0',
-          'outline-none! focus-visible:ring-2 focus-visible:ring-ring',
+          'outline-none! focus-visible:ring-2 focus-visible:ring-ring forced-colors:focus-visible:outline-2! forced-colors:focus-visible:outline-solid!',
           className,
         )}
         {...props}
@@ -265,6 +291,7 @@ const ComboboxChipsInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.
         data-slot="combobox-chip-input"
         onKeyDown={(event) => {
           onKeyDown?.(event);
+          // Base UI clears the value on Escape when the list is closed
           if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') {
             event.preventBaseUIHandler();
           }

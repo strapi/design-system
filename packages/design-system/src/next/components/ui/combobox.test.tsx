@@ -33,7 +33,13 @@ const Example = ({
   onValueChange?: (value: string | null) => void;
 }) => (
   <Combobox items={FRUITS} defaultValue={defaultValue} disabled={disabled} onValueChange={onValueChange}>
-    <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
+    <ComboboxInput
+      aria-label="Fruit"
+      placeholder="Pick a fruit"
+      triggerLabel="Show the fruits"
+      showClear
+      clearLabel="Clear the fruit"
+    />
     <ComboboxContent>
       <ComboboxEmpty>No fruit found</ComboboxEmpty>
       <ComboboxList>
@@ -92,10 +98,8 @@ const MultipleExample = ({
 const getInputGroup = (name: string) =>
   screen.getByRole('combobox', { name }).closest<HTMLElement>('[data-slot="input-group"]');
 
-// Outside a labelled Field, the trigger and the clear button have no name. The trigger is the button with
-// `aria-expanded`, and the list is closed when the tests look for it. The clear button has only its slot
-const getTrigger = () => screen.getByRole('button', { expanded: false });
-const getClear = () => document.querySelector<HTMLButtonElement>('[data-slot="combobox-clear"]');
+const getTrigger = (name = 'Show the fruits') => screen.getByRole('button', { name });
+const getClear = () => screen.queryByRole('button', { name: 'Clear the fruit' });
 
 describe('Combobox', () => {
   it('opens from its trigger and selects the clicked item', async () => {
@@ -175,6 +179,87 @@ describe('Combobox', () => {
     expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
   });
 
+  it('keeps the value on Escape when the list is closed and lets the key reach the parent', async () => {
+    const onValueChange = jest.fn();
+    const onParentKeyDown = jest.fn();
+    const { user } = render(
+      <div role="presentation" onKeyDown={(event) => onParentKeyDown(event.key)}>
+        <Example defaultValue="Apple" onValueChange={onValueChange} />
+      </div>,
+    );
+
+    await user.tab();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Apple');
+    expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
+  });
+
+  it('keeps the open button out of the Tab order and names it', async () => {
+    const { user } = render(
+      <>
+        <Example />
+        <button type="button">After</button>
+      </>,
+    );
+
+    await user.tab();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
+    await user.tab();
+
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Show the fruits' })).toBeInTheDocument();
+  });
+
+  it('names the clear button', () => {
+    render(<Example defaultValue="Apple" />);
+
+    expect(screen.getByRole('button', { name: 'Clear the fruit' })).toBeInTheDocument();
+  });
+
+  it('requires a label on each button that can show', () => {
+    // @ts-expect-error The open button shows by default and shows only an icon
+    const noTriggerLabel: React.ComponentProps<typeof ComboboxInput> = {};
+    // @ts-expect-error The clear button shows only an icon
+    const noClearLabel: React.ComponentProps<typeof ComboboxInput> = { triggerLabel: 'Show', showClear: true };
+    const noTrigger: React.ComponentProps<typeof ComboboxInput> = { showTrigger: false };
+    const hasValue = FRUITS.includes('Apple');
+    const computedClear: React.ComponentProps<typeof ComboboxInput> = {
+      triggerLabel: 'Show',
+      showClear: hasValue,
+      clearLabel: 'Clear',
+    };
+
+    expect([noTriggerLabel, noClearLabel, noTrigger, computedClear]).toHaveLength(4);
+  });
+
+  it('opens the list in the given container', async () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+
+    const { user } = render(
+      <Combobox items={FRUITS}>
+        <ComboboxInput aria-label="Fruit" triggerLabel="Show the fruits" />
+        <ComboboxContent container={container}>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+
+    await user.click(getTrigger());
+
+    expect(container).toContainElement(await screen.findByRole('listbox'));
+    container.remove();
+  });
+
   it('anchors the popup to the chips box through the anchor ref', async () => {
     const { user } = render(<MultipleExample defaultValue={['Apple']} />);
 
@@ -223,6 +308,8 @@ describe('Combobox', () => {
     expect(chip).toHaveFocus();
     // Only `!` beats the global `:focus-visible` outline of the old DS, as on the inputs
     expect(chip).toHaveClass('outline-none!');
+    // Forced colors drop the ring shadow, so the chip needs its own outline
+    expect(chip).toHaveClass('forced-colors:focus-visible:outline-2!', 'forced-colors:focus-visible:outline-solid!');
   });
 
   it('requires a remove label on every chip', () => {
@@ -396,7 +483,7 @@ describe('Combobox', () => {
 
     const { user } = render(
       <Combobox items={groups}>
-        <ComboboxInput aria-label="Food" />
+        <ComboboxInput aria-label="Food" triggerLabel="Show the food" />
         <ComboboxContent>
           <ComboboxList>
             {(group: (typeof groups)[number], index: number) => (
@@ -417,7 +504,7 @@ describe('Combobox', () => {
       </Combobox>,
     );
 
-    await user.click(getTrigger());
+    await user.click(getTrigger('Show the food'));
 
     const fruits = await screen.findByRole('group', { name: 'Fruits' });
     const vegetables = screen.getByRole('group', { name: 'Vegetables' });
@@ -440,7 +527,7 @@ describe('Combobox', () => {
 
     const { user } = render(
       <Combobox items={FRUITS} defaultValue="Apple">
-        <ComboboxInput ref={inputRef} aria-label="Fruit" />
+        <ComboboxInput ref={inputRef} aria-label="Fruit" triggerLabel="Show the fruits" />
         <ComboboxContent ref={contentRef}>
           <ComboboxList>
             {(item: string) => (

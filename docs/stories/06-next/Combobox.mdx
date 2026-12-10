@@ -35,9 +35,9 @@ import {
 
 Give the options to the root as `items`, and render each one from the function child of `ComboboxList`. The list filters on the text of the input. `ComboboxItem` shows a check mark when its item is selected.
 
-`ComboboxInput` draws the field. It shows a button that opens the list. Set `showTrigger={false}` to hide it. Set `showClear` to show a button that clears the value. When the field has a value, the clear button takes the place of the open button.
+`ComboboxInput` draws the field. It shows a button that opens the list: give it a name with `triggerLabel`, for example "Show the fruits". Set `showTrigger={false}` to hide it. Set `showClear` to show a button that clears the value, and give it a name with `clearLabel`. When the field has a value, the clear button takes the place of the open button. Both buttons stay out of the Tab order: ArrowDown opens the list from the input. Escape closes an open list, and it does not clear the value.
 
-`ComboboxContent` has the width of the field, and it opens above a `/next` Drawer. `ComboboxEmpty` shows its text when no option matches.
+`ComboboxContent` has the width of the field, and it opens above a `/next` Drawer. Inside a dialog that blocks the pointer outside it, such as the old DS `Modal`, give the dialog element to `ComboboxContent` as `container`. `ComboboxEmpty` shows its text when no option matches.
 
 <Canvas of={ComboboxStories.Base} />
 

@@ -66,7 +66,13 @@ const meta: Meta<typeof Combobox> = {
   ],
   render: () => (
     <Combobox items={FRUITS}>
-      <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
+      <ComboboxInput
+        aria-label="Fruit"
+        placeholder="Pick a fruit"
+        triggerLabel="Show the fruits"
+        showClear
+        clearLabel="Clear the fruit"
+      />
       <ComboboxContent>
         <ComboboxEmpty>No fruit found</ComboboxEmpty>
         <ComboboxList>
@@ -104,7 +110,13 @@ export const Base = {
 
           export const FruitCombobox = () => (
             <Combobox items={fruits}>
-              <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
+              <ComboboxInput
+                aria-label="Fruit"
+                placeholder="Pick a fruit"
+                triggerLabel="Show the fruits"
+                showClear
+                clearLabel="Clear the fruit"
+              />
               <ComboboxContent>
                 <ComboboxEmpty>No fruit found</ComboboxEmpty>
                 <ComboboxList>
@@ -134,7 +146,9 @@ export const Invalid = {
           <ComboboxInput
             aria-label="Fruit"
             placeholder="Pick a fruit"
+            triggerLabel="Show the fruits"
             showClear
+            clearLabel="Clear the fruit"
             aria-invalid
             aria-describedby={errorId}
           />
@@ -182,7 +196,9 @@ export const Invalid = {
                   <ComboboxInput
                     aria-label="Fruit"
                     placeholder="Pick a fruit"
+                    triggerLabel="Show the fruits"
                     showClear
+                    clearLabel="Clear the fruit"
                     aria-invalid
                     aria-describedby={errorId}
                   />
@@ -213,7 +229,13 @@ export const Disabled = {
   name: 'disabled',
   render: () => (
     <Combobox items={FRUITS} disabled>
-      <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
+      <ComboboxInput
+        aria-label="Fruit"
+        placeholder="Pick a fruit"
+        triggerLabel="Show the fruits"
+        showClear
+        clearLabel="Clear the fruit"
+      />
       <ComboboxContent>
         <ComboboxEmpty>No fruit found</ComboboxEmpty>
         <ComboboxList>
@@ -243,7 +265,13 @@ export const Disabled = {
 
           export const DisabledFruitCombobox = () => (
             <Combobox items={fruits} disabled>
-              <ComboboxInput aria-label="Fruit" placeholder="Pick a fruit" showClear />
+              <ComboboxInput
+                aria-label="Fruit"
+                placeholder="Pick a fruit"
+                triggerLabel="Show the fruits"
+                showClear
+                clearLabel="Clear the fruit"
+              />
               <ComboboxContent>
                 <ComboboxEmpty>No fruit found</ComboboxEmpty>
                 <ComboboxList>
@@ -371,7 +399,7 @@ export const Groups = {
   name: 'groups',
   render: () => (
     <Combobox items={PRODUCE}>
-      <ComboboxInput aria-label="Produce" placeholder="Pick a fruit or a vegetable" />
+      <ComboboxInput aria-label="Produce" placeholder="Pick a fruit or a vegetable" triggerLabel="Show the produce" />
       <ComboboxContent>
         <ComboboxEmpty>Nothing found</ComboboxEmpty>
         <ComboboxList>
@@ -413,7 +441,7 @@ export const Groups = {
 
           export const ProduceCombobox = () => (
             <Combobox items={produce}>
-              <ComboboxInput aria-label="Produce" placeholder="Pick a fruit or a vegetable" />
+              <ComboboxInput aria-label="Produce" placeholder="Pick a fruit or a vegetable" triggerLabel="Show the produce" />
               <ComboboxContent>
                 <ComboboxEmpty>Nothing found</ComboboxEmpty>
                 <ComboboxList>
