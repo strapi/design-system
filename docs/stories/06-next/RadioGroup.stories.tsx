@@ -68,7 +68,8 @@ export const Base = {
     const id = useId();
 
     return (
-      <RadioGroup aria-label="Content availability" {...args}>
+      // `defaultValue` applies only on the first render, so a new value from the control mounts a new group
+      <RadioGroup key={args.defaultValue} aria-label="Content availability" {...args}>
         {OPTIONS.map((option) => (
           <Field key={option.value} orientation="horizontal">
             <RadioGroupItem value={option.value} id={`${id}-${option.value}`} />
