@@ -2,4 +2,4 @@
 '@strapi/design-system': minor
 ---
 
-The `/next` `Combobox` and `Popover` popups now animate when they open and close, as in shadcn.
+The `/next` `Combobox`, `Popover` and `Tooltip` popups now animate when they open and close, as in shadcn.
