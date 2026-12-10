@@ -54,7 +54,7 @@ beforeAll(async () => {
     readFile(tailwindThemePath, 'utf8'),
   ]);
 
-  stylesheet = parse(compiler.build(['bg-primary', 'data-horizontal:h-px']));
+  stylesheet = parse(compiler.build(['bg-primary', 'data-horizontal:h-px', 'data-open:animate-in']));
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
@@ -80,6 +80,16 @@ describe('the compiled stylesheet', () => {
     expect(rules).toHaveLength(1);
     expect(rules[0].selector).toContain('[data-orientation="horizontal"]');
     expect(properties(rules[0], /^height$/).get('height')).toBe('1px');
+  });
+
+  it('compiles the tw-animate-css animate-in utility', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules(/animate-in/, (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(properties(rules[0], /^animation$/).has('animation')).toBe(true);
   });
 });
 
