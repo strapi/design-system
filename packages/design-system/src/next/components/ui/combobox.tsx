@@ -45,10 +45,10 @@ const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clea
   },
 );
 
-// Without `ref` here, `forwardRef` splits the union and the error no longer names the missing label
+// Without the `Omit` of `ref`, `forwardRef` splits the union and the error no longer names the missing label
 type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, 'ref'> &
-  ({ showTrigger: false; triggerLabel?: string } | { showTrigger?: boolean; triggerLabel: string }) &
-  ({ showClear?: false; clearLabel?: string } | { showClear: boolean; clearLabel: string });
+  ({ showClear: boolean; clearLabel: string } | { showClear?: false; clearLabel?: string }) &
+  ({ showTrigger: false; triggerLabel?: string } | { showTrigger?: boolean; triggerLabel: string });
 
 const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
   (
@@ -83,8 +83,8 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
           disabled={disabled}
           onKeyDown={(event) => {
             onKeyDown?.(event);
-            // Base UI clears the value on Escape when the list is closed
-            if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') {
+            // Base UI clears the value on Escape when no popup is open
+            if (event.key === 'Escape' && !event.currentTarget.hasAttribute('data-popup-open')) {
               event.preventBaseUIHandler();
             }
           }}
@@ -102,6 +102,8 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
               disabled={disabled}
               tabIndex={-1}
               aria-label={triggerLabel}
+              // A Field label reaches the button through `aria-labelledby`, which beats `aria-label`
+              aria-labelledby={undefined}
             />
           )}
           {showClear && <ComboboxClear disabled={disabled} aria-label={clearLabel} />}
@@ -301,8 +303,8 @@ const ComboboxChipsInput = React.forwardRef<HTMLInputElement, ComboboxPrimitive.
         data-slot="combobox-chip-input"
         onKeyDown={(event) => {
           onKeyDown?.(event);
-          // Base UI clears the value on Escape when the list is closed
-          if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') {
+          // Base UI clears the value on Escape when no popup is open
+          if (event.key === 'Escape' && !event.currentTarget.hasAttribute('data-popup-open')) {
             event.preventBaseUIHandler();
           }
         }}

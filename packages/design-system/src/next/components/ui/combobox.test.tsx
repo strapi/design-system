@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { Field } from '@base-ui/react/field';
 import { fireEvent, render, screen, waitFor, within } from '@test/utils';
 
 import {
@@ -147,9 +148,14 @@ describe('Combobox', () => {
     expect(screen.queryByRole('button', { name: 'Remove Apple' })).not.toBeInTheDocument();
   });
 
-  it('closes an open list on Escape and keeps the chips', async () => {
+  it('closes an open list on Escape, keeps the chips and keeps the key from the parent', async () => {
     const onValueChange = jest.fn();
-    const { user } = render(<MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />);
+    const onParentKeyDown = jest.fn();
+    const { user } = render(
+      <div role="presentation" onKeyDown={(event) => onParentKeyDown(event.key)}>
+        <MultipleExample defaultValue={['Apple', 'Cherry']} onValueChange={onValueChange} />
+      </div>,
+    );
 
     await user.click(screen.getByRole('combobox', { name: 'Fruits' }));
     await screen.findByRole('listbox');
@@ -158,6 +164,7 @@ describe('Combobox', () => {
     await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument();
+    expect(onParentKeyDown).not.toHaveBeenCalledWith('Escape');
   });
 
   it('keeps the chips on Escape when the list is closed and lets the key reach the parent', async () => {
@@ -195,6 +202,105 @@ describe('Combobox', () => {
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Apple');
     expect(onParentKeyDown).toHaveBeenCalledWith('Escape');
+  });
+
+  it('closes an open list on Escape, keeps the value and keeps the key from the parent', async () => {
+    const onValueChange = jest.fn();
+    const onKeyDown = jest.fn();
+    const onParentKeyDown = jest.fn();
+    const { user } = render(
+      <div role="presentation" onKeyDown={(event) => onParentKeyDown(event.key)}>
+        <Combobox items={FRUITS} defaultValue="Apple" onValueChange={onValueChange}>
+          <ComboboxInput
+            aria-label="Fruit"
+            triggerLabel="Show the fruits"
+            onKeyDown={(event) => onKeyDown(event.key)}
+          />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>,
+    );
+
+    await user.click(getTrigger());
+    await screen.findByRole('listbox');
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveValue('Apple');
+    expect(onParentKeyDown).not.toHaveBeenCalledWith('Escape');
+    expect(onKeyDown).toHaveBeenCalledWith('Escape');
+  });
+
+  it('keeps the value of an inline Combobox on Escape', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(
+      <Combobox items={FRUITS} inline defaultValue="Apple" onValueChange={onValueChange}>
+        <ComboboxInput aria-label="Fruit" showTrigger={false} />
+        <ComboboxList>
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </Combobox>,
+    );
+
+    // The list shows inline, so `aria-expanded` is true, but no popup is open
+    await user.tab();
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps the chips of an inline Combobox on Escape', async () => {
+    const onValueChange = jest.fn();
+    const { user } = render(
+      <Combobox items={FRUITS} inline multiple defaultValue={['Apple']} onValueChange={onValueChange}>
+        <ComboboxChips>
+          <ComboboxChip removeLabel="Remove Apple">Apple</ComboboxChip>
+          <ComboboxChipsInput aria-label="Fruits" />
+        </ComboboxChips>
+        <ComboboxList>
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </Combobox>,
+    );
+
+    await user.tab();
+    expect(screen.getByRole('combobox', { name: 'Fruits' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument();
+  });
+
+  it('names the open button with its own label inside a Field', () => {
+    render(
+      <Field.Root>
+        <Field.Label>Fruit</Field.Label>
+        <Combobox items={FRUITS}>
+          <ComboboxInput triggerLabel="Show the fruits" />
+        </Combobox>
+      </Field.Root>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show the fruits' })).toBeInTheDocument();
   });
 
   it('keeps the open button out of the Tab order and names it', async () => {
