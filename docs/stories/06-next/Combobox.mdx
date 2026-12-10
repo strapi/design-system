@@ -37,7 +37,7 @@ Give the options to the root as `items`, and render each one from the function c
 
 `ComboboxInput` draws the field. It shows a button that opens the list: give it a name with `triggerLabel`, for example "Show the fruits". Set `showTrigger={false}` to hide it. Set `showClear` to show a button that clears the value, and give it a name with `clearLabel`. When the field has a value, the clear button takes the place of the open button. Both buttons stay out of the Tab order: ArrowDown opens the list from the input. Escape closes an open list, and it does not clear the value.
 
-`ComboboxContent` has the width of the field, and it opens above a `/next` Drawer. Inside a dialog that blocks the pointer outside it, such as the old DS `Modal`, give the dialog element to `ComboboxContent` as `container`. `ComboboxEmpty` shows its text when no option matches.
+`ComboboxContent` is anchored to the field and is at least as wide as the field. It opens above a `/next` Drawer. Inside a dialog that blocks the pointer outside it, such as the old DS `Modal`, give the dialog element to `ComboboxContent` as `container`. `ComboboxEmpty` shows its text when no option matches.
 
 <Canvas of={ComboboxStories.Base} />
 
@@ -69,7 +69,7 @@ Give the root a list of groups as `items`. Each group has a `value` and its own 
 
 ### With a trigger
 
-To open the list from a button, render `ComboboxTrigger` as a `Button` with `render`, and put it in the root. Put a `ComboboxInput` in `ComboboxContent`, and set `showTrigger={false}` on that input. `ComboboxValue` shows the selected value in the trigger. The list has the width of the trigger, so give the trigger a width.
+To open the list from a button, render `ComboboxTrigger` as a `Button` with `render`, and put it in the root. Put a `ComboboxInput` in `ComboboxContent`, and set `showTrigger={false}` on that input. `ComboboxValue` shows the selected value in the trigger. The list opens anchored to the trigger and takes its width from it, so give the trigger a width.
 
 <Canvas of={ComboboxStories.WithTrigger} />
 

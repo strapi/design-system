@@ -475,7 +475,7 @@ export const WithTrigger = {
       <ComboboxTrigger
         render={<Button variant="outline" />}
         aria-label="Fruit"
-        // The popup has the width of the trigger
+        // The popup opens anchored to the trigger and takes its width from it
         style={{ width: '32rem', justifyContent: 'space-between' }}
       >
         <ComboboxValue />
@@ -516,7 +516,7 @@ export const WithTrigger = {
               <ComboboxTrigger
                 render={<Button variant="outline" />}
                 aria-label="Fruit"
-                // The popup has the width of the trigger
+                // The popup opens anchored to the trigger and takes its width from it
                 style={{ width: '32rem', justifyContent: 'space-between' }}
               >
                 <ComboboxValue />
