@@ -32,6 +32,8 @@ const OPTIONS_CODE = `const options = [\n${OPTIONS.map(
 const meta: Meta<RadioGroupArgs> = {
   title: 'Next/RadioGroup',
   component: RadioGroup,
+  // Only Base uses args, so the other stories hide controls that would change nothing
+  parameters: { controls: { disable: true } },
   decorators: [
     (Story) => (
       <div style={{ maxWidth: '40rem' }}>
@@ -77,6 +79,7 @@ export const Base = {
     );
   },
   parameters: {
+    controls: { disable: false },
     docs: {
       source: {
         code: outdent`

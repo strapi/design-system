@@ -13,7 +13,7 @@ import {
   Input,
   Textarea,
 } from '@strapi/design-system/next';
-import { default as outdent } from 'outdent';
+import { outdent } from 'outdent';
 
 const meta: Meta<typeof Field> = {
   title: 'Next/Field',
