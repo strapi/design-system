@@ -1328,6 +1328,7 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
       Array.isArray(context.value) && Array.isArray(value) && value.some((v) => context.value?.includes(v));
     const [textValue, setTextValue] = React.useState(textValueProp ?? '');
     const [isFocused, setIsFocused] = React.useState(false);
+    const pointerTypeRef = React.useRef<React.PointerEvent['pointerType']>('mouse');
     const composedRefs = useComposedRefs(forwardedRef, (node) =>
       contentContext.itemRefCallback?.(node, value, disabled),
     );
@@ -1383,13 +1384,25 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
             ref={composedRefs}
             onFocus={composeEventHandlers(itemProps.onFocus, () => setIsFocused(true))}
             onBlur={composeEventHandlers(itemProps.onBlur, () => setIsFocused(false))}
-            onPointerUp={composeEventHandlers(itemProps.onPointerUp, handleSelect)}
+            onClick={composeEventHandlers(itemProps.onClick, () => {
+              if (pointerTypeRef.current !== 'mouse') {
+                handleSelect();
+              }
+            })}
+            onPointerDown={composeEventHandlers(itemProps.onPointerDown, (event) => {
+              pointerTypeRef.current = event.pointerType;
+            })}
+            onPointerUp={composeEventHandlers(itemProps.onPointerUp, () => {
+              if (pointerTypeRef.current === 'mouse') {
+                handleSelect();
+              }
+            })}
             onPointerMove={composeEventHandlers(itemProps.onPointerMove, (event) => {
+              pointerTypeRef.current = event.pointerType;
+
               if (disabled) {
                 contentContext.onItemLeave?.();
-              } else {
-                // even though safari doesn't support this option, it's acceptable
-                // as it only means it might scroll a few pixels when using the pointer.
+              } else if (pointerTypeRef.current === 'mouse') {
                 event.currentTarget.focus({ preventScroll: true });
               }
             })}
@@ -1408,6 +1421,7 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
               // prevent page scroll if using the space key to select an item
               if (event.key === ' ') event.preventDefault();
             })}
+
           />
         </Collection.ItemSlot>
       </SelectItemContextProvider>

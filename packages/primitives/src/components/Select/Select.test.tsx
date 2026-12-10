@@ -1,4 +1,4 @@
-import { render as renderRTL } from '@testing-library/react';
+import { fireEvent, render as renderRTL } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 
 import { Select } from './index';
@@ -61,13 +61,71 @@ describe('Select', () => {
 
       await user.click(getByRole('combobox'));
 
-      await user.click(getByRole('option', { name: 'Option 1' }));
+      const option = getByRole('option', { name: 'Option 1' });
+
+      expect(option).not.toHaveAttribute('aria-selected', 'true');
+
+      await user.click(option);
 
       expect(getByRole('combobox')).toHaveTextContent('1');
+      expect(getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('should allow selecting an option by releasing the mouse pointer over it', async () => {
+      const { getByRole, user } = render();
 
       await user.click(getByRole('combobox'));
 
-      expect(getByRole('option', { name: 'Option 1' })).toHaveAttribute('aria-selected', 'true');
+      const option = getByRole('option', { name: 'Option 1' });
+
+      await user.pointer([
+        { keys: '[MouseLeft>]', target: option },
+        { keys: '[/MouseLeft]', target: option },
+      ]);
+
+      expect(getByRole('combobox')).toHaveTextContent('1');
+    });
+
+    it('should allow selecting an option using the keyboard', async () => {
+      const { getByRole, user } = render();
+
+      await user.click(getByRole('combobox'));
+
+      const option = getByRole('option', { name: 'Option 1' });
+
+      option.focus();
+
+      await user.keyboard('{Enter}');
+
+      expect(getByRole('combobox')).toHaveTextContent('1');
+    });
+
+    it('should wait for the click event to select an option on touch devices', async () => {
+      const { getByRole, queryByRole, user } = render();
+
+      await user.click(getByRole('combobox'));
+
+      const option = getByRole('option', { name: 'Option 1' });
+
+      fireEvent.pointerDown(option, {
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+      });
+
+      fireEvent.pointerUp(option, {
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+      });
+
+      // The option should remain open until the click event.
+      expect(getByRole('listbox')).toBeInTheDocument();
+
+      fireEvent.click(option);
+
+      expect(getByRole('combobox')).toHaveTextContent('1');
+      expect(queryByRole('listbox')).not.toBeInTheDocument();
     });
   });
 
