@@ -1,5 +1,46 @@
 # @strapi/design-system
 
+## 2.6.0
+
+### Minor Changes
+
+- [#2116](https://github.com/strapi/design-system/pull/2116) [`763c619`](https://github.com/strapi/design-system/commit/763c6193b5cd2782b3a75b37aacbc0e9dd392a83) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Avatar` component to `/next`, built on the Base UI `Avatar`, with `AvatarGroup`, `AvatarGroupCount` and `AvatarBadge`.
+
+- [#2115](https://github.com/strapi/design-system/pull/2115) [`cdff445`](https://github.com/strapi/design-system/commit/cdff4459e4338cc5da3af30847bdece283e2247d) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Badge` component to `/next`, built on the Base UI `useRender` hook.
+
+  Make the light `--warning` token of `/next` darker. It is now Strapi `warning700` (`#BE5D01`), so warning text has more contrast on a pale warning surface.
+
+- [#2114](https://github.com/strapi/design-system/pull/2114) [`8df6a52`](https://github.com/strapi/design-system/commit/8df6a52f25e231fd427f0a562367cd85c9a29062) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Combobox` component to `/next`, built on the Base UI `Combobox`, with chips for `multiple`. It opens above a `/next` Drawer. `ComboboxInput` takes `triggerLabel` and `clearLabel` to name its buttons, `ComboboxChip` takes `showRemove`, and `ComboboxContent` takes a `container` for its portal.
+
+- [#2126](https://github.com/strapi/design-system/pull/2126) [`e0af5f8`](https://github.com/strapi/design-system/commit/e0af5f86a6c248e98e42b76dc934905caddd0bbc) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Field` component to `/next`, with its `FieldContent`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldLabel`, `FieldLegend`, `FieldSeparator`, `FieldSet` and `FieldTitle` parts. Add the `Label` and `Separator` components that `Field` uses.
+
+- [#2123](https://github.com/strapi/design-system/pull/2123) [`e424df5`](https://github.com/strapi/design-system/commit/e424df5861f95599469e6662e9e5772eaf96b661) Thanks [@valfur03](https://github.com/valfur03)! - Add the `InputGroup` component to `/next`, with its `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText` and `InputGroupTextarea` parts.
+
+- [#2121](https://github.com/strapi/design-system/pull/2121) [`63499a3`](https://github.com/strapi/design-system/commit/63499a3061835f243838d2a8bb576e772d67c8ce) Thanks [@valfur03](https://github.com/valfur03)! - Add the `Input` component to `/next`, built on the Base UI `Input`.
+
+- [#2113](https://github.com/strapi/design-system/pull/2113) [`4676bb1`](https://github.com/strapi/design-system/commit/4676bb114764954eaafbef227376b9c826188978) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Popover` component to `/next`, built on the Base UI `Popover`. It opens above a `/next` Drawer.
+
+- [#2126](https://github.com/strapi/design-system/pull/2126) [`e0af5f8`](https://github.com/strapi/design-system/commit/e0af5f86a6c248e98e42b76dc934905caddd0bbc) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - The `/next` `Combobox`, `Popover` and `Tooltip` popups now animate when they open and close, as in shadcn.
+
+- [#2118](https://github.com/strapi/design-system/pull/2118) [`2ddcade`](https://github.com/strapi/design-system/commit/2ddcadea89058a389577a5d1fd28a6b2e5970838) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `RadioGroup` and `RadioGroupItem` components to `/next`, built on the Base UI `RadioGroup` and `Radio`.
+
+- [#2122](https://github.com/strapi/design-system/pull/2122) [`06db406`](https://github.com/strapi/design-system/commit/06db406dd052efa0bf182a1cf4037a418b16dcb3) Thanks [@valfur03](https://github.com/valfur03)! - Add the `Textarea` component to `/next`.
+
+- [#2117](https://github.com/strapi/design-system/pull/2117) [`f2e5b6d`](https://github.com/strapi/design-system/commit/f2e5b6daea50ed0697396abe47f0b08ae4b95c74) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Add the `Tooltip` component to `/next`, built on the Base UI `Tooltip`. It opens above a `/next` Drawer and a `/next` Popover.
+
+### Patch Changes
+
+- [#2112](https://github.com/strapi/design-system/pull/2112) [`0bafa07`](https://github.com/strapi/design-system/commit/0bafa07f5b0b564e72317da49fd407f9569caccf) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - `/next` merges its classes with the `cn` package. It replaces `clsx` and `tailwind-merge`, so a Strapi app installs about 620 KB less. The `cn` export of `@strapi/design-system/next` gives the same result as before.
+
+- [#2128](https://github.com/strapi/design-system/pull/2128) [`97b48a5`](https://github.com/strapi/design-system/commit/97b48a559db0d13d946acf23bd7578a23a77f398) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - The `/next` `Combobox` popup has the width of its field, or of its trigger.
+
+- [#2127](https://github.com/strapi/design-system/pull/2127) [`b52ea9d`](https://github.com/strapi/design-system/commit/b52ea9d3fb60c569bc7a5d817e8c2c83c5b3bbde) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - The global `:focus-visible` outline no longer applies to elements that have a `data-slot` attribute. Every `/next` part sets `data-slot`, so the old outline no longer shows on top of their own focus style. Your own elements with `data-slot` now show their own focus style, or the browser default outline.
+
+- [#2126](https://github.com/strapi/design-system/pull/2126) [`e0af5f8`](https://github.com/strapi/design-system/commit/e0af5f86a6c248e98e42b76dc934905caddd0bbc) Thanks [@ricardofrancoli](https://github.com/ricardofrancoli)! - Classes that a consumer compiles through `@strapi/design-system/next/source.css` now get the shadcn variants, such as `data-horizontal:`, and the `tw-animate-css` utilities, such as `animate-in`.
+
+- Updated dependencies []:
+  - @strapi/ui-primitives@2.6.0
+
 ## 2.5.0
 
 ### Minor Changes
