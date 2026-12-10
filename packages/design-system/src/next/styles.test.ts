@@ -39,6 +39,8 @@ let stylesheet: Root;
 let source: Root;
 let tokens: Root;
 let tailwindTheme: Root;
+let consumer: Awaited<ReturnType<typeof compile>>;
+const consumerImports: string[] = [];
 
 beforeAll(async () => {
   const sourceCss = await readFile(join(__dirname, 'styles.css'), 'utf8');
@@ -54,10 +56,20 @@ beforeAll(async () => {
     readFile(tailwindThemePath, 'utf8'),
   ]);
 
-  stylesheet = parse(compiler.build(['bg-primary']));
+  stylesheet = parse(compiler.build(['bg-primary', 'data-horizontal:h-px', 'data-open:animate-in']));
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
+
+  // The built stylesheet is plain CSS that adds no variant or utility, so an empty file stands in for it
+  consumer = await compile(await readFile(join(__dirname, 'source.css'), 'utf8'), {
+    base: __dirname,
+    onDependency: () => {},
+    customCssResolver: async (id) => {
+      consumerImports.push(id);
+      return id === '@strapi/design-system/next/styles.css' ? '/dev/null' : undefined;
+    },
+  });
 });
 
 describe('the compiled stylesheet', () => {
@@ -69,6 +81,73 @@ describe('the compiled stylesheet', () => {
 
     expect(utilities).toHaveLength(1);
     expect(utilities[0].parent?.type).toBe('root');
+  });
+
+  it('compiles the shadcn data-horizontal variant to the data-orientation attribute that Base UI writes', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules(/data-horizontal/, (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(rules[0].selector).toContain('[data-orientation="horizontal"]');
+    expect(properties(rules[0], /^height$/).get('height')).toBe('1px');
+  });
+
+  it('compiles the tw-animate-css animate-in utility', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules(/animate-in/, (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(properties(rules[0], /^animation$/).has('animation')).toBe(true);
+  });
+});
+
+describe('the consumer entry', () => {
+  it('imports the built stylesheet, so a consumer gets its global CSS', () => {
+    expect(consumerImports).toContain('@strapi/design-system/next/styles.css');
+  });
+
+  // Plugin code uses these classes, but the library does not, so only the consumer compile can give their rules
+  it('compiles the shadcn variants and the tw-animate-css utilities for the classes of a consumer', () => {
+    const selectors: string[] = [];
+    parse(consumer.build(['data-horizontal:w-4', 'slide-in-from-left-4'])).walkRules(({ selector }) => {
+      selectors.push(selector);
+    });
+
+    expect(selectors.find((selector) => selector.includes('data-horizontal'))).toContain(
+      '[data-orientation="horizontal"]',
+    );
+    expect(selectors.some((selector) => selector.includes('slide-in-from-left-4'))).toBe(true);
+  });
+
+  it('adds no global CSS of its own, because the built stylesheet already has it', () => {
+    const css = consumer.build([]);
+
+    expect(css).not.toContain('@property --tw-enter-opacity');
+    expect(css).not.toContain('.shimmer');
+  });
+});
+
+describe('the package manifest', () => {
+  it('gives a consumer tw-animate-css, because source.css imports it', async () => {
+    const manifest = JSON.parse(await readFile(join(__dirname, '../../package.json'), 'utf8'));
+
+    expect(manifest.dependencies).toHaveProperty('tw-animate-css');
+  });
+
+  it('publishes every file that source.css imports by a relative path', async () => {
+    const manifest = JSON.parse(await readFile(join(__dirname, '../../package.json'), 'utf8'));
+    const files: string[] = [];
+    parse(await readFile(join(__dirname, 'source.css'), 'utf8')).walkAtRules('import', ({ params }) => {
+      const path = params.match(/^(['"])\.\/(.+?)\1/)?.[2];
+      if (path) files.push(`src/next/${path}`);
+    });
+
+    expect(files.length).toBeGreaterThan(0);
+    expect(manifest.files).toEqual(expect.arrayContaining(files));
   });
 });
 

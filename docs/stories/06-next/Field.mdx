@@ -1,0 +1,62 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as FieldStories from './Field.stories';
+
+<Meta of={FieldStories} />
+
+# Field
+
+The parts that lay out a form control with its label, its description and its error. They are plain HTML with styles. They do not validate a value, and they do not link the parts for you.
+
+## Imports
+
+```js
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+} from '@strapi/design-system/next';
+```
+
+`Label` and `Separator` are also exported. `FieldLabel` and `FieldSeparator` use them.
+
+## Usage
+
+Put a `FieldLabel`, a control and a `FieldDescription` in a `Field`. Give the control an `id`, and give the same value to `htmlFor` on the label. Give the description an `id`, and point `aria-describedby` on the control at it. `useId` makes ids that stay unique when the form shows more than once.
+
+`Field` puts the label above the control. Set `orientation="horizontal"` to put it beside the control, for example for a radio. To show a title and a description beside the control, put them in a `FieldContent`.
+
+<Canvas of={FieldStories.Base} />
+
+### Invalid
+
+Set `data-invalid` on the `Field` to turn its text red, and set `aria-invalid` on the control. Give the messages to `FieldError` as `errors`. It shows one message as text and more as a list, and it shows a repeated message once. It renders nothing when `errors` is empty. You can also give it the message as its children. Point `aria-describedby` on the control at the error.
+
+<Canvas of={FieldStories.Invalid} />
+
+### Disabled
+
+Set `data-disabled` on the `Field` and `disabled` on the control. The label and the title fade. The RadioGroup [disabled item](?path=/story/next-radiogroup--disabled-item) story shows it.
+
+### Fieldset
+
+Put related fields in a `FieldSet` with a `FieldLegend`, which names the group. A `FieldDescription` after the legend describes the group. `FieldGroup` stacks fields or sets with the spacing of a form. `FieldSeparator` draws a line between two of them, with an optional text in the middle.
+
+Set `variant="label"` on `FieldLegend` to give it the size of a label, for example above a set of radios.
+
+<Canvas of={FieldStories.Fieldset} />
+
+### With a RadioGroup
+
+The [RadioGroup](?path=/docs/next-radiogroup--docs) stories show `Field` with radios: a label and a description beside each radio, a fieldset, a disabled item, an invalid state and choice cards.
+
+## Props
+
+<ArgTypes of={FieldStories} />

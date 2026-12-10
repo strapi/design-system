@@ -4104,6 +4104,7 @@ __metadata:
     rimraf: 5.0.7
     styled-components: 6.1.11
     tailwindcss: 4.3.3
+    tw-animate-css: 1.4.0
     typescript: 5.4.5
     vite: ^5.4.21
     vite-plugin-dts: ^4.3.0
@@ -12850,6 +12851,13 @@ __metadata:
   bin:
     turbo: bin/turbo
   checksum: deeddef5bbf1db454ebcc0d460f638506146f85724c5bb10c9b08009c3471798ce3594b4ef50fd03722313d9ef80552f9c93119e04c5859eac73225837caccac
+  languageName: node
+  linkType: hard
+
+"tw-animate-css@npm:1.4.0":
+  version: 1.4.0
+  resolution: "tw-animate-css@npm:1.4.0"
+  checksum: eb2b3b32f12e2f6973f4299564c470ab0145d89098f28cd238c97672b3b43b6c870e52ed46f41ea1a105504ecba20148ac0fded7f8992bbaad4bc1f1bbedbd43
   languageName: node
   linkType: hard
 

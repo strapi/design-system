@@ -6,7 +6,7 @@ import * as RadioGroupStories from './RadioGroup.stories';
 
 # RadioGroup
 
-A set of options where the user checks one, built on the Base UI `RadioGroup` and `Radio`.
+A set of options where the user checks one, built on the Base UI `RadioGroup` and `Radio`. The stories lay out each option with the [Field](?path=/docs/next-field--docs) parts.
 
 ## Imports
 
@@ -16,17 +16,41 @@ import { RadioGroup, RadioGroupItem } from '@strapi/design-system/next';
 
 ## Usage
 
-Give each `RadioGroupItem` a `value`. Put the item in a `<label>` with its text to give it a name, or give it an `aria-label`. Give the `RadioGroup` an `aria-label` or an `aria-labelledby` to name the group.
+Give each `RadioGroupItem` a `value`, and set `defaultValue` on the `RadioGroup` to check an item on the first render. Put each item and its `FieldLabel` in a `Field` with `orientation="horizontal"`. Give the item an `id`, and give the same value to `htmlFor` on the label. `useId` makes ids that stay unique when the group shows more than once. Give the `RadioGroup` an `aria-label` or an `aria-labelledby` to name the group.
 
-The arrow keys move the check from one item to the next.
+The arrow keys move the check from one item to the next. Give the `RadioGroup` a `name` to send its value with a native `<form>`.
 
 <Canvas of={RadioGroupStories.Base} />
 
-## Radio cards
+### With descriptions
 
-To show an option as a card with a title and a description, put the item, the title and the description in one `<label>`. A click anywhere on the card checks the item.
+Put the `FieldLabel` and a `FieldDescription` in a `FieldContent`, after the item. Point `aria-describedby` on the item at the description.
 
-<Canvas of={RadioGroupStories.Cards} />
+<Canvas of={RadioGroupStories.WithDescriptions} />
+
+### Fieldset
+
+Put the `RadioGroup` in a `FieldSet`. The `FieldLegend` names the fieldset, but not the `RadioGroup` in it. A screen reader that goes directly to the radio group reads no name. To name the `RadioGroup` too, give the legend an `id` and point `aria-labelledby` on the `RadioGroup` at it. `variant="label"` gives the legend the size of a label.
+
+<Canvas of={RadioGroupStories.Fieldset} />
+
+### Disabled item
+
+Set `disabled` on the item and `data-disabled` on its `Field`. The item and its label fade, and the user cannot check it. Set `disabled` on the `RadioGroup` to disable every item.
+
+<Canvas of={RadioGroupStories.DisabledItem} />
+
+### Invalid
+
+Set `aria-invalid` on each item and `data-invalid` on each `Field`. The radios get a destructive border and ring, and the labels turn red. Put the message in a `FieldError`, and point `aria-describedby` on the `RadioGroup` at it.
+
+<Canvas of={RadioGroupStories.Invalid} />
+
+### Choice cards
+
+To show an option as a card with a title and a description, put a `Field` in a `FieldLabel`, and use `FieldTitle` for the title. A click anywhere on the card checks the item. The checked card gets a primary border and surface.
+
+<Canvas of={RadioGroupStories.ChoiceCards} />
 
 ## Props
 

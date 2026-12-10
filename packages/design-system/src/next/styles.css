@@ -9,6 +9,8 @@
 
 /* The utilities stay unlayered, because a layer loses to the unlayered global rules of the old system */
 @import 'tailwindcss/utilities.css' source(none);
+@import 'tw-animate-css';
+@import './shadcn-tailwind.css';
 
 @import './theme.css';
 /* Scan the source of this folder, but not the tests or the lint preset, so a class name in a test string or a lint message stays out of the stylesheet */
@@ -158,6 +160,19 @@
      wider than its parent */
   textarea[data-slot='textarea'] {
     resize: vertical;
+  }
+
+  /* Removes the browser border and padding from FieldSet and FieldLegend */
+  fieldset[data-slot='field-set'],
+  legend[data-slot='field-legend'] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* shadcn border color default, only for FieldLabel: a choice card has a border with no color class */
+  [data-slot='field-label'] {
+    border-color: var(--border);
   }
 
   /* The Preflight link reset, but only for a Badge that renders as a link. Without it, the browser underlines
