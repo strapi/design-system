@@ -45,7 +45,7 @@ const ComboboxClear = React.forwardRef<HTMLButtonElement, ComboboxPrimitive.Clea
   },
 );
 
-// Without the `Omit` of `ref`, `forwardRef` splits the union and the error no longer names the missing label
+// Omit `ref` before `forwardRef` maps over the union, so TypeScript reports only the missing label
 type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, 'ref'> &
   ({ showClear: boolean; clearLabel: string } | { showClear?: false; clearLabel?: string }) &
   ({ showTrigger: false; triggerLabel?: string } | { showTrigger?: boolean; triggerLabel: string });
