@@ -37,7 +37,7 @@
 
   --destructive: oklch(0.558 0.202 29.2);
   --success: oklch(0.537 0.116 150);
-  --warning: oklch(0.686 0.142 59.6);
+  --warning: oklch(0.585 0.149 52.5);
   --notice: oklch(0.563 0.249 304);
 
   --chart-1: oklch(0.583 0.23 277);
@@ -158,5 +158,13 @@
      wider than its parent */
   textarea[data-slot='textarea'] {
     resize: vertical;
+  }
+
+  /* The Preflight link reset, but only for a Badge that renders as a link. Without it, the browser underlines
+     that Badge. Preflight uses the selector `a`, which would also change the links of the host app */
+  a[data-slot='badge'] {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
   }
 }
