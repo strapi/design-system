@@ -12,3 +12,7 @@
    consumer. A consumer must add their own `@source`, and Tailwind resolves that path from the file
    that holds the line */
 @import 'tailwindcss/utilities.css' source(none);
+/* `reference` adds the shadcn variants and the animation utilities without a second copy of their global CSS, which
+   `styles.css` already has */
+@import 'tw-animate-css' reference;
+@import '@strapi/design-system/dist/next/shadcn-tailwind.css' reference;

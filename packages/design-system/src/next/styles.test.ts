@@ -35,10 +35,13 @@ const rem = (value: string) => {
 
 const round = (value: number) => Math.round(value * 1e4) / 1e4;
 
+const BUILT_STYLES_IMPORT = "@import '@strapi/design-system/next/styles.css';";
+
 let stylesheet: Root;
 let source: Root;
 let tokens: Root;
 let tailwindTheme: Root;
+let consumer: Awaited<ReturnType<typeof compile>>;
 
 beforeAll(async () => {
   const sourceCss = await readFile(join(__dirname, 'styles.css'), 'utf8');
@@ -58,6 +61,21 @@ beforeAll(async () => {
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
+
+  // The consumer entry imports the built stylesheet and the shadcn copy from `dist`. The built stylesheet is plain CSS
+  // that adds no variant or utility, so the test leaves it out, and it reads the shadcn copy from its package
+  const shadcnPath = dependencies.find((path) => path.endsWith('/shadcn/dist/tailwind.css'));
+  const consumerCss = await readFile(join(__dirname, 'source.css'), 'utf8');
+
+  if (!shadcnPath) throw new Error('Tailwind did not resolve the shadcn stylesheet');
+  if (!consumerCss.includes(BUILT_STYLES_IMPORT)) throw new Error('source.css no longer imports the built stylesheet');
+
+  consumer = await compile(consumerCss.replace(BUILT_STYLES_IMPORT, ''), {
+    base: __dirname,
+    onDependency: () => {},
+    customCssResolver: async (id) =>
+      id === '@strapi/design-system/dist/next/shadcn-tailwind.css' ? shadcnPath : undefined,
+  });
 });
 
 describe('the compiled stylesheet', () => {
@@ -90,6 +108,28 @@ describe('the compiled stylesheet', () => {
 
     expect(rules).toHaveLength(1);
     expect(properties(rules[0], /^animation$/).has('animation')).toBe(true);
+  });
+});
+
+describe('the consumer entry', () => {
+  // Plugin code uses these classes, but the library does not, so only the consumer compile can give their rules
+  it('compiles the shadcn variants and the tw-animate-css utilities for the classes of a consumer', () => {
+    const selectors: string[] = [];
+    parse(consumer.build(['data-horizontal:w-4', 'slide-in-from-left-4'])).walkRules(({ selector }) => {
+      selectors.push(selector);
+    });
+
+    expect(selectors.find((selector) => selector.includes('data-horizontal'))).toContain(
+      '[data-orientation="horizontal"]',
+    );
+    expect(selectors.some((selector) => selector.includes('slide-in-from-left-4'))).toBe(true);
+  });
+
+  it('adds no global CSS of its own, because the built stylesheet already has it', () => {
+    const css = consumer.build([]);
+
+    expect(css).not.toContain('@property --tw-enter-opacity');
+    expect(css).not.toContain('.shimmer');
   });
 });
 

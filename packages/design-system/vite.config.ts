@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react-swc';
+import { readFile } from 'fs/promises';
+import { createRequire } from 'module';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
@@ -16,6 +18,17 @@ export default defineConfig({
       entryRoot: 'src',
     }),
     externalizeDeps(),
+    {
+      // `next/source.css` imports this copy, because `shadcn` is a devDependency that a consumer does not get
+      name: 'copy-shadcn-tailwind-css',
+      async generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'next/shadcn-tailwind.css',
+          source: await readFile(createRequire(import.meta.url).resolve('shadcn/tailwind.css')),
+        });
+      },
+    },
   ],
   resolve: {
     alias: {
