@@ -1,4 +1,5 @@
 import { compile } from '@tailwindcss/node';
+import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 import { parse, type AtRule, type Container, type Root, type Rule } from 'postcss';
@@ -34,6 +35,10 @@ const rem = (value: string) => {
 };
 
 const round = (value: number) => Math.round(value * 1e4) / 1e4;
+
+const DIST = join(__dirname, '../../dist/next');
+// CI builds the package before the unit tests, so there a missing `dist` is a failure and not a reason to skip
+const describeBuilt = existsSync(join(DIST, 'styles.css')) || process.env.CI ? describe : describe.skip;
 
 const BUILT_STYLES_IMPORT = "@import '@strapi/design-system/next/styles.css';";
 
@@ -130,6 +135,43 @@ describe('the consumer entry', () => {
 
     expect(css).not.toContain('@property --tw-enter-opacity');
     expect(css).not.toContain('.shimmer');
+  });
+});
+
+describe('the package manifest', () => {
+  it('gives a consumer tw-animate-css, because source.css imports it', async () => {
+    const manifest = JSON.parse(await readFile(join(__dirname, '../../package.json'), 'utf8'));
+
+    expect(manifest.dependencies).toHaveProperty('tw-animate-css');
+  });
+});
+
+describeBuilt('the built package', () => {
+  beforeAll(() => {
+    if (!existsSync(join(DIST, 'styles.css'))) throw new Error('dist is missing: build the design system first');
+  });
+
+  // No resolver override, so the imports of source.css resolve through the package exports to the files in `dist`
+  it('compiles the consumer entry for the classes of a consumer', async () => {
+    const compiler = await compile(await readFile(join(__dirname, 'source.css'), 'utf8'), {
+      base: __dirname,
+      onDependency: () => {},
+    });
+    const selectors: string[] = [];
+    parse(compiler.build(['data-horizontal:w-4'])).walkRules(({ selector }) => {
+      selectors.push(selector);
+    });
+
+    expect(selectors.find((selector) => selector.includes('data-horizontal\\:w-4'))).toContain(
+      '[data-orientation="horizontal"]',
+    );
+  });
+
+  it('ships the shadcn licence with the shadcn copy', async () => {
+    const css = await readFile(join(DIST, 'shadcn-tailwind.css'), 'utf8');
+
+    expect(css).toMatch(/^\/\*! shadcn@\d+\.\d+\.\d+\/tailwind\.css\n\nMIT License\n\nCopyright \(c\) \d{4} shadcn\n/);
+    expect(css.slice(0, css.indexOf('*/'))).toContain('THE SOFTWARE IS PROVIDED "AS IS"');
   });
 });
 
