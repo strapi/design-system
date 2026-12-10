@@ -144,11 +144,13 @@
     appearance: button;
   }
 
-  /* Firefox lowers the placeholder opacity. Limited to the Input and the Textarea on purpose, like the
-     rule above. Inside an InputGroup, they have the slot `input-group-control` */
+  /* Firefox lowers the placeholder opacity. Limited to the Input, the Textarea and the ComboboxChipsInput on
+     purpose, like the rule above. Inside an InputGroup, the Input and the Textarea have the slot
+     `input-group-control` */
   [data-slot='input']::placeholder,
   [data-slot='textarea']::placeholder,
-  [data-slot='input-group-control']::placeholder {
+  [data-slot='input-group-control']::placeholder,
+  [data-slot='combobox-chip-input']::placeholder {
     opacity: 1;
   }
 
