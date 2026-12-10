@@ -40,6 +40,7 @@ let source: Root;
 let tokens: Root;
 let tailwindTheme: Root;
 let consumer: Awaited<ReturnType<typeof compile>>;
+const consumerImports: string[] = [];
 
 beforeAll(async () => {
   const sourceCss = await readFile(join(__dirname, 'styles.css'), 'utf8');
@@ -64,7 +65,10 @@ beforeAll(async () => {
   consumer = await compile(await readFile(join(__dirname, 'source.css'), 'utf8'), {
     base: __dirname,
     onDependency: () => {},
-    customCssResolver: async (id) => (id === '@strapi/design-system/next/styles.css' ? '/dev/null' : undefined),
+    customCssResolver: async (id) => {
+      consumerImports.push(id);
+      return id === '@strapi/design-system/next/styles.css' ? '/dev/null' : undefined;
+    },
   });
 });
 
@@ -102,6 +106,10 @@ describe('the compiled stylesheet', () => {
 });
 
 describe('the consumer entry', () => {
+  it('imports the built stylesheet, so a consumer gets its global CSS', () => {
+    expect(consumerImports).toContain('@strapi/design-system/next/styles.css');
+  });
+
   // Plugin code uses these classes, but the library does not, so only the consumer compile can give their rules
   it('compiles the shadcn variants and the tw-animate-css utilities for the classes of a consumer', () => {
     const selectors: string[] = [];
@@ -134,7 +142,7 @@ describe('the package manifest', () => {
     const manifest = JSON.parse(await readFile(join(__dirname, '../../package.json'), 'utf8'));
     const files: string[] = [];
     parse(await readFile(join(__dirname, 'source.css'), 'utf8')).walkAtRules('import', ({ params }) => {
-      const path = params.match(/^'\.\/([^']+)'/)?.[1];
+      const path = params.match(/^(['"])\.\/(.+?)\1/)?.[2];
       if (path) files.push(`src/next/${path}`);
     });
 
