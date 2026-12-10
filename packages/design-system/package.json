@@ -12,7 +12,8 @@
   "files": [
     "dist",
     "src/next/theme.css",
-    "src/next/source.css"
+    "src/next/source.css",
+    "src/next/shadcn-tailwind.css"
   ],
   "type": "module",
   "sideEffects": [
@@ -107,7 +108,6 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "rimraf": "5.0.7",
-    "shadcn": "4.24.1",
     "styled-components": "6.1.11",
     "typescript": "5.4.5",
     "vite": "^5.4.21",

@@ -1,5 +1,4 @@
 import { compile } from '@tailwindcss/node';
-import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 import { parse, type AtRule, type Container, type Root, type Rule } from 'postcss';
@@ -36,18 +35,11 @@ const rem = (value: string) => {
 
 const round = (value: number) => Math.round(value * 1e4) / 1e4;
 
-const DIST = join(__dirname, '../../dist/next');
-// CI builds the package before the unit tests, so there a missing `dist` is a failure and not a reason to skip
-const describeBuilt = existsSync(join(DIST, 'styles.css')) || process.env.CI ? describe : describe.skip;
-
-const BUILT_STYLES_IMPORT = "@import '@strapi/design-system/next/styles.css';";
-
 let stylesheet: Root;
 let source: Root;
 let tokens: Root;
 let tailwindTheme: Root;
 let consumer: Awaited<ReturnType<typeof compile>>;
-let shadcnStylesheetPath: string;
 
 beforeAll(async () => {
   const sourceCss = await readFile(join(__dirname, 'styles.css'), 'utf8');
@@ -68,20 +60,11 @@ beforeAll(async () => {
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
 
-  // The consumer entry imports the built stylesheet and the shadcn copy from `dist`. The built stylesheet is plain CSS
-  // that adds no variant or utility, so the test leaves it out, and it reads the shadcn copy from its package
-  const shadcnPath = dependencies.find((path) => path.endsWith('/shadcn/dist/tailwind.css'));
-  const consumerCss = await readFile(join(__dirname, 'source.css'), 'utf8');
-
-  if (!shadcnPath) throw new Error('Tailwind did not resolve the shadcn stylesheet');
-  shadcnStylesheetPath = shadcnPath;
-  if (!consumerCss.includes(BUILT_STYLES_IMPORT)) throw new Error('source.css no longer imports the built stylesheet');
-
-  consumer = await compile(consumerCss.replace(BUILT_STYLES_IMPORT, ''), {
+  // The built stylesheet is plain CSS that adds no variant or utility, so an empty file stands in for it
+  consumer = await compile(await readFile(join(__dirname, 'source.css'), 'utf8'), {
     base: __dirname,
     onDependency: () => {},
-    customCssResolver: async (id) =>
-      id === '@strapi/design-system/dist/next/shadcn-tailwind.css' ? shadcnPath : undefined,
+    customCssResolver: async (id) => (id === '@strapi/design-system/next/styles.css' ? '/dev/null' : undefined),
   });
 });
 
@@ -146,36 +129,17 @@ describe('the package manifest', () => {
 
     expect(manifest.dependencies).toHaveProperty('tw-animate-css');
   });
-});
 
-describeBuilt('the built package', () => {
-  beforeAll(() => {
-    if (!existsSync(join(DIST, 'styles.css'))) throw new Error('dist is missing: build the design system first');
-  });
-
-  // No resolver override, so the imports of source.css resolve through the package exports to the files in `dist`
-  it('compiles the consumer entry for the classes of a consumer', async () => {
-    const compiler = await compile(await readFile(join(__dirname, 'source.css'), 'utf8'), {
-      base: __dirname,
-      onDependency: () => {},
-    });
-    const selectors: string[] = [];
-    parse(compiler.build(['data-horizontal:w-4'])).walkRules(({ selector }) => {
-      selectors.push(selector);
+  it('publishes every file that source.css imports by a relative path', async () => {
+    const manifest = JSON.parse(await readFile(join(__dirname, '../../package.json'), 'utf8'));
+    const files: string[] = [];
+    parse(await readFile(join(__dirname, 'source.css'), 'utf8')).walkAtRules('import', ({ params }) => {
+      const path = params.match(/^'\.\/([^']+)'/)?.[1];
+      if (path) files.push(`src/next/${path}`);
     });
 
-    expect(selectors.find((selector) => selector.includes('data-horizontal\\:w-4'))).toContain(
-      '[data-orientation="horizontal"]',
-    );
-  });
-
-  it('ships the shadcn licence with the shadcn copy', async () => {
-    const css = await readFile(join(DIST, 'shadcn-tailwind.css'), 'utf8');
-
-    const licence = await readFile(join(shadcnStylesheetPath, '../../LICENSE.md'), 'utf8');
-
-    expect(css).toMatch(/^\/\*! shadcn@\d+\.\d+\.\d+\/tailwind\.css\n/);
-    expect(css.slice(0, css.indexOf('*/'))).toContain(licence.trim());
+    expect(files.length).toBeGreaterThan(0);
+    expect(manifest.files).toEqual(expect.arrayContaining(files));
   });
 });
 

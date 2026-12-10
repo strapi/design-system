@@ -14,4 +14,4 @@
 @import 'tailwindcss/utilities.css' source(none);
 /* reference: add the variants and utilities, but not a second copy of their global CSS */
 @import 'tw-animate-css' reference;
-@import '@strapi/design-system/dist/next/shadcn-tailwind.css' reference;
+@import './shadcn-tailwind.css' reference;
