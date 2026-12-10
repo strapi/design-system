@@ -32,18 +32,14 @@ beforeAll(() => {
    * Default to mouse left click interaction
    * https://github.com/radix-ui/primitives/issues/1822
    * https://github.com/jsdom/jsdom/pull/2666
+   *
+   * It extends MouseEvent because Base UI and user-event dispatch a click as a PointerEvent, and JSDOM runs input activation only for a MouseEvent
    */
-  class MockPointerEvent extends Event {
-    button;
-
-    ctrlKey;
-
+  class MockPointerEvent extends MouseEvent {
     pointerType;
 
-    constructor(type, props) {
+    constructor(type, props = {}) {
       super(type, props);
-      this.button = props.button || 0;
-      this.ctrlKey = props.ctrlKey || false;
       this.pointerType = props.pointerType || 'mouse';
     }
   }

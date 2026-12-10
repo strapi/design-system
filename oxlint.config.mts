@@ -34,6 +34,7 @@ export default defineConfig({
     'react/set-state-in-effect': 'off',
     'react/incompatible-library': 'off',
     'jsx-a11y/prefer-tag-over-role': 'off',
+    'jsx-a11y/label-has-associated-control': ['error', { controlComponents: ['RadioGroupItem'] }],
     'eslint/no-underscore-dangle': 'off',
     'jest/no-disabled-tests': 'warn',
     'unicorn/consistent-function-scoping': [
@@ -80,6 +81,13 @@ export default defineConfig({
         ...strapiLint.rules,
         // Storybook CSS covers only the classes used in src/next, so a layout class in a story can have no CSS
         'shadcn/no-restyle': [restyleSeverity, { ...restyleOptions, allow: [] }],
+      },
+    },
+    {
+      files: ['docs/stories/06-next/RadioGroup.stories.tsx'],
+      rules: {
+        // A radio card nests its title and description one level deeper than the default depth of 2
+        'jsx-a11y/label-has-associated-control': ['error', { controlComponents: ['RadioGroupItem'], depth: 3 }],
       },
     },
     {
