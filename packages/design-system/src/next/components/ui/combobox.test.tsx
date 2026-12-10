@@ -312,13 +312,29 @@ describe('Combobox', () => {
     expect(chip).toHaveClass('forced-colors:focus-visible:outline-2!', 'forced-colors:focus-visible:outline-solid!');
   });
 
-  it('requires a remove label on every chip', () => {
-    // @ts-expect-error The remove button is always there and shows only an icon
+  it('requires a remove label on a chip whose remove button can show', () => {
+    // @ts-expect-error The remove button shows by default and shows only an icon
     const noLabel: React.ComponentProps<typeof ComboboxChip> = {};
-    // @ts-expect-error The remove button cannot be hidden
     const noButton: React.ComponentProps<typeof ComboboxChip> = { showRemove: false };
+    const canRemove = FRUITS.includes('Apple');
+    // @ts-expect-error The remove button can show, so it needs a name
+    const computedNoLabel: React.ComponentProps<typeof ComboboxChip> = { showRemove: canRemove };
 
-    expect([noLabel, noButton]).toHaveLength(2);
+    expect([noLabel, noButton, computedNoLabel]).toHaveLength(3);
+  });
+
+  it('shows no remove button on a chip with showRemove={false}', () => {
+    render(
+      <Combobox items={FRUITS} multiple defaultValue={['Apple']}>
+        <ComboboxChips>
+          <ComboboxChip showRemove={false}>Apple</ComboboxChip>
+          <ComboboxChipsInput aria-label="Fruits" />
+        </ComboboxChips>
+      </Combobox>,
+    );
+
+    expect(screen.getByText('Apple')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
   it('removes the last chip on Backspace in the empty input', async () => {

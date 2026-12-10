@@ -254,10 +254,18 @@ const ComboboxChips = React.forwardRef<HTMLDivElement, ComboboxPrimitive.Chips.P
   },
 );
 
-type ComboboxChipProps = ComboboxPrimitive.Chip.Props & { removeLabel: string };
+type ComboboxChipProps = Omit<ComboboxPrimitive.Chip.Props, 'ref'> &
+  (
+    | { showRemove: false; removeLabel?: string }
+    | {
+        /** Hiding the button does not stop Backspace or Delete from removing the chip, so block that in `onValueChange` */
+        showRemove?: boolean;
+        removeLabel: string;
+      }
+  );
 
 const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
-  ({ className, children, removeLabel, ...props }, ref) => {
+  ({ className, children, showRemove = true, removeLabel, ...props }, ref) => {
     return (
       <ComboboxPrimitive.Chip
         ref={ref}
@@ -270,14 +278,16 @@ const ComboboxChip = React.forwardRef<HTMLDivElement, ComboboxChipProps>(
         {...props}
       >
         <span className="min-w-0 truncate">{children}</span>
-        <ComboboxPrimitive.ChipRemove
-          render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
-          data-slot="combobox-chip-remove"
-          aria-label={removeLabel}
-        >
-          <XIcon className="pointer-events-none" />
-        </ComboboxPrimitive.ChipRemove>
+        {showRemove && (
+          <ComboboxPrimitive.ChipRemove
+            render={<Button variant="ghost" size="icon-xs" />}
+            className="-ml-1 opacity-50 hover:opacity-100"
+            data-slot="combobox-chip-remove"
+            aria-label={removeLabel}
+          >
+            <XIcon className="pointer-events-none" />
+          </ComboboxPrimitive.ChipRemove>
+        )}
       </ComboboxPrimitive.Chip>
     );
   },
