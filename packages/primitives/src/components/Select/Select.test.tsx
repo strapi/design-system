@@ -56,6 +56,64 @@ describe('Select', () => {
   });
 
   describe('single', () => {
+    it('should open the select on click for pen devices', () => {
+      const { getByRole, queryByRole } = render();
+
+      const trigger = getByRole('combobox');
+
+      fireEvent.pointerDown(trigger, {
+        pointerId: 1,
+        pointerType: 'pen',
+        isPrimary: true,
+        button: 0,
+        ctrlKey: false,
+      });
+
+      expect(queryByRole('listbox')).not.toBeInTheDocument();
+
+      fireEvent.click(trigger);
+
+      expect(getByRole('listbox')).toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+    it('should open the select on click for touch devices', () => {
+      const { getByRole, queryByRole } = render();
+
+      const trigger = getByRole('combobox');
+
+      fireEvent.pointerDown(trigger, {
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+        button: 0,
+        ctrlKey: false,
+      });
+
+      expect(queryByRole('listbox')).not.toBeInTheDocument();
+
+      fireEvent.click(trigger);
+
+      expect(getByRole('listbox')).toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    it('should open the select on pointer down for mouse devices', () => {
+      const { getByRole } = render();
+
+      const trigger = getByRole('combobox');
+
+      fireEvent.pointerDown(trigger, {
+        pointerId: 1,
+        pointerType: 'mouse',
+        isPrimary: true,
+        button: 0,
+        ctrlKey: false,
+      });
+
+      expect(getByRole('listbox')).toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
     it('should allow a single selection', async () => {
       const { user, getByRole } = render();
 

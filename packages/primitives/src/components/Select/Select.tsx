@@ -270,7 +270,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
         context.onValueChange(newValue);
       }
     });
-
+    const pointerTypeRef = React.useRef<React.PointerEvent['pointerType']>('touch');
     const handleOpen = () => {
       if (!isDisabled) {
         context.onOpenChange(true);
@@ -298,7 +298,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
           tabIndex={isDisabled ? undefined : 0}
           {...triggerProps}
           ref={composedRefs}
-          // Enable compatibility with native label or custom `Label` "click" for Safari:
+            // Enable compatibility with native label or custom `Label` "click" for Safari:
           onClick={composeEventHandlers(triggerProps.onClick, (event) => {
             // Whilst browsers generally have no issue focusing the trigger when clicking
             // on a label, Safari seems to struggle with the fact that there's no `onClick`.
@@ -306,8 +306,13 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
             // because we are preventing default in `onPointerDown` so effectively
             // this only runs for a label "click"
             event.currentTarget.focus();
+
+            if (pointerTypeRef.current !== 'mouse') {
+              handleOpen();
+            }
           })}
           onPointerDown={composeEventHandlers(triggerProps.onPointerDown, (event) => {
+            pointerTypeRef.current = event.pointerType;
             // prevent implicit pointer capture
             // https://www.w3.org/TR/pointerevents3/#implicit-pointer-capture
             const target = event.target as HTMLElement;
@@ -328,7 +333,11 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
 
             // only call handler if it's the left button (mousedown gets triggered by all mouse buttons)
             // but not when the control key is pressed (avoiding MacOS right click)
-            if (event.button === 0 && event.ctrlKey === false) {
+            if (
+              event.button === 0 &&
+              event.ctrlKey === false &&
+              event.pointerType === 'mouse'
+            ) {
               handleOpen();
               context.triggerPointerDownPosRef.current = {
                 x: Math.round(event.pageX),
