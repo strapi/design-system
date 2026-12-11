@@ -1016,4 +1016,57 @@ describe('Combobox', () => {
       expect(getByRole('combobox')).toHaveValue('Option 1');
     });
   });
+
+  describe('CreateItem rendered outside the Viewport', () => {
+    const ComponentWithCreateItemOutsideViewport = (props: Combobox.RootProps) => (
+      <Combobox.Root visible {...props}>
+        <Combobox.Trigger>
+          <Combobox.TextInput placeholder="combobox test" />
+        </Combobox.Trigger>
+        <Combobox.Portal>
+          <Combobox.Content>
+            <Combobox.Viewport>
+              {defaultOptions.map(({ label, ...itemProps }) => (
+                <Combobox.Item key={label} {...itemProps}>
+                  <Combobox.ItemText>{label}</Combobox.ItemText>
+                </Combobox.Item>
+              ))}
+            </Combobox.Viewport>
+            <Combobox.CreateItem>Create this option</Combobox.CreateItem>
+          </Combobox.Content>
+        </Combobox.Portal>
+      </Combobox.Root>
+    );
+
+    it('should move through the options before the create item when using the arrow keys', async () => {
+      const user = userEvent.setup({ document });
+      const { getByRole } = renderRTL(<ComponentWithCreateItemOutsideViewport />);
+
+      await user.click(getByRole('combobox'));
+
+      /**
+       * see note above
+       */
+      getByRole('combobox').focus();
+
+      await user.keyboard('[ArrowDown]');
+      expect(getByRole('option', { name: 'Option 1' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('[ArrowDown]');
+      expect(getByRole('option', { name: 'Option 2' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('[ArrowUp]');
+      expect(getByRole('option', { name: 'Option 1' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('[ArrowDown]');
+      await user.keyboard('[ArrowDown]');
+      expect(getByRole('option', { name: 'Option 3' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('[ArrowDown]');
+      expect(getByRole('option', { name: 'Create this option' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('[ArrowDown]');
+      expect(getByRole('option', { name: 'Option 1' })).toHaveAttribute('data-highlighted');
+    });
+  });
 });

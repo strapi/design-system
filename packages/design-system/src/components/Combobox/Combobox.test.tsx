@@ -443,5 +443,42 @@ describe('Combobox', () => {
 
       expect(onCreateOption).toHaveBeenCalledTimes(1);
     });
+
+    it('should move through the options before the creatable visible option when using arrow keys', async () => {
+      const onChange = jest.fn();
+      const onCreateOption = jest.fn();
+      const { getByRole, user } = render({
+        creatable: 'visible',
+        onChange,
+        onCreateOption,
+        createMessage: () => 'Create a food',
+      });
+
+      await user.click(getByRole('combobox'));
+
+      await user.keyboard('{ArrowDown}');
+      expect(getByRole('option', { name: 'Hamburger' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+      expect(getByRole('option', { name: 'Bagel' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowUp}');
+      expect(getByRole('option', { name: 'Hamburger' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+      await user.keyboard('{ArrowDown}');
+      await user.keyboard('{ArrowDown}');
+      expect(getByRole('option', { name: 'Carbonara' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+      expect(getByRole('option', { name: 'Create a food' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+      expect(getByRole('option', { name: 'Hamburger' })).toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{Enter}');
+      expect(onChange).toHaveBeenCalledWith('hamburger');
+      expect(onCreateOption).not.toHaveBeenCalled();
+    });
   });
 });

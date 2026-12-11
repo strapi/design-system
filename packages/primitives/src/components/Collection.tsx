@@ -138,7 +138,19 @@ function createCollection<ItemElement extends HTMLElement, ItemData = object>(na
       if (!collectionNode) return [];
       const orderedNodes = Array.from(collectionNode.querySelectorAll(`[${ITEM_DATA_ATTR}]`));
       const items = Array.from(context.itemMap.values());
-      items.sort((a, b) => orderedNodes.indexOf(a.ref.current!) - orderedNodes.indexOf(b.ref.current!));
+      // Items rendered outside the collection slot (e.g. a create item pinned below the viewport)
+      // are not in `orderedNodes`, so they go after the items that are.
+      const getIndex = (node: ItemElement | null) => {
+        const index = orderedNodes.indexOf(node!);
+
+        return index === -1 ? Infinity : index;
+      };
+      items.sort((a, b) => {
+        const indexA = getIndex(a.ref.current);
+        const indexB = getIndex(b.ref.current);
+
+        return indexA === indexB ? 0 : indexA - indexB;
+      });
 
       return items;
     }, [context.collectionRef, context.itemMap]);
