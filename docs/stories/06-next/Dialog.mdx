@@ -1,0 +1,58 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as DialogStories from './Dialog.stories';
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+A window over the page that asks the user to read or act before they go on, built on the Base UI `Dialog`.
+
+## Imports
+
+```js
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@strapi/design-system/next';
+```
+
+`DialogOverlay` and `DialogPortal` are also exported. `DialogContent` uses them.
+
+## Usage
+
+Put a `DialogTitle` in each Dialog: it names the dialog for a screen reader. A `DialogDescription` describes it.
+
+`DialogContent` shows a close (X) button in its top right corner. Give its name to `closeLabel`, in the language of the user. To hide the button, set `showCloseButton={false}`. Then `closeLabel` is not needed.
+
+Put the buttons in a `DialogFooter`. A `DialogClose` closes the Dialog. Give it a `/next` Button with `render`. `DialogFooter` can also add a close button: set `showCloseButton` and give its text to `closeLabel`.
+
+The Dialog opens on the overlay layer of the old DS. A `/next` Popover, Combobox or Tooltip opened inside it shows above it.
+
+<Canvas of={DialogStories.Base} />
+
+### Destructive
+
+Ask before an action that the user cannot undo. Use a `destructive` Button for the action, and a Cancel button next to it.
+
+<Canvas of={DialogStories.Destructive} />
+
+### With a form
+
+Link the submit button in the footer to the form with the `form` attribute.
+
+<Canvas of={DialogStories.WithForm} />
+
+### Without the close button
+
+<Canvas of={DialogStories.WithoutCloseButton} />
+
+## Props
+
+<ArgTypes of={DialogStories} />
