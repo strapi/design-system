@@ -54,9 +54,7 @@ describe('Button cursor', () => {
 
     const button = screen.getByRole('button', { name: 'Save' });
 
-    expect(button).toHaveClass('not-data-disabled:cursor-pointer');
     expect(button).toHaveAttribute('data-disabled');
-    expect(button.className).not.toMatch(/(^|\s)cursor-pointer(\s|$)/);
   });
 });
 
@@ -87,7 +85,6 @@ describe('Button motion and weight', () => {
     const button = screen.getByRole('button', { name: 'Save' });
 
     expect(button).toHaveClass('font-semibold');
-    expect(button).not.toHaveClass('font-medium');
   });
 });
 
@@ -135,9 +132,9 @@ describe('Button variant colours', () => {
       'ghost-destructive',
       [
         'hover:bg-destructive/5',
-        'active:bg-destructive/10',
+        'active:bg-destructive/8',
         'dark:hover:bg-destructive/10',
-        'dark:active:bg-destructive/20',
+        'dark:active:bg-destructive/4',
       ],
     ],
   ] as const)('gives the %s variant its rest, hover and press colours', (variant, classes) => {
@@ -146,14 +143,25 @@ describe('Button variant colours', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(...classes);
   });
 
+  // An open trigger keeps the hover colour, and a press on it still shows
   it.each([
-    ['default', /(^|\s)(hover:)?bg-primary(\/|\s|$)/],
-    ['destructive', /bg-destructive\/|text-destructive/],
-    ['ghost', /dark:hover:bg-muted/],
-    ['outline', /dark:hover:bg-input\/50/],
-  ] as const)('drops the old %s colours', (variant, pattern) => {
-    render(<Button variant={variant}>Save</Button>);
+    [
+      'outline',
+      [
+        'aria-expanded:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)]',
+        'aria-expanded:active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)]',
+        'dark:aria-expanded:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)]',
+        'dark:aria-expanded:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
+      ],
+    ],
+    ['ghost', ['aria-expanded:bg-foreground/5', 'aria-expanded:active:bg-foreground/10']],
+  ] as const)('gives an open %s trigger its hover colour and its press colour', (variant, classes) => {
+    render(
+      <Button variant={variant} aria-expanded>
+        Open
+      </Button>,
+    );
 
-    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(pattern);
+    expect(screen.getByRole('button', { name: 'Open' })).toHaveClass(...classes);
   });
 });

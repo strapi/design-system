@@ -12,15 +12,15 @@ const buttonVariants = cva(
         default:
           'bg-button-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_5%)] active:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_10%)]',
         outline:
-          'border-border bg-background shadow-xs hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)] hover:text-foreground active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)] aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)] dark:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
+          'border-border bg-background shadow-xs hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)] hover:text-foreground active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)] aria-expanded:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)] aria-expanded:text-foreground aria-expanded:active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)] dark:border-input dark:bg-input/30 dark:hover:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)] dark:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)] dark:aria-expanded:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)] dark:aria-expanded:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
         secondary:
           'border-border bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_3%)] active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         ghost:
-          'hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 aria-expanded:bg-muted aria-expanded:text-foreground',
+          'hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 aria-expanded:bg-foreground/5 aria-expanded:text-foreground aria-expanded:active:bg-foreground/10',
         destructive:
           'bg-destructive text-background hover:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_3%)] focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_6%)] dark:focus-visible:ring-destructive/40',
         'ghost-destructive':
-          'text-destructive hover:bg-destructive/5 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-destructive/10 aria-expanded:bg-destructive/5 aria-expanded:text-destructive dark:hover:bg-destructive/10 dark:focus-visible:ring-destructive/40 dark:active:bg-destructive/20 dark:aria-expanded:bg-destructive/10',
+          'text-destructive hover:bg-destructive/5 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-destructive/8 aria-expanded:bg-destructive/5 aria-expanded:text-destructive dark:hover:bg-destructive/10 dark:focus-visible:ring-destructive/40 dark:active:bg-destructive/4 dark:aria-expanded:bg-destructive/10',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {

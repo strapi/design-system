@@ -190,24 +190,39 @@ export const AllVariantsAndSizes = {
 
 const OLD_AND_NEW: Array<{
   label: string;
-  old: ComponentProps<typeof OldButton>['variant'];
+  old?: ComponentProps<typeof OldButton>['variant'];
   next: Variant;
-  disabled?: boolean;
 }> = [
   { label: 'default / default', old: 'default', next: 'default' },
   { label: 'danger / destructive', old: 'danger', next: 'destructive' },
   { label: 'secondary / secondary', old: 'secondary', next: 'secondary' },
   { label: 'tertiary / outline', old: 'tertiary', next: 'outline' },
   { label: 'ghost / ghost', old: 'ghost', next: 'ghost' },
-  { label: 'disabled', old: 'default', next: 'default', disabled: true },
+  { label: 'none / ghost-destructive', next: 'ghost-destructive' },
+  { label: 'none / link', next: 'link' },
 ];
+
+const OldButtonOrNone = ({
+  variant,
+  disabled,
+}: {
+  variant?: ComponentProps<typeof OldButton>['variant'];
+  disabled?: boolean;
+}) =>
+  variant ? (
+    <OldButton variant={variant} disabled={disabled}>
+      submit
+    </OldButton>
+  ) : (
+    <span style={VARIANT_STYLE}>none</span>
+  );
 
 export const OldAndNewSystem = {
   render: () => (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(3, auto)',
+        gridTemplateColumns: 'repeat(5, auto)',
         gap: '1.6rem',
         alignItems: 'center',
         justifyContent: 'start',
@@ -217,13 +232,15 @@ export const OldAndNewSystem = {
       <span style={HEADER_STYLE}>old / new variant</span>
       <span style={HEADER_STYLE}>the old system</span>
       <span style={HEADER_STYLE}>the new system</span>
-      {OLD_AND_NEW.map(({ label, old, next, disabled }) => (
+      <span style={HEADER_STYLE}>the old system, disabled</span>
+      <span style={HEADER_STYLE}>the new system, disabled</span>
+      {OLD_AND_NEW.map(({ label, old, next }) => (
         <Fragment key={label}>
           <span style={VARIANT_STYLE}>{label}</span>
-          <OldButton variant={old} disabled={disabled}>
-            submit
-          </OldButton>
-          <Button variant={next} disabled={disabled}>
+          <OldButtonOrNone variant={old} />
+          <Button variant={next}>submit</Button>
+          <OldButtonOrNone variant={old} disabled />
+          <Button variant={next} disabled>
             submit
           </Button>
         </Fragment>
