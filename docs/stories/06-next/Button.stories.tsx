@@ -1,6 +1,7 @@
 import { Fragment, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 
 import { Meta, StoryObj } from '@storybook/react-vite';
+import { Button as OldButton } from '@strapi/design-system';
 import { Button, buttonVariants } from '@strapi/design-system/next';
 import { fn } from 'storybook/test';
 
@@ -185,4 +186,53 @@ export const AllVariantsAndSizes = {
     controls: { disable: true },
   },
   name: 'all variants and sizes',
+} satisfies Story;
+
+const OLD_AND_NEW: Array<{
+  label: string;
+  old: ComponentProps<typeof OldButton>['variant'];
+  next: Variant;
+  disabled?: boolean;
+}> = [
+  { label: 'default / default', old: 'default', next: 'default' },
+  { label: 'danger / destructive', old: 'danger', next: 'destructive' },
+  { label: 'secondary / secondary', old: 'secondary', next: 'secondary' },
+  { label: 'tertiary / outline', old: 'tertiary', next: 'outline' },
+  { label: 'ghost / ghost', old: 'ghost', next: 'ghost' },
+  { label: 'disabled', old: 'default', next: 'default', disabled: true },
+];
+
+export const OldAndNewSystem = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, auto)',
+        gap: '1.6rem',
+        alignItems: 'center',
+        justifyContent: 'start',
+        justifyItems: 'start',
+      }}
+    >
+      <span style={HEADER_STYLE}>old / new variant</span>
+      <span style={HEADER_STYLE}>the old system</span>
+      <span style={HEADER_STYLE}>the new system</span>
+      {OLD_AND_NEW.map(({ label, old, next, disabled }) => (
+        <Fragment key={label}>
+          <span style={VARIANT_STYLE}>{label}</span>
+          <OldButton variant={old} disabled={disabled}>
+            submit
+          </OldButton>
+          <Button variant={next} disabled={disabled}>
+            submit
+          </Button>
+        </Fragment>
+      ))}
+    </div>
+  ),
+  parameters: {
+    chromatic: SNAPSHOT_LIGHT_AND_DARK,
+    controls: { disable: true },
+  },
+  name: 'old and new system',
 } satisfies Story;

@@ -19,6 +19,18 @@ import { Button } from '@strapi/design-system/next';
 
 <Canvas of={ButtonStories.AllVariantsAndSizes} layout="fullscreen" sourceState="none" />
 
+## Next to the old system
+
+The Button looks and moves like the Button of the old system. It shows a pointer, except when it is disabled. It changes only its colours, in 120 ms, and only when the user allows motion. It does not move on press. Its text is semibold.
+
+- `default` has the fill of the old primary Button, #4945ff in both colour schemes. It comes from the component token `--button-primary`, so links, focus rings and checked radios keep `--primary`.
+- `destructive` has a solid red fill, as the old danger Button. Its text has the page background colour: white in the light colour scheme, dark in the dark colour scheme.
+- `secondary` has purple text and a border, as the old secondary Button. Its fill is pale purple in the light colour scheme and dark in the dark colour scheme.
+
+On hover and on press, a fill (`default`, `destructive`) gets lighter in both colour schemes. The other variants move toward the text colour: darker in the light colour scheme, lighter in the dark colour scheme. Press goes one step further than hover. White text on a lighter fill keeps a contrast of 4.5:1 or more.
+
+<Canvas of={ButtonStories.OldAndNewSystem} sourceState="none" />
+
 ## Props
 
 <ArgTypes of={ButtonStories} />

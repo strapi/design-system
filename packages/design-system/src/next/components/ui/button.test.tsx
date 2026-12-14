@@ -35,3 +35,125 @@ describe('Button', () => {
     expect(button).not.toHaveClass('text-sm');
   });
 });
+
+describe('Button cursor', () => {
+  it('shows a pointer on a Button that is not disabled', () => {
+    render(<Button>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toHaveClass('not-data-disabled:cursor-pointer');
+    expect(button).not.toHaveAttribute('data-disabled');
+  });
+
+  it.each([
+    ['disabled', { disabled: true }],
+    ['focusableWhenDisabled', { disabled: true, focusableWhenDisabled: true }],
+  ])('shows no pointer on a Button with %s', (_, props) => {
+    render(<Button {...props}>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toHaveClass('not-data-disabled:cursor-pointer');
+    expect(button).toHaveAttribute('data-disabled');
+    expect(button.className).not.toMatch(/(^|\s)cursor-pointer(\s|$)/);
+  });
+});
+
+describe('Button motion and weight', () => {
+  it('animates only its colours, at 120 ms with the easeOutQuad curve, when motion is allowed', () => {
+    render(<Button>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toHaveClass(
+      'motion-safe:transition-colors',
+      'motion-safe:duration-120',
+      'motion-safe:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]',
+    );
+    // The initial transition-property is `all`, so a duration without motion-safe animates every property
+    expect(button.className).not.toMatch(/(^|\s)(transition-all|duration-\S+|ease-\S+)(\s|$)/);
+  });
+
+  it('does not move on press', () => {
+    render(<Button>Save</Button>);
+
+    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(/translate/);
+  });
+
+  it('uses the semibold weight', () => {
+    render(<Button>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toHaveClass('font-semibold');
+    expect(button).not.toHaveClass('font-medium');
+  });
+});
+
+describe('Button variant colours', () => {
+  it.each([
+    [
+      'default',
+      [
+        'bg-button-primary',
+        'text-primary-foreground',
+        'hover:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_5%)]',
+        'active:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_10%)]',
+      ],
+    ],
+    [
+      'destructive',
+      [
+        'bg-destructive',
+        'text-background',
+        'hover:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_3%)]',
+        'active:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_6%)]',
+      ],
+    ],
+    [
+      'secondary',
+      [
+        'border-border',
+        'bg-secondary',
+        'text-secondary-foreground',
+        'hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_3%)]',
+        'active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_5%)]',
+      ],
+    ],
+    [
+      'outline',
+      [
+        'hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)]',
+        'active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)]',
+        'dark:hover:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)]',
+        'dark:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
+      ],
+    ],
+    ['ghost', ['hover:bg-foreground/5', 'active:bg-foreground/10']],
+    [
+      'ghost-destructive',
+      [
+        'hover:bg-destructive/5',
+        'active:bg-destructive/10',
+        'dark:hover:bg-destructive/10',
+        'dark:active:bg-destructive/20',
+      ],
+    ],
+  ] as const)('gives the %s variant its rest, hover and press colours', (variant, classes) => {
+    render(<Button variant={variant}>Save</Button>);
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(...classes);
+  });
+
+  it.each([
+    ['default', /(^|\s)(hover:)?bg-primary(\/|\s|$)/],
+    ['destructive', /bg-destructive\/|text-destructive/],
+    ['ghost', /dark:hover:bg-muted/],
+    ['outline', /dark:hover:bg-input\/50/],
+  ] as const)('drops the old %s colours', (variant, pattern) => {
+    render(<Button variant={variant}>Save</Button>);
+
+    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(pattern);
+  });
+});
