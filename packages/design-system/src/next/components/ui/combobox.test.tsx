@@ -517,6 +517,13 @@ describe('Combobox', () => {
     expect(await screen.findByText('No fruit found')).toBeInTheDocument();
   });
 
+  it('keeps its trigger transparent on a press while the list is open', () => {
+    render(<Example />);
+
+    // The ghost Button paints an open trigger on press, and this class must beat it in the compiled CSS
+    expect(getTrigger()).toHaveClass('data-pressed:bg-transparent', 'aria-expanded:data-pressed:bg-transparent');
+  });
+
   it('shows an icon in the trigger, the clear button and the selected item', async () => {
     // Without a value, the trigger shows and the clear button is not there
     const { unmount } = render(<Example />);

@@ -55,6 +55,8 @@ describe('Button cursor', () => {
     const button = screen.getByRole('button', { name: 'Save' });
 
     expect(button).toHaveAttribute('data-disabled');
+    // A focusable disabled Button still gets pointer events, so a plain cursor-pointer would show on it
+    expect(button.className).not.toMatch(/(^|\s)cursor-pointer(\s|$)/);
   });
 });
 
@@ -128,19 +130,17 @@ describe('Button variant colours', () => {
       ],
     ],
     ['ghost', ['hover:bg-foreground/5', 'active:bg-foreground/10']],
-    [
-      'ghost-destructive',
-      [
-        'hover:bg-destructive/5',
-        'active:bg-destructive/8',
-        'dark:hover:bg-destructive/10',
-        'dark:active:bg-destructive/4',
-      ],
-    ],
+    ['ghost-destructive', ['hover:bg-destructive/5', 'dark:hover:bg-destructive/10']],
   ] as const)('gives the %s variant its rest, hover and press colours', (variant, classes) => {
     render(<Button variant={variant}>Save</Button>);
 
     expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(...classes);
+  });
+
+  it.each(['ghost-destructive', 'link'] as const)('keeps the hover look of the %s variant on press', (variant) => {
+    render(<Button variant={variant}>Save</Button>);
+
+    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(/(^|\s)(dark:)?active:/);
   });
 
   // An open trigger keeps the hover colour, and a press on it still shows

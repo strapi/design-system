@@ -20,7 +20,7 @@ const buttonVariants = cva(
         destructive:
           'bg-destructive text-background hover:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_3%)] focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_6%)] dark:focus-visible:ring-destructive/40',
         'ghost-destructive':
-          'text-destructive hover:bg-destructive/5 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-destructive/8 aria-expanded:bg-destructive/5 aria-expanded:text-destructive dark:hover:bg-destructive/10 dark:focus-visible:ring-destructive/40 dark:active:bg-destructive/4 dark:aria-expanded:bg-destructive/10',
+          'text-destructive hover:bg-destructive/5 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 aria-expanded:bg-destructive/5 aria-expanded:text-destructive dark:hover:bg-destructive/10 dark:focus-visible:ring-destructive/40 dark:aria-expanded:bg-destructive/10',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {

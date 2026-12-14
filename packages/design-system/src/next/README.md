@@ -26,4 +26,4 @@ Old DS components that open a layer in a portal (e.g., a Select, a Popover, or a
 
 A component token is one of the tokens that belongs to one component, such as `--button-primary`. Add a component token only where the old theme has a component token. Today the old theme has three: `buttonPrimary600`, `buttonPrimary500` and `buttonNeutral0`. Name it `--<component>-<role>`, like the shadcn `--sidebar-*` tokens, and give it a value in `:root` and in `.dark` of `styles.css` and a `--color-*` line in `theme.css`. For other colours, use the role tokens, and make hover and press colours with `color-mix` of the tokens.
 
-Today only `--button-primary` exists, because the old Button fill stays #4945ff in the dark colour scheme.
+`--button-primary` is the component token added under this rule, because the old Button fill stays #4945ff in the dark colour scheme.

@@ -56,7 +56,9 @@ beforeAll(async () => {
     readFile(tailwindThemePath, 'utf8'),
   ]);
 
-  stylesheet = parse(compiler.build(['bg-primary', 'bg-button-primary', 'data-horizontal:h-px', 'data-open:animate-in']));
+  stylesheet = parse(
+    compiler.build(['bg-primary', 'bg-button-primary', 'data-horizontal:h-px', 'data-open:animate-in']),
+  );
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
