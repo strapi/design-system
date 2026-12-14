@@ -140,7 +140,7 @@ describe('Button variant colours', () => {
   it.each(['ghost-destructive', 'link'] as const)('keeps the hover look of the %s variant on press', (variant) => {
     render(<Button variant={variant}>Save</Button>);
 
-    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(/(^|\s)(dark:)?active:/);
+    expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(/(^|\s|:)active:/);
   });
 
   // An open trigger keeps the hover colour, and a press on it still shows

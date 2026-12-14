@@ -520,7 +520,7 @@ describe('Combobox', () => {
   it('keeps its trigger transparent on a press while the list is open', () => {
     render(<Example />);
 
-    // The ghost Button paints an open trigger on press, and this class must beat it in the compiled CSS
+    // Checks only that the trigger has the class, not that it wins over the ghost Button press in the compiled CSS
     expect(getTrigger()).toHaveClass('data-pressed:bg-transparent', 'aria-expanded:data-pressed:bg-transparent');
   });
 
