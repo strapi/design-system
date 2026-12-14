@@ -4,6 +4,7 @@ import { render, screen, waitFor } from '@test/utils';
 
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -135,8 +136,10 @@ describe('Dialog', () => {
         <DialogContent closeLabel="Close">
           <DialogHeader>
             <DialogTitle>Delete the space?</DialogTitle>
-            <DialogDescription>You cannot undo this action.</DialogDescription>
           </DialogHeader>
+          <DialogBody>
+            <DialogDescription>You cannot undo this action.</DialogDescription>
+          </DialogBody>
           <DialogFooter>
             <DialogClose>Cancel</DialogClose>
           </DialogFooter>
@@ -152,6 +155,7 @@ describe('Dialog', () => {
     expect(screen.getByRole('button', { name: 'Close' })).toHaveAttribute('data-slot', 'dialog-close');
     expect(document.querySelectorAll('[data-slot="dialog-overlay"]')).toHaveLength(1);
     expect(document.querySelectorAll('[data-slot="dialog-header"]')).toHaveLength(1);
+    expect(document.querySelectorAll('[data-slot="dialog-body"]')).toHaveLength(1);
     expect(document.querySelectorAll('[data-slot="dialog-footer"]')).toHaveLength(1);
   });
 
@@ -173,7 +177,22 @@ describe('Dialog', () => {
     expect(content).not.toHaveClass('z-50');
   });
 
-  it('keeps a 16px gap to the viewport edges, with a 10px rem', () => {
+  it('dims the page without a blur', () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Close">
+          <DialogTitle>Delete the space?</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]');
+
+    expect(overlay).toHaveClass('bg-black/20', 'supports-backdrop-filter:backdrop-blur-none');
+    expect(overlay).not.toHaveClass('bg-black/10', 'supports-backdrop-filter:backdrop-blur-xs');
+  });
+
+  it('opens 24px from the top, 560px wide, and keeps a 16px gap to the viewport edges', () => {
     render(
       <Dialog defaultOpen>
         <DialogContent closeLabel="Close">
@@ -184,8 +203,46 @@ describe('Dialog', () => {
 
     const content = screen.getByRole('dialog');
 
-    expect(content).toHaveClass('max-w-[calc(100%-3.2rem)]', 'sm:max-w-md');
-    expect(content).not.toHaveClass('max-w-[calc(100%-2rem)]');
+    expect(content).toHaveClass('top-6', 'translate-y-0', 'max-w-[calc(100%-3.2rem)]', 'sm:max-w-140');
+    expect(content).not.toHaveClass('top-1/2', '-translate-y-1/2', 'max-w-[calc(100%-2rem)]', 'sm:max-w-md');
+  });
+
+  it('scrolls a tall body between its header and its footer', () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Close">
+          <DialogHeader>
+            <DialogTitle>Delete the space?</DialogTitle>
+          </DialogHeader>
+          <DialogBody>You cannot undo this action.</DialogBody>
+          <DialogFooter />
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole('dialog')).toHaveClass('flex', 'flex-col', 'max-h-[calc(100%-4.8rem)]');
+    expect(screen.getByRole('dialog')).not.toHaveClass('grid');
+    expect(document.querySelector('[data-slot="dialog-header"]')).toHaveClass('shrink-0');
+    expect(document.querySelector('[data-slot="dialog-body"]')).toHaveClass('min-h-0', 'overflow-y-auto');
+    expect(document.querySelector('[data-slot="dialog-footer"]')).toHaveClass('shrink-0');
+  });
+
+  it('puts the close button in the middle of the header bar', () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Close">
+          <DialogHeader>
+            <DialogTitle>Delete the space?</DialogTitle>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    const closeButton = screen.getByRole('button', { name: 'Close' });
+
+    expect(closeButton).toHaveClass('absolute', 'top-3', 'right-6');
+    expect(closeButton).not.toHaveClass('top-4', 'right-4');
+    expect(document.querySelector('[data-slot="dialog-header"]')).toHaveClass('min-h-14', 'pr-16');
   });
 
   it('forwards its refs', () => {
@@ -194,6 +251,7 @@ describe('Dialog', () => {
     const headerRef = React.createRef<HTMLDivElement>();
     const titleRef = React.createRef<HTMLHeadingElement>();
     const descriptionRef = React.createRef<HTMLParagraphElement>();
+    const bodyRef = React.createRef<HTMLDivElement>();
     const footerRef = React.createRef<HTMLDivElement>();
     const closeRef = React.createRef<HTMLButtonElement>();
 
@@ -203,8 +261,10 @@ describe('Dialog', () => {
         <DialogContent ref={contentRef} closeLabel="Close">
           <DialogHeader ref={headerRef}>
             <DialogTitle ref={titleRef}>Delete the space?</DialogTitle>
-            <DialogDescription ref={descriptionRef}>You cannot undo this action.</DialogDescription>
           </DialogHeader>
+          <DialogBody ref={bodyRef}>
+            <DialogDescription ref={descriptionRef}>You cannot undo this action.</DialogDescription>
+          </DialogBody>
           <DialogFooter ref={footerRef}>
             <DialogClose ref={closeRef}>Cancel</DialogClose>
           </DialogFooter>
@@ -217,6 +277,7 @@ describe('Dialog', () => {
     expect(headerRef.current).toHaveAttribute('data-slot', 'dialog-header');
     expect(titleRef.current).toBe(screen.getByRole('heading', { name: 'Delete the space?' }));
     expect(descriptionRef.current).toBe(screen.getByText('You cannot undo this action.'));
+    expect(bodyRef.current).toHaveAttribute('data-slot', 'dialog-body');
     expect(footerRef.current).toHaveAttribute('data-slot', 'dialog-footer');
     expect(closeRef.current).toBe(screen.getByRole('button', { name: 'Cancel' }));
   });

@@ -13,6 +13,7 @@ A window over the page that asks the user to read or act before they go on, buil
 ```js
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -27,11 +28,11 @@ import {
 
 ## Usage
 
-Put a `DialogTitle` in each Dialog: it names the dialog for a screen reader. A `DialogDescription` describes it.
+The Dialog has three parts: a `DialogHeader`, a `DialogBody` and a `DialogFooter`. Put a `DialogTitle` in the header: it names the dialog for a screen reader. Put a `DialogDescription` and the other content in the body. A tall body scrolls, and the header and the footer stay in view.
 
-`DialogContent` shows a close (X) button in its top right corner. Give its name to `closeLabel`, in the language of the user. To hide the button, set `showCloseButton={false}`. Then `closeLabel` is not needed.
+`DialogContent` shows a close (X) button in the header. Give its name to `closeLabel`, in the language of the user. To hide the button, set `showCloseButton={false}`. Then `closeLabel` is not needed.
 
-Put the buttons in a `DialogFooter`. A `DialogClose` closes the Dialog. Give it a `/next` Button with `render`. `DialogFooter` can also add a close button: set `showCloseButton` and give its text to `closeLabel`.
+Put the buttons in the `DialogFooter`. The first button goes to the left end and the last one to the right end. A `DialogClose` closes the Dialog. Give it a `/next` Button with `render`. `DialogFooter` can also add a close button: set `showCloseButton` and give its text to `closeLabel`.
 
 The Dialog opens on the overlay layer of the old DS. A `/next` Popover, Combobox or Tooltip opened inside it shows above it.
 
@@ -39,7 +40,7 @@ The Dialog opens on the overlay layer of the old DS. A `/next` Popover, Combobox
 
 ### Destructive
 
-Ask before an action that the user cannot undo. Use a `destructive` Button for the action, and a Cancel button next to it.
+Ask before an action that the user cannot undo. Use a `destructive` Button for the action, and a Cancel button at the other end of the footer.
 
 <Canvas of={DialogStories.Destructive} />
 

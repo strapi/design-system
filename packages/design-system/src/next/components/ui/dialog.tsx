@@ -27,9 +27,9 @@ const DialogOverlay = React.forwardRef<HTMLDivElement, DialogPrimitive.Backdrop.
         ref={ref}
         data-slot="dialog-overlay"
         className={cn(
-          'fixed inset-0 isolate z-50 bg-black/10 duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
-          // Drift from shadcn: the layer of the old DS overlays
+          'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
           'z-(--z-index-overlay)',
+          'bg-black/20 supports-backdrop-filter:backdrop-blur-none',
           className,
         )}
         {...props}
@@ -38,8 +38,6 @@ const DialogOverlay = React.forwardRef<HTMLDivElement, DialogPrimitive.Backdrop.
   },
 );
 
-// Drift from shadcn: the close button takes a label, because the admin is translated
-// Omit `ref` before `forwardRef` maps over the union, so TypeScript reports only the missing label
 type DialogContentProps = Omit<DialogPrimitive.Popup.Props, 'ref'> &
   ({ showCloseButton: false; closeLabel?: string } | { showCloseButton?: boolean; closeLabel: string });
 
@@ -53,10 +51,10 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           data-slot="dialog-content"
           className={cn(
             'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
-            // Drift from shadcn: the layer of the old DS overlays
             'z-(--z-index-overlay)',
-            // Drift from shadcn: 1rem is 10px, not 16px
             'max-w-[calc(100%-3.2rem)]',
+            'top-6 flex max-h-[calc(100%-4.8rem)] translate-y-0 flex-col gap-0 p-0 sm:max-w-140',
+            'rounded-md shadow-[0_2px_15px] ring-0 shadow-black/16',
             className,
           )}
           {...props}
@@ -65,7 +63,9 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           {showCloseButton && (
             <DialogPrimitive.Close
               data-slot="dialog-close"
-              render={<Button variant="ghost" className="absolute top-4 right-4" size="icon-sm" />}
+              render={
+                <Button variant="ghost" className={cn('absolute top-4 right-4', 'top-3 right-6')} size="icon-sm" />
+              }
             >
               <XIcon />
               <span className="sr-only">{closeLabel}</span>
@@ -79,11 +79,35 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
 
 const DialogHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} data-slot="dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />;
+    return (
+      <div
+        ref={ref}
+        data-slot="dialog-header"
+        className={cn(
+          'flex flex-col gap-2',
+          'min-h-14 shrink-0 flex-row items-center justify-between rounded-t-md border-b border-border bg-muted py-3 pr-16 pl-6',
+          'dark:border-accent',
+          className,
+        )}
+        {...props}
+      />
+    );
   },
 );
 
-// Drift from shadcn: the close button takes a label, because the admin is translated
+const DialogBody = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        data-slot="dialog-body"
+        className={cn('flex min-h-0 flex-col gap-4 overflow-y-auto px-6 py-4 text-sm leading-normal', className)}
+        {...props}
+      />
+    );
+  },
+);
+
 type DialogFooterProps = React.ComponentPropsWithoutRef<'div'> &
   ({ showCloseButton: boolean; closeLabel: string } | { showCloseButton?: false; closeLabel?: string });
 
@@ -93,7 +117,12 @@ const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
       <div
         ref={ref}
         data-slot="dialog-footer"
-        className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+        className={cn(
+          'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+          'shrink-0 flex-row justify-between rounded-b-md border-t border-border bg-muted px-6 py-4 sm:justify-between',
+          'dark:border-accent',
+          className,
+        )}
         {...props}
       >
         {children}
@@ -111,7 +140,7 @@ const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogPrimitive.Title.P
       <DialogPrimitive.Title
         ref={ref}
         data-slot="dialog-title"
-        className={cn('leading-none font-medium', className)}
+        className={cn('leading-none font-medium', 'text-base font-semibold', className)}
         {...props}
       />
     );
@@ -126,6 +155,7 @@ const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogPrimitive
         data-slot="dialog-description"
         className={cn(
           'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
+          'text-foreground',
           className,
         )}
         {...props}
@@ -136,6 +166,7 @@ const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogPrimitive
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,

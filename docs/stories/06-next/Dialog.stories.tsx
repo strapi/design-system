@@ -4,6 +4,7 @@ import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -28,7 +29,7 @@ const meta: Meta<DialogContentArgs> = {
   },
   argTypes: {
     showCloseButton: {
-      description: 'If true, the Dialog shows a close (X) button in its top right corner.',
+      description: 'If true, the Dialog shows a close (X) button in the header.',
       table: {
         defaultValue: { summary: 'true' },
       },
@@ -52,8 +53,10 @@ export const Base = {
       <DialogContent {...args}>
         <DialogHeader>
           <DialogTitle>Share the article</DialogTitle>
-          <DialogDescription>Anyone with the link can read the article.</DialogDescription>
         </DialogHeader>
+        <DialogBody>
+          <DialogDescription>Anyone with the link can read the article.</DialogDescription>
+        </DialogBody>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button>Copy the link</Button>
@@ -68,6 +71,7 @@ export const Base = {
           import {
             Button,
             Dialog,
+            DialogBody,
             DialogClose,
             DialogContent,
             DialogDescription,
@@ -83,8 +87,10 @@ export const Base = {
               <DialogContent closeLabel="Close">
                 <DialogHeader>
                   <DialogTitle>Share the article</DialogTitle>
-                  <DialogDescription>Anyone with the link can read the article.</DialogDescription>
                 </DialogHeader>
+                <DialogBody>
+                  <DialogDescription>Anyone with the link can read the article.</DialogDescription>
+                </DialogBody>
                 <DialogFooter>
                   <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
                   <Button>Copy the link</Button>
@@ -106,8 +112,10 @@ export const Destructive = {
       <DialogContent {...args}>
         <DialogHeader>
           <DialogTitle>Delete the space?</DialogTitle>
-          <DialogDescription>The space and all its entries go away. You cannot undo this action.</DialogDescription>
         </DialogHeader>
+        <DialogBody>
+          <DialogDescription>The space and all its entries go away. You cannot undo this action.</DialogDescription>
+        </DialogBody>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button variant="destructive">Delete</Button>
@@ -122,6 +130,7 @@ export const Destructive = {
           import {
             Button,
             Dialog,
+            DialogBody,
             DialogClose,
             DialogContent,
             DialogDescription,
@@ -137,8 +146,10 @@ export const Destructive = {
               <DialogContent closeLabel="Close">
                 <DialogHeader>
                   <DialogTitle>Delete the space?</DialogTitle>
-                  <DialogDescription>The space and all its entries go away. You cannot undo this action.</DialogDescription>
                 </DialogHeader>
+                <DialogBody>
+                  <DialogDescription>The space and all its entries go away. You cannot undo this action.</DialogDescription>
+                </DialogBody>
                 <DialogFooter>
                   <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
                   <Button variant="destructive">Delete</Button>
@@ -163,19 +174,21 @@ export const WithForm = {
         <DialogContent {...args}>
           <DialogHeader>
             <DialogTitle>Rename the space</DialogTitle>
-            <DialogDescription>The new name shows in the list of spaces.</DialogDescription>
           </DialogHeader>
-          <form
-            id={`${id}-form`}
-            onSubmit={(event) => {
-              event.preventDefault();
-            }}
-          >
-            <Field>
-              <FieldLabel htmlFor={`${id}-name`}>Name</FieldLabel>
-              <Input id={`${id}-name`} name="name" defaultValue="Marketing" />
-            </Field>
-          </form>
+          <DialogBody>
+            <DialogDescription>The new name shows in the list of spaces.</DialogDescription>
+            <form
+              id={`${id}-form`}
+              onSubmit={(event) => {
+                event.preventDefault();
+              }}
+            >
+              <Field>
+                <FieldLabel htmlFor={`${id}-name`}>Name</FieldLabel>
+                <Input id={`${id}-name`} name="name" defaultValue="Marketing" />
+              </Field>
+            </form>
+          </DialogBody>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
             <Button type="submit" form={`${id}-form`}>
@@ -195,6 +208,7 @@ export const WithForm = {
           import {
             Button,
             Dialog,
+            DialogBody,
             DialogClose,
             DialogContent,
             DialogDescription,
@@ -216,19 +230,21 @@ export const WithForm = {
                 <DialogContent closeLabel="Close">
                   <DialogHeader>
                     <DialogTitle>Rename the space</DialogTitle>
-                    <DialogDescription>The new name shows in the list of spaces.</DialogDescription>
                   </DialogHeader>
-                  <form
-                    id={\`\${id}-form\`}
-                    onSubmit={(event) => {
-                      event.preventDefault();
-                    }}
-                  >
-                    <Field>
-                      <FieldLabel htmlFor={\`\${id}-name\`}>Name</FieldLabel>
-                      <Input id={\`\${id}-name\`} name="name" defaultValue="Marketing" />
-                    </Field>
-                  </form>
+                  <DialogBody>
+                    <DialogDescription>The new name shows in the list of spaces.</DialogDescription>
+                    <form
+                      id={\`\${id}-form\`}
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                      }}
+                    >
+                      <Field>
+                        <FieldLabel htmlFor={\`\${id}-name\`}>Name</FieldLabel>
+                        <Input id={\`\${id}-name\`} name="name" defaultValue="Marketing" />
+                      </Field>
+                    </form>
+                  </DialogBody>
                   <DialogFooter>
                     <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
                     <Button type="submit" form={\`\${id}-form\`}>
@@ -256,8 +272,10 @@ export const WithoutCloseButton = {
       <DialogContent {...args}>
         <DialogHeader>
           <DialogTitle>Publish the article?</DialogTitle>
-          <DialogDescription>Everyone can read the article once it is published.</DialogDescription>
         </DialogHeader>
+        <DialogBody>
+          <DialogDescription>Everyone can read the article once it is published.</DialogDescription>
+        </DialogBody>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button>Publish</Button>
@@ -272,6 +290,7 @@ export const WithoutCloseButton = {
           import {
             Button,
             Dialog,
+            DialogBody,
             DialogClose,
             DialogContent,
             DialogDescription,
@@ -287,8 +306,10 @@ export const WithoutCloseButton = {
               <DialogContent showCloseButton={false}>
                 <DialogHeader>
                   <DialogTitle>Publish the article?</DialogTitle>
-                  <DialogDescription>Everyone can read the article once it is published.</DialogDescription>
                 </DialogHeader>
+                <DialogBody>
+                  <DialogDescription>Everyone can read the article once it is published.</DialogDescription>
+                </DialogBody>
                 <DialogFooter>
                   <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
                   <Button>Publish</Button>
