@@ -150,6 +150,13 @@ describe('Button variant colours', () => {
         'dark:aria-expanded:active:bg-input/70',
       ],
     ],
+    [
+      'secondary',
+      [
+        'aria-expanded:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
+        'aria-expanded:active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_10%)]',
+      ],
+    ],
     ['ghost', ['aria-expanded:bg-foreground/5', 'aria-expanded:active:bg-foreground/10']],
     [
       'ghost-destructive',

@@ -13,7 +13,7 @@ const buttonVariants = cva(
         outline:
           'border-border bg-background shadow-xs hover:bg-muted hover:text-foreground active:bg-input aria-expanded:bg-muted aria-expanded:text-foreground aria-expanded:active:bg-input dark:border-input dark:bg-input/30 dark:hover:bg-input/50 dark:active:bg-input/70 dark:aria-expanded:bg-input/50 dark:aria-expanded:active:bg-input/70',
         secondary:
-          'border-secondary-foreground/25 bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_10%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
+          'border-secondary-foreground/25 bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_10%)] aria-expanded:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:text-secondary-foreground aria-expanded:active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_10%)]',
         ghost:
           'hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 aria-expanded:bg-foreground/5 aria-expanded:text-foreground aria-expanded:active:bg-foreground/10',
         destructive:

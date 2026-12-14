@@ -57,7 +57,7 @@ beforeAll(async () => {
   ]);
 
   stylesheet = parse(
-    compiler.build(['bg-primary', 'bg-button-primary', 'data-horizontal:h-px', 'data-open:animate-in']),
+    compiler.build(['bg-primary', 'bg-button-primary', 'bg-success', 'data-horizontal:h-px', 'data-open:animate-in']),
   );
   source = parse(sourceCss);
   tokens = parse(tokensCss);
@@ -104,6 +104,16 @@ describe('the compiled stylesheet', () => {
 
     expect(rules).toHaveLength(1);
     expect(properties(rules[0], /^background-color$/).get('background-color')).toBe('var(--button-primary)');
+  });
+
+  it('compiles the success fill of the Button to a background', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules('.bg-success', (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(properties(rules[0], /^background-color$/).get('background-color')).toBe('var(--success)');
   });
 
   it('compiles the tw-animate-css animate-in utility', () => {
