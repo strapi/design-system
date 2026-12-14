@@ -50,7 +50,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           data-slot="dialog-content"
           className={cn(
             'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
-            'z-(--z-index-overlay) flex max-h-[calc(100%-4.8rem)] max-w-[calc(100%-3.2rem)] flex-col gap-0 rounded-md p-0 shadow-[0_2px_15px] ring-0 shadow-black/16 sm:max-w-140',
+            'z-(--z-index-overlay) flex max-h-[calc(100%-4.8rem)] max-w-[calc(100%-3.2rem)] flex-col gap-0 rounded-md p-0 shadow-[0_2px_15px] ring-0 shadow-black/16 sm:max-w-140 *:[form]:flex *:[form]:min-h-0 *:[form]:flex-col',
             className,
           )}
           {...props}

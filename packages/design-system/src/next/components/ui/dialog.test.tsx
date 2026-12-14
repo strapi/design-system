@@ -227,6 +227,24 @@ describe('Dialog', () => {
     expect(document.querySelector('[data-slot="dialog-footer"]')).toHaveClass('shrink-0');
   });
 
+  it('scrolls a tall body when a form wraps the content', () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Close">
+          <form>
+            <DialogHeader>
+              <DialogTitle>Delete the space?</DialogTitle>
+            </DialogHeader>
+            <DialogBody>You cannot undo this action.</DialogBody>
+            <DialogFooter />
+          </form>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole('dialog')).toHaveClass('*:[form]:flex', '*:[form]:min-h-0', '*:[form]:flex-col');
+  });
+
   it('puts the close button in the middle of the header bar', () => {
     render(
       <Dialog defaultOpen>
