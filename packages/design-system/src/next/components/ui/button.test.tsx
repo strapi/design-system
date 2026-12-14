@@ -61,13 +61,13 @@ describe('Button cursor', () => {
 });
 
 describe('Button motion and weight', () => {
-  it('animates only its colours, at 120 ms with the easeOutQuad curve, when motion is allowed', () => {
+  it('animates only its colours and its brightness, at 120 ms with the easeOutQuad curve, when motion is allowed', () => {
     render(<Button>Save</Button>);
 
     const button = screen.getByRole('button', { name: 'Save' });
 
     expect(button).toHaveClass(
-      'motion-safe:transition-colors',
+      'motion-safe:transition-[color,background-color,border-color,filter]',
       'motion-safe:duration-120',
       'motion-safe:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]',
     );
@@ -92,53 +92,37 @@ describe('Button motion and weight', () => {
 
 describe('Button variant colours', () => {
   it.each([
-    [
-      'default',
-      [
-        'bg-button-primary',
-        'text-primary-foreground',
-        'hover:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_5%)]',
-        'active:bg-[color-mix(in_oklab,var(--button-primary),var(--primary-foreground)_10%)]',
-      ],
-    ],
-    [
-      'destructive',
-      [
-        'bg-destructive',
-        'text-background',
-        'hover:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_3%)]',
-        'active:bg-[color-mix(in_oklab,var(--destructive),var(--primary-foreground)_6%)]',
-      ],
-    ],
+    ['default', ['bg-button-primary', 'text-primary-foreground', 'hover:brightness-110', 'active:brightness-125']],
+    ['destructive', ['bg-destructive', 'text-background', 'hover:brightness-110', 'active:brightness-120']],
     [
       'secondary',
       [
-        'border-border',
+        'border-secondary-foreground/25',
         'bg-secondary',
         'text-secondary-foreground',
-        'hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_3%)]',
-        'active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_5%)]',
+        'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
+        'active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_10%)]',
       ],
     ],
-    [
-      'outline',
-      [
-        'hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)]',
-        'active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)]',
-        'dark:hover:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)]',
-        'dark:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
-      ],
-    ],
+    ['outline', ['hover:bg-muted', 'active:bg-input', 'dark:hover:bg-input/50', 'dark:active:bg-input/70']],
     ['ghost', ['hover:bg-foreground/5', 'active:bg-foreground/10']],
-    ['ghost-destructive', ['hover:bg-destructive/5', 'dark:hover:bg-destructive/10']],
+    [
+      'ghost-destructive',
+      [
+        'hover:bg-destructive/5',
+        'active:bg-destructive/8',
+        'dark:hover:bg-destructive/10',
+        'dark:active:bg-destructive/15',
+      ],
+    ],
   ] as const)('gives the %s variant its rest, hover and press colours', (variant, classes) => {
     render(<Button variant={variant}>Save</Button>);
 
     expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(...classes);
   });
 
-  it.each(['ghost-destructive', 'link'] as const)('keeps the hover look of the %s variant on press', (variant) => {
-    render(<Button variant={variant}>Save</Button>);
+  it('keeps the hover look of the link variant on press', () => {
+    render(<Button variant="link">Save</Button>);
 
     expect(screen.getByRole('button', { name: 'Save' }).className).not.toMatch(/(^|\s|:)active:/);
   });
@@ -148,13 +132,22 @@ describe('Button variant colours', () => {
     [
       'outline',
       [
-        'aria-expanded:bg-[color-mix(in_oklab,var(--background),var(--foreground)_5%)]',
-        'aria-expanded:active:bg-[color-mix(in_oklab,var(--background),var(--foreground)_10%)]',
-        'dark:aria-expanded:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_5%)]',
-        'dark:aria-expanded:active:bg-[color-mix(in_oklab,var(--input)_30%,var(--foreground)_10%)]',
+        'aria-expanded:bg-muted',
+        'aria-expanded:active:bg-input',
+        'dark:aria-expanded:bg-input/50',
+        'dark:aria-expanded:active:bg-input/70',
       ],
     ],
     ['ghost', ['aria-expanded:bg-foreground/5', 'aria-expanded:active:bg-foreground/10']],
+    [
+      'ghost-destructive',
+      [
+        'aria-expanded:bg-destructive/5',
+        'aria-expanded:active:bg-destructive/8',
+        'dark:aria-expanded:bg-destructive/10',
+        'dark:aria-expanded:active:bg-destructive/15',
+      ],
+    ],
   ] as const)('gives an open %s trigger its hover colour and its press colour', (variant, classes) => {
     render(
       <Button variant={variant} aria-expanded>
