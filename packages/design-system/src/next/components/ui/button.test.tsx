@@ -25,4 +25,13 @@ describe('Button', () => {
 
     expect(ref.current).toBe(screen.getByRole('button'));
   });
+
+  it('gives the sm size the text-xs step', () => {
+    render(<Button size="sm">Save</Button>);
+
+    const button = screen.getByRole('button');
+
+    expect(button).toHaveClass('text-xs');
+    expect(button).not.toHaveClass('text-sm');
+  });
 });
