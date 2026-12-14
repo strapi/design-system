@@ -61,18 +61,19 @@ describe('Button cursor', () => {
 });
 
 describe('Button motion and weight', () => {
-  it('animates only its colours and its brightness, at 120 ms with the easeOutQuad curve, when motion is allowed', () => {
+  it('animates only its colours, at 120 ms with the easeOutQuad curve, when motion is allowed', () => {
     render(<Button>Save</Button>);
 
     const button = screen.getByRole('button', { name: 'Save' });
 
     expect(button).toHaveClass(
-      'motion-safe:transition-[color,background-color,border-color,filter]',
+      'motion-safe:transition-colors',
       'motion-safe:duration-120',
       'motion-safe:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]',
     );
     // The initial transition-property is `all`, so a duration without motion-safe animates every property
     expect(button.className).not.toMatch(/(^|\s)(transition-all|duration-\S+|ease-\S+)(\s|$)/);
+    expect(button.className).not.toMatch(/filter|brightness/);
   });
 
   it('does not move on press', () => {
@@ -92,15 +93,31 @@ describe('Button motion and weight', () => {
 
 describe('Button variant colours', () => {
   it.each([
-    ['default', ['bg-button-primary', 'text-primary-foreground', 'hover:brightness-110', 'active:brightness-125']],
-    ['destructive', ['bg-destructive', 'text-background', 'hover:brightness-110', 'active:brightness-120']],
+    [
+      'default',
+      [
+        'bg-button-primary',
+        'text-primary-foreground',
+        'hover:bg-[color-mix(in_srgb,var(--button-primary),white_20%)]',
+        'active:bg-[color-mix(in_srgb,var(--button-primary),white_10%)]',
+      ],
+    ],
+    [
+      'destructive',
+      [
+        'bg-destructive',
+        'text-background',
+        'hover:bg-[color-mix(in_srgb,var(--destructive),white_20%)]',
+        'active:bg-[color-mix(in_srgb,var(--destructive),white_10%)]',
+      ],
+    ],
     [
       'success',
       [
         'bg-success',
         'text-background',
-        'hover:brightness-110',
-        'active:brightness-120',
+        'hover:bg-[color-mix(in_srgb,var(--success),white_20%)]',
+        'active:bg-[color-mix(in_srgb,var(--success),white_10%)]',
         'focus-visible:border-success/40',
         'focus-visible:ring-success/20',
         'dark:focus-visible:ring-success/40',
@@ -175,5 +192,16 @@ describe('Button variant colours', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Open' })).toHaveClass(...classes);
+  });
+});
+
+describe('Button padding', () => {
+  it.each(['default', 'sm', 'lg'] as const)('gives the %s size the padding and gap of the old Button', (size) => {
+    render(<Button size={size}>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toHaveClass('px-4', 'gap-2');
+    expect(button.className).not.toMatch(/has-data-\[icon=/);
   });
 });

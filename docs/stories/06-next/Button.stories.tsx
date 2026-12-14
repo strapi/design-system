@@ -1,7 +1,6 @@
 import { Fragment, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 
 import { Meta, StoryObj } from '@storybook/react-vite';
-import { Button as OldButton } from '@strapi/design-system';
 import { Button, buttonVariants } from '@strapi/design-system/next';
 import { fn } from 'storybook/test';
 
@@ -187,71 +186,4 @@ export const AllVariantsAndSizes = {
     controls: { disable: true },
   },
   name: 'all variants and sizes',
-} satisfies Story;
-
-const OLD_AND_NEW: Array<{
-  label: string;
-  old?: ComponentProps<typeof OldButton>['variant'];
-  next: Variant;
-}> = [
-  { label: 'default / default', old: 'default', next: 'default' },
-  { label: 'danger / destructive', old: 'danger', next: 'destructive' },
-  { label: 'success / success', old: 'success', next: 'success' },
-  { label: 'secondary / secondary', old: 'secondary', next: 'secondary' },
-  { label: 'tertiary / outline', old: 'tertiary', next: 'outline' },
-  { label: 'ghost / ghost', old: 'ghost', next: 'ghost' },
-  { label: 'none / ghost-destructive', next: 'ghost-destructive' },
-  { label: 'none / link', next: 'link' },
-];
-
-const OldButtonOrNone = ({
-  variant,
-  disabled,
-}: {
-  variant?: ComponentProps<typeof OldButton>['variant'];
-  disabled?: boolean;
-}) =>
-  variant ? (
-    <OldButton variant={variant} disabled={disabled}>
-      submit
-    </OldButton>
-  ) : (
-    <span style={VARIANT_STYLE}>none</span>
-  );
-
-export const OldAndNewSystem = {
-  render: () => (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(5, auto)',
-        gap: '1.6rem',
-        alignItems: 'center',
-        justifyContent: 'start',
-        justifyItems: 'start',
-      }}
-    >
-      <span style={HEADER_STYLE}>old / new variant</span>
-      <span style={HEADER_STYLE}>the old system</span>
-      <span style={HEADER_STYLE}>the new system</span>
-      <span style={HEADER_STYLE}>the old system, disabled</span>
-      <span style={HEADER_STYLE}>the new system, disabled</span>
-      {OLD_AND_NEW.map(({ label, old, next }) => (
-        <Fragment key={label}>
-          <span style={VARIANT_STYLE}>{label}</span>
-          <OldButtonOrNone variant={old} />
-          <Button variant={next}>submit</Button>
-          <OldButtonOrNone variant={old} disabled />
-          <Button variant={next} disabled>
-            submit
-          </Button>
-        </Fragment>
-      ))}
-    </div>
-  ),
-  parameters: {
-    chromatic: SNAPSHOT_LIGHT_AND_DARK,
-    controls: { disable: true },
-  },
-  name: 'old and new system',
 } satisfies Story;
