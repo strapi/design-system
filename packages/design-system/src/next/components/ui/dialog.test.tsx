@@ -192,7 +192,7 @@ describe('Dialog', () => {
     expect(overlay).not.toHaveClass('bg-black/10', 'supports-backdrop-filter:backdrop-blur-xs');
   });
 
-  it('opens 24px from the top, 560px wide, and keeps a 16px gap to the viewport edges', () => {
+  it('opens centred, 560px wide, and keeps a 16px gap to the viewport edges', () => {
     render(
       <Dialog defaultOpen>
         <DialogContent closeLabel="Close">
@@ -203,8 +203,8 @@ describe('Dialog', () => {
 
     const content = screen.getByRole('dialog');
 
-    expect(content).toHaveClass('top-6', 'translate-y-0', 'max-w-[calc(100%-3.2rem)]', 'sm:max-w-140');
-    expect(content).not.toHaveClass('top-1/2', '-translate-y-1/2', 'max-w-[calc(100%-2rem)]', 'sm:max-w-md');
+    expect(content).toHaveClass('top-1/2', '-translate-y-1/2', 'max-w-[calc(100%-3.2rem)]', 'sm:max-w-140');
+    expect(content).not.toHaveClass('top-6', 'translate-y-0', 'max-w-[calc(100%-2rem)]', 'sm:max-w-md');
   });
 
   it('scrolls a tall body between its header and its footer', () => {

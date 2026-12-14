@@ -28,8 +28,7 @@ const DialogOverlay = React.forwardRef<HTMLDivElement, DialogPrimitive.Backdrop.
         data-slot="dialog-overlay"
         className={cn(
           'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
-          'z-(--z-index-overlay)',
-          'bg-black/20 supports-backdrop-filter:backdrop-blur-none',
+          'z-(--z-index-overlay) bg-black/20 supports-backdrop-filter:backdrop-blur-none',
           className,
         )}
         {...props}
@@ -51,10 +50,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           data-slot="dialog-content"
           className={cn(
             'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
-            'z-(--z-index-overlay)',
-            'max-w-[calc(100%-3.2rem)]',
-            'top-6 flex max-h-[calc(100%-4.8rem)] translate-y-0 flex-col gap-0 p-0 sm:max-w-140',
-            'rounded-md shadow-[0_2px_15px] ring-0 shadow-black/16',
+            'z-(--z-index-overlay) flex max-h-[calc(100%-4.8rem)] max-w-[calc(100%-3.2rem)] flex-col gap-0 rounded-md p-0 shadow-[0_2px_15px] ring-0 shadow-black/16 sm:max-w-140',
             className,
           )}
           {...props}
@@ -85,8 +81,7 @@ const DialogHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithou
         data-slot="dialog-header"
         className={cn(
           'flex flex-col gap-2',
-          'min-h-14 shrink-0 flex-row items-center justify-between rounded-t-md border-b border-border bg-muted py-3 pr-16 pl-6',
-          'dark:border-accent',
+          'min-h-14 shrink-0 flex-row items-center justify-between rounded-t-md border-b border-border bg-muted py-3 pr-16 pl-6 dark:border-accent',
           className,
         )}
         {...props}
@@ -119,8 +114,7 @@ const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
         data-slot="dialog-footer"
         className={cn(
           'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
-          'shrink-0 flex-row justify-between rounded-b-md border-t border-border bg-muted px-6 py-4 sm:justify-between',
-          'dark:border-accent',
+          'shrink-0 flex-row justify-between rounded-b-md border-t border-border bg-muted px-6 py-4 sm:justify-between dark:border-accent',
           className,
         )}
         {...props}
