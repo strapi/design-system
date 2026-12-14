@@ -18,6 +18,8 @@ const buttonVariants = cva(
           'hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 aria-expanded:bg-foreground/5 aria-expanded:text-foreground aria-expanded:active:bg-foreground/10',
         destructive:
           'bg-destructive text-background hover:brightness-110 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:brightness-120 dark:focus-visible:ring-destructive/40',
+        success:
+          'bg-success text-background hover:brightness-110 focus-visible:border-success/40 focus-visible:ring-success/20 active:brightness-120 dark:focus-visible:ring-success/40',
         'ghost-destructive':
           'text-destructive hover:bg-destructive/5 hover:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:bg-destructive/8 aria-expanded:bg-destructive/5 aria-expanded:text-destructive aria-expanded:active:bg-destructive/8 dark:hover:bg-destructive/10 dark:focus-visible:ring-destructive/40 dark:active:bg-destructive/15 dark:aria-expanded:bg-destructive/10 dark:aria-expanded:active:bg-destructive/15',
         link: 'text-primary underline-offset-4 hover:underline',

@@ -25,6 +25,7 @@ The Button looks and moves like the Button of the old system. It shows a pointer
 
 - `default` has the fill of the old primary Button, #4945ff in both colour schemes. It comes from the component token `--button-primary`, so links, focus rings and checked radios keep `--primary`.
 - `destructive` has a solid red fill, as the old danger Button. Its text has the page background colour: white in the light colour scheme, dark in the dark colour scheme.
+- `success` has a solid green fill, as the old success Button, with the same text colour as `destructive`.
 - `secondary` has purple text and a purple border, as the old secondary Button. Its fill is pale purple in the light colour scheme and dark in the dark colour scheme.
 
 On hover and on press, a fill (`default`, `destructive`) gets brighter in both colour schemes. `secondary`, `outline` and `ghost` move toward the text colour: darker in the light colour scheme, lighter in the dark colour scheme. `ghost-destructive` gets a deeper red tint. Press goes one step further than hover. `link` shows only its underline. An open trigger keeps its hover colour, and a press on it still shows. The text has a contrast of 4.5:1 or more at rest. On hover and on press it can dip below 4.5:1, as in the old system: for example, white on the light `destructive` fill is 3.76:1 on press.

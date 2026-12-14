@@ -95,6 +95,18 @@ describe('Button variant colours', () => {
     ['default', ['bg-button-primary', 'text-primary-foreground', 'hover:brightness-110', 'active:brightness-125']],
     ['destructive', ['bg-destructive', 'text-background', 'hover:brightness-110', 'active:brightness-120']],
     [
+      'success',
+      [
+        'bg-success',
+        'text-background',
+        'hover:brightness-110',
+        'active:brightness-120',
+        'focus-visible:border-success/40',
+        'focus-visible:ring-success/20',
+        'dark:focus-visible:ring-success/40',
+      ],
+    ],
+    [
       'secondary',
       [
         'border-secondary-foreground/25',

@@ -19,6 +19,7 @@ const VARIANT_KEYS = {
   secondary: true,
   ghost: true,
   destructive: true,
+  success: true,
   'ghost-destructive': true,
   link: true,
 } satisfies Record<Variant, true>;
@@ -195,6 +196,7 @@ const OLD_AND_NEW: Array<{
 }> = [
   { label: 'default / default', old: 'default', next: 'default' },
   { label: 'danger / destructive', old: 'danger', next: 'destructive' },
+  { label: 'success / success', old: 'success', next: 'success' },
   { label: 'secondary / secondary', old: 'secondary', next: 'secondary' },
   { label: 'tertiary / outline', old: 'tertiary', next: 'outline' },
   { label: 'ghost / ghost', old: 'ghost', next: 'ghost' },
