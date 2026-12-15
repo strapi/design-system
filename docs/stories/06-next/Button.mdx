@@ -19,16 +19,24 @@ import { Button } from '@strapi/design-system/next';
 
 <Canvas of={ButtonStories.AllVariantsAndSizes} layout="fullscreen" sourceState="none" />
 
-## Next to the old system
+## Look and states
 
-The Button looks and moves like the Button of the old system. It shows a pointer, except when it is disabled. It animates only its colours, in 120 ms, and only when the user allows motion. It does not move on press. Its text is semibold.
+The Button shows a pointer, except when it is disabled. It animates only its colours, in 120 ms, and only when the user allows motion. It does not move on press. Its text is semibold.
 
-- `default` has the fill of the old primary Button, #4945ff in both colour schemes. It comes from the component token `--button-primary`, so links, focus rings and checked radios keep `--primary`.
-- `destructive` has a solid red fill, as the old danger Button. Its text has the page background colour: white in the light colour scheme, dark in the dark colour scheme.
-- `success` has a solid green fill, as the old success Button, with the same text colour as `destructive`.
-- `secondary` has purple text and a purple border in both colour schemes. The old secondary Button has a purple border in the light colour scheme and a grey border in the dark colour scheme. Its fill is pale purple in the light colour scheme and dark in the dark colour scheme.
+- `default` has a purple fill from the component token `--button-primary`, the same in both colour schemes. Links, focus rings and checked radios use `--primary`.
+- `destructive` has a solid red fill. Its text has the page background colour: white in the light colour scheme, dark in the dark colour scheme.
+- `success` has a solid green fill, with the same text colour as `destructive`.
+- `secondary` has purple text and a purple border. Its fill is pale purple in the light colour scheme and dark in the dark colour scheme.
 
-A fill (`default`, `destructive`, `success`) gets lighter on hover, with 20% white mixed into its colour, and goes back halfway on press, with 10% white. This is the same in both colour schemes. `secondary`, `outline` and `ghost` move toward the text colour: darker in the light colour scheme, lighter in the dark colour scheme. `ghost-destructive` gets a deeper red tint. On these surfaces, press goes one step further than hover. `link` shows only its underline. An open `outline`, `ghost`, `ghost-destructive` or `secondary` trigger keeps its hover colour, and a press on it still shows. The text has a contrast of 4.5:1 or more at rest. On hover and on press it can dip below 4.5:1, as in the old system: for example, white on the light `success` fill is 3.38:1 on hover.
+On hover and press:
+
+- A fill (`default`, `destructive`, `success`) gets lighter on hover, with 20% white mixed into its colour, and goes back halfway on press, with 10% white. This is the same in both colour schemes.
+- `secondary`, `outline` and `ghost` move toward the text colour: darker in the light colour scheme, lighter in the dark colour scheme. Press goes one step further than hover.
+- `ghost-destructive` gets a red tint on hover and a deeper one on press.
+- `link` shows only its underline.
+- An open `outline`, `ghost`, `ghost-destructive` or `secondary` trigger keeps its hover colour, and a press on it still shows.
+
+The text has a contrast of 4.5:1 or more at rest. On hover and on press it can dip below 4.5:1: for example, white on the light `success` fill is 3.38:1 on hover.
 
 ## Props
 
