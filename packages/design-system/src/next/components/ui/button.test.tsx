@@ -196,7 +196,7 @@ describe('Button variant colours', () => {
 });
 
 describe('Button padding', () => {
-  it.each(['default', 'sm', 'lg'] as const)('gives the %s size the padding and gap of the old Button', (size) => {
+  it.each(['default', 'sm', 'lg'] as const)('gives the %s size 16px padding and an 8px gap', (size) => {
     render(<Button size={size}>Save</Button>);
 
     const button = screen.getByRole('button', { name: 'Save' });
