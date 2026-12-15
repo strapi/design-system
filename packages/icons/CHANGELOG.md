@@ -1,5 +1,11 @@
 # @strapi/icons
 
+## 2.6.0
+
+### Minor Changes
+
+- [#2134](https://github.com/strapi/design-system/pull/2134) [`6446ea9`](https://github.com/strapi/design-system/commit/6446ea9f54a598e7edd3c0d90af0142a08c4e354) Thanks [@valfur03](https://github.com/valfur03)! - feat: add `TrashIcon`, `LockIcon` and `HouseIcon` to `@strapi/icons/regular`
+
 ## 2.5.0
 
 ### Patch Changes
