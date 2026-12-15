@@ -56,7 +56,9 @@ beforeAll(async () => {
     readFile(tailwindThemePath, 'utf8'),
   ]);
 
-  stylesheet = parse(compiler.build(['bg-primary', 'data-horizontal:h-px', 'data-open:animate-in']));
+  stylesheet = parse(
+    compiler.build(['bg-primary', 'bg-button-primary', 'bg-success', 'data-horizontal:h-px', 'data-open:animate-in']),
+  );
   source = parse(sourceCss);
   tokens = parse(tokensCss);
   tailwindTheme = parse(tailwindThemeCss);
@@ -92,6 +94,26 @@ describe('the compiled stylesheet', () => {
     expect(rules).toHaveLength(1);
     expect(rules[0].selector).toContain('[data-orientation="horizontal"]');
     expect(properties(rules[0], /^height$/).get('height')).toBe('1px');
+  });
+
+  it('compiles the component token --button-primary to a background', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules('.bg-button-primary', (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(properties(rules[0], /^background-color$/).get('background-color')).toBe('var(--button-primary)');
+  });
+
+  it('compiles the success fill of the Button to a background', () => {
+    const rules: Rule[] = [];
+    stylesheet.walkRules('.bg-success', (rule) => {
+      rules.push(rule);
+    });
+
+    expect(rules).toHaveLength(1);
+    expect(properties(rules[0], /^background-color$/).get('background-color')).toBe('var(--success)');
   });
 
   it('compiles the tw-animate-css animate-in utility', () => {
