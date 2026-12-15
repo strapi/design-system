@@ -77,7 +77,7 @@ ${css`
     border-spacing: 0;
   }
 
-  *:focus-visible {
+  *:focus-visible:not(:where([data-slot])) {
     outline: 2px solid ${({ theme }) => theme.colors.primary600};
     outline-offset: 2px;
   }

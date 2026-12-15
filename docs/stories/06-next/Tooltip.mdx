@@ -1,0 +1,27 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as TooltipStories from './Tooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+A short text that shows when the user hovers or focuses its trigger, built on the Base UI `Tooltip`.
+
+## Imports
+
+```js
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Put one `TooltipProvider` around the Tooltips of a page. Its `delay` sets the time before a Tooltip opens, and it is 500ms by default. The Tooltip opens above a `/next` Drawer and a `/next` Popover.
+
+Do not put the only name of a control in a Tooltip. Give the control an `aria-label` too.
+
+<Canvas of={TooltipStories.Base} />
+
+## Props
+
+<ArgTypes of={TooltipStories} />
