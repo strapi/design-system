@@ -33,7 +33,7 @@
     "@commitlint/config-conventional": "19.2.2",
     "@juggle/resize-observer": "3.4.0",
     "@shadcn/lint": "0.2.3",
-    "@storybook/addon-a11y": "9.1.19",
+    "@storybook/addon-a11y": "9.1.21",
     "@swc/core": "1.5.27",
     "@swc/jest": "0.2.36",
     "@testing-library/dom": "10.1.0",
@@ -65,5 +65,8 @@
   "packageManager": "yarn@3.6.4",
   "dependencies": {
     "@vueless/storybook-dark-mode": "9.0.6"
+  },
+  "resolutions": {
+    "cross-spawn@^5.1.0": "^6.0.10"
   }
 }

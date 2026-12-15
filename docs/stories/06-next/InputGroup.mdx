@@ -1,0 +1,81 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as InputGroupStories from './InputGroup.stories';
+
+<Meta of={InputGroupStories} />
+
+# InputGroup
+
+A text field with addons: icons, text or buttons next to the field.
+
+## Imports
+
+```js
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from '@strapi/design-system/next';
+```
+
+## Usage
+
+Put one control and one or more addons in the InputGroup. The control is an `InputGroupInput` or an `InputGroupTextarea`. They take the props of a native `input` and `textarea`. The InputGroup fills the width of its parent.
+
+Put the control before the addons in the code. The addons then come after the control in the tab order. The `align` prop of the addon sets where it shows.
+
+A click on an addon puts the focus on the input. A click on a button in the addon does not.
+
+<Canvas of={InputGroupStories.Base} />
+
+## Text addons
+
+Put an `InputGroupText` in the addon to show text.
+
+<Canvas of={InputGroupStories.TextAddons} />
+
+## Button addon
+
+Put an `InputGroupButton` in the addon to show a button. It takes the `variant` of the `Button`. Its `size` is `xs`, `sm`, `icon-xs` or `icon-sm`. Its `type` is `button`, so it does not submit the form. Give a button with only an icon an `aria-label`.
+
+<Canvas of={InputGroupStories.ButtonAddon} />
+
+## Alignment
+
+The `align` prop of the addon takes one of these values:
+
+- `inline-start`: before the control. This is the default.
+- `inline-end`: after the control.
+- `block-start`: above the control.
+- `block-end`: below the control.
+
+<Canvas of={InputGroupStories.InlineEnd} />
+
+<Canvas of={InputGroupStories.BlockStart} />
+
+<Canvas of={InputGroupStories.BlockEnd} />
+
+## With a textarea
+
+Use an `InputGroupTextarea` for text on many lines. A click on its addons does not put the focus on it.
+
+<Canvas of={InputGroupStories.WithTextarea} />
+
+## Disabled
+
+Set `disabled` on the control. Set `data-disabled="true"` on the InputGroup to dim the addons too.
+
+<Canvas of={InputGroupStories.Disabled} />
+
+## Invalid
+
+Set `aria-invalid` on the control to show the error colour on the InputGroup. Screen readers then announce the control as invalid.
+
+<Canvas of={InputGroupStories.Invalid} />
+
+## Props of the control
+
+<ArgTypes of={InputGroupStories} />

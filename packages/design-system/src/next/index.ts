@@ -7,4 +7,4 @@
 
 export * from './components/ui';
 export * from '../hooks/useColorScheme';
-export { cn } from './lib/utils';
+export { cn } from 'cn';

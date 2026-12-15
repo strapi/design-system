@@ -1,5 +1,23 @@
 # @strapi/icons
 
+## 2.6.0
+
+### Minor Changes
+
+- [#2134](https://github.com/strapi/design-system/pull/2134) [`6446ea9`](https://github.com/strapi/design-system/commit/6446ea9f54a598e7edd3c0d90af0142a08c4e354) Thanks [@valfur03](https://github.com/valfur03)! - feat: add `TrashIcon`, `LockIcon` and `HouseIcon` to `@strapi/icons/regular`
+
+## 2.5.0
+
+### Patch Changes
+
+- [#2111](https://github.com/strapi/design-system/pull/2111) [`473b4dd`](https://github.com/strapi/design-system/commit/473b4dd0368469a570aa610d83b74deca15d2665) Thanks [@valfur03](https://github.com/valfur03)! - fix: flip the regular `KeyIcon` horizontally
+
+## 2.4.0
+
+### Minor Changes
+
+- [#2108](https://github.com/strapi/design-system/pull/2108) [`2bd7606`](https://github.com/strapi/design-system/commit/2bd760695c680f549d51635e26df596689b12645) Thanks [@valfur03](https://github.com/valfur03)! - feat: add `UserIcon` and `KeyIcon` to `@strapi/icons/regular`
+
 ## 2.3.1
 
 ## 2.3.0

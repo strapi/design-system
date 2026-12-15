@@ -34,6 +34,7 @@ export default defineConfig({
     'react/set-state-in-effect': 'off',
     'react/incompatible-library': 'off',
     'jsx-a11y/prefer-tag-over-role': 'off',
+    'jsx-a11y/label-has-associated-control': ['error', { controlComponents: ['RadioGroupItem'] }],
     'eslint/no-underscore-dangle': 'off',
     'jest/no-disabled-tests': 'warn',
     'unicorn/consistent-function-scoping': [

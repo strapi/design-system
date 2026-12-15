@@ -21,3 +21,9 @@ Each `@strapi/icons` icon calls `useTheme()` from styled-components. So a test t
 ### Old DS components inside a `/next` overlay
 
 Old DS components that open a layer in a portal (e.g., a Select, a Popover, or an IconButton with its tooltip) do not work inside a `/next` overlay (e.g., a Drawer). Use `/next` components there. Old DS components without a layer (e.g., a TextInput) work.
+
+### A component token only where the old theme has one
+
+A component token is one of the tokens that belongs to one component, such as `--button-primary`. Add a component token only where the old theme has a component token. Today the old theme has three: `buttonPrimary600`, `buttonPrimary500` and `buttonNeutral0`. Name it `--<component>-<role>`, like the shadcn `--sidebar-*` tokens, and give it a value in `:root` and in `.dark` of `styles.css` and a `--color-*` line in `theme.css`. For other colours, use the role tokens.
+
+`--button-primary` is the component token added under this rule. It keeps the Button fill at #4945ff in the dark colour scheme, where `--primary` is #7b79ff.
