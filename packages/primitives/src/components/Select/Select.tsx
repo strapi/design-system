@@ -270,7 +270,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
         context.onValueChange(newValue);
       }
     });
-
+    const pointerTypeRef = React.useRef<React.PointerEvent['pointerType']>('touch');
     const handleOpen = () => {
       if (!isDisabled) {
         context.onOpenChange(true);
@@ -298,7 +298,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
           tabIndex={isDisabled ? undefined : 0}
           {...triggerProps}
           ref={composedRefs}
-          // Enable compatibility with native label or custom `Label` "click" for Safari:
+            // Enable compatibility with native label or custom `Label` "click" for Safari:
           onClick={composeEventHandlers(triggerProps.onClick, (event) => {
             // Whilst browsers generally have no issue focusing the trigger when clicking
             // on a label, Safari seems to struggle with the fact that there's no `onClick`.
@@ -306,8 +306,13 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
             // because we are preventing default in `onPointerDown` so effectively
             // this only runs for a label "click"
             event.currentTarget.focus();
+
+            if (pointerTypeRef.current !== 'mouse') {
+              handleOpen();
+            }
           })}
           onPointerDown={composeEventHandlers(triggerProps.onPointerDown, (event) => {
+            pointerTypeRef.current = event.pointerType;
             // prevent implicit pointer capture
             // https://www.w3.org/TR/pointerevents3/#implicit-pointer-capture
             const target = event.target as HTMLElement;
@@ -328,7 +333,11 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
 
             // only call handler if it's the left button (mousedown gets triggered by all mouse buttons)
             // but not when the control key is pressed (avoiding MacOS right click)
-            if (event.button === 0 && event.ctrlKey === false) {
+            if (
+              event.button === 0 &&
+              event.ctrlKey === false &&
+              event.pointerType === 'mouse'
+            ) {
               handleOpen();
               context.triggerPointerDownPosRef.current = {
                 x: Math.round(event.pageX),
@@ -1328,6 +1337,7 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
       Array.isArray(context.value) && Array.isArray(value) && value.some((v) => context.value?.includes(v));
     const [textValue, setTextValue] = React.useState(textValueProp ?? '');
     const [isFocused, setIsFocused] = React.useState(false);
+    const pointerTypeRef = React.useRef<React.PointerEvent['pointerType']>('mouse');
     const composedRefs = useComposedRefs(forwardedRef, (node) =>
       contentContext.itemRefCallback?.(node, value, disabled),
     );
@@ -1383,13 +1393,25 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
             ref={composedRefs}
             onFocus={composeEventHandlers(itemProps.onFocus, () => setIsFocused(true))}
             onBlur={composeEventHandlers(itemProps.onBlur, () => setIsFocused(false))}
-            onPointerUp={composeEventHandlers(itemProps.onPointerUp, handleSelect)}
+            onClick={composeEventHandlers(itemProps.onClick, () => {
+              if (pointerTypeRef.current !== 'mouse') {
+                handleSelect();
+              }
+            })}
+            onPointerDown={composeEventHandlers(itemProps.onPointerDown, (event) => {
+              pointerTypeRef.current = event.pointerType;
+            })}
+            onPointerUp={composeEventHandlers(itemProps.onPointerUp, () => {
+              if (pointerTypeRef.current === 'mouse') {
+                handleSelect();
+              }
+            })}
             onPointerMove={composeEventHandlers(itemProps.onPointerMove, (event) => {
+              pointerTypeRef.current = event.pointerType;
+
               if (disabled) {
                 contentContext.onItemLeave?.();
-              } else {
-                // even though safari doesn't support this option, it's acceptable
-                // as it only means it might scroll a few pixels when using the pointer.
+              } else if (pointerTypeRef.current === 'mouse') {
                 event.currentTarget.focus({ preventScroll: true });
               }
             })}
@@ -1408,6 +1430,7 @@ const SelectItem = React.forwardRef<SelectItemElement, SelectItemProps>(
               // prevent page scroll if using the space key to select an item
               if (event.key === ' ') event.preventDefault();
             })}
+
           />
         </Collection.ItemSlot>
       </SelectItemContextProvider>
