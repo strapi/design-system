@@ -56,7 +56,16 @@ const TooltipImpl = React.forwardRef<TooltipElement, TooltipProps>(
         delayDuration={delayDuration}
         disableHoverableContent={disableHoverableContent}
       >
-        <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+        <Tooltip.Trigger
+          asChild
+          onFocus={(event) => {
+            if (!(event.target as Element).matches(':focus-visible')) {
+              event.preventDefault();
+            }
+          }}
+        >
+          {children}
+        </Tooltip.Trigger>
         <Tooltip.Portal>
           <TooltipContent ref={forwardedRef} sideOffset={8} {...restProps}>
             <Typography variant="pi" fontWeight="bold">
