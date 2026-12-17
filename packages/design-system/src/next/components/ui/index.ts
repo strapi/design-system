@@ -11,5 +11,6 @@ export * from './label';
 export * from './popover';
 export * from './radio-group';
 export * from './separator';
+export * from './tabs';
 export * from './textarea';
 export * from './tooltip';
