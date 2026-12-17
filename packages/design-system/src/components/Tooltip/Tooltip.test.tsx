@@ -49,13 +49,11 @@ describe('Tooltip', () => {
       label: 'My tooltip',
     });
     const button = getByRole('button');
-    const matches = jest.spyOn(button, 'matches').mockImplementation((selector) => selector !== ':focus-visible');
+    jest.spyOn(button, 'matches').mockImplementation((selector) => selector !== ':focus-visible');
 
     await user.tab();
 
     expect(button).toHaveFocus();
     expect(queryByRole('tooltip', { name: 'My tooltip' })).not.toBeInTheDocument();
-
-    matches.mockRestore();
   });
 });
