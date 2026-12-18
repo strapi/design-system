@@ -43,4 +43,17 @@ describe('Tooltip', () => {
 
     expect(queryByRole('tooltip', { name: 'My tooltip' })).not.toBeInTheDocument();
   });
+
+  it('should stay closed when the trigger gets a focus that is not visible', async () => {
+    const { user, getByRole, queryByRole } = render({
+      label: 'My tooltip',
+    });
+    const button = getByRole('button');
+    jest.spyOn(button, 'matches').mockImplementation((selector) => selector !== ':focus-visible');
+
+    await user.tab();
+
+    expect(button).toHaveFocus();
+    expect(queryByRole('tooltip', { name: 'My tooltip' })).not.toBeInTheDocument();
+  });
 });
