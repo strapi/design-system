@@ -1,6 +1,7 @@
 export * from './avatar';
 export * from './badge';
 export * from './button';
+export * from './color-swatch';
 export * from './combobox';
 export * from './dialog';
 export * from './drawer';

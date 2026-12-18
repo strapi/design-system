@@ -1,0 +1,49 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ColorSwatchStories from './ColorSwatch.stories';
+
+<Meta of={ColorSwatchStories} />
+
+# ColorSwatch
+
+A control to pick one color from a fixed list, such as the color of a tag, a stage or a space. It is built on the Base UI `RadioGroup` and `Radio`. It has no label, error or selected value text. Compose it with the [Field](?path=/docs/next-field--docs) parts.
+
+## Imports
+
+```js
+import { ColorSwatchGroup, ColorSwatch } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give each `ColorSwatch` a `value` and a `color`. The `value` is what the group stores, so it can be a name or a hex. The `color` is any CSS color, including a CSS variable. Give each swatch an `aria-label` with the name of the color, and give the `ColorSwatchGroup` an `aria-label` or an `aria-labelledby`.
+
+The arrow keys move the check from one swatch to the next. The check icon turns black on a light color and white on a dark one.
+
+<Canvas of={ColorSwatchStories.Base} />
+
+### Controlled
+
+Set `value` and `onValueChange` on the `ColorSwatchGroup`. Put the group in a `FieldSet`, and show the selected name next to the `FieldLegend`. Point `aria-labelledby` on the group at the "Color" text only, and hide the selected name from screen readers with `aria-hidden`. A screen reader already reads the name of the checked swatch, so the group name must not change with each pick.
+
+<Canvas of={ColorSwatchStories.Controlled} />
+
+### Disabled
+
+Set `disabled` on a `ColorSwatch` to disable one color. Set `disabled` on the `ColorSwatchGroup` to disable every color.
+
+<Canvas of={ColorSwatchStories.Disabled} />
+
+## Accessibility
+
+- **Names:** give each `ColorSwatch` an `aria-label` with the name of the color. Without it, the swatch has no name.
+- **Color is not enough:** a user who cannot tell colors apart needs the name. Show the name of the selected color near the group, as in the controlled story. You can also set a `title` on each swatch.
+- **Contrast:** use opaque colors that have at least 3:1 contrast with the background. A swatch has no border, so a very light color can disappear on a white page. The check icon changes color on its own, but it needs an opaque color to do so.
+- **Errors:** the swatches have no invalid style. Put the message in a `FieldError`, and set `aria-invalid` and `aria-describedby` on the `ColorSwatchGroup`, not on each swatch. Set `required` on the group to mark it as required.
+- **Forms:** give the group a `name` to send its value with a native `<form>`.
+- **Keyboard:** Tab moves focus into the group, to the checked swatch. The arrow keys move focus and check the next swatch. Space checks the focused swatch. A disabled swatch cannot get focus.
+- **Layout:** the group has a `-m-1` margin, so the dots line up with the label. The focus ring and the hover shadow reach 4px outside it. Do not clip them with `overflow: hidden`.
+
+## Props
+
+<ArgTypes of={ColorSwatchStories} />
