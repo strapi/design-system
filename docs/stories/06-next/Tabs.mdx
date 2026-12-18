@@ -1,0 +1,47 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as TabsStories from './Tabs.stories';
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+A set of panels where the user shows one at a time, built on the Base UI `Tabs`. It looks like the [Tabs](?path=/docs/components-tabs--docs) of the old system.
+
+## Imports
+
+```js
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give each `TabsTrigger` a `value`, and give the same value to its `TabsContent`. Set `defaultValue` on `Tabs` to show a panel on the first render, or `value` and `onValueChange` to control it. Give the `TabsList` an `aria-label` to name the tabs.
+
+The left and right arrow keys move the focus from one tab to the next, and Enter or Space shows the panel of the focused tab. To show the panel as soon as its tab gets the focus, as the old Tabs did, set `activateOnFocus` on the `TabsList`.
+
+The default variant is the `regular` Tabs of the old system: the tabs share the width, and the active tab rises out of them. Its `TabsContent` has the background colour of the active tab.
+
+<Canvas of={TabsStories.Base} />
+
+### Line
+
+Set `variant="line"` on the `TabsList`. It is the `simple` Tabs of the old system: uppercase labels and a bar under the active tab.
+
+<Canvas of={TabsStories.Line} />
+
+### Disabled tab
+
+Set `disabled` on the `TabsTrigger`. Its label fades, and the user cannot select it.
+
+<Canvas of={TabsStories.DisabledTab} />
+
+### Invalid
+
+Set `data-invalid` on the `TabsTrigger` of a tab that holds a field with an error. Its label turns red, also when the tab is active. Set it on each tab that has an error.
+
+<Canvas of={TabsStories.Invalid} />
+
+## Props
+
+<ArgTypes of={TabsStories} />
