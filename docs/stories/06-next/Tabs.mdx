@@ -18,7 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@strapi/design-system/
 
 Give each `TabsTrigger` a `value`, and give the same value to its `TabsContent`. Set `defaultValue` on `Tabs` to show a panel on the first render, or `value` and `onValueChange` to control it. Give the `TabsList` an `aria-label` to name the tabs.
 
-The left and right arrow keys move the focus from one tab to the next. With `orientation="vertical"` on `Tabs`, the up and down arrow keys do.
+The left and right arrow keys move the focus from one tab to the next, and Enter or Space shows the panel of the focused tab. To show the panel as soon as its tab gets the focus, as the old Tabs did, set `activateOnFocus` on the `TabsList`.
 
 The default variant is the `regular` Tabs of the old system: the tabs share the width, and the active tab rises out of them. Its `TabsContent` has the background colour of the active tab.
 

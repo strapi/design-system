@@ -31,7 +31,7 @@ describe('Tabs', () => {
     expect(onValueChange).toHaveBeenCalledWith('media', expect.anything());
   });
 
-  it('moves the focus with the left and right arrow keys', async () => {
+  it('moves the focus with the left and right arrow keys and selects the tab on Enter', async () => {
     const user = userEvent.setup();
 
     render(
@@ -49,6 +49,29 @@ describe('Tabs', () => {
     await user.keyboard('{ArrowRight}');
 
     expect(screen.getByRole('tab', { name: 'Media' })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'Content' })).toHaveAttribute('aria-selected', 'true');
+
+    await user.keyboard('{Enter}');
+
+    expect(screen.getByRole('tab', { name: 'Media' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('selects the focused tab right away when the list has activateOnFocus', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Tabs defaultValue="content">
+        <TabsList aria-label="Settings" activateOnFocus>
+          <TabsTrigger value="content">Content</TabsTrigger>
+          <TabsTrigger value="media">Media</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+
+    await user.tab();
+    await user.keyboard('{ArrowRight}');
+
+    expect(screen.getByRole('tab', { name: 'Media' })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('moves the focus with the up and down arrow keys when it is vertical', async () => {

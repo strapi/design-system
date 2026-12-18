@@ -170,16 +170,19 @@ export const Invalid = {
   name: 'invalid',
   render: () => (
     <div style={{ display: 'grid', gap: '2.4rem' }}>
-      {(['default', 'line'] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="base">
-          <TabsList aria-label="Manage your attribute" variant={variant}>
-            <TabsTrigger value="base">Base</TabsTrigger>
-            <TabsTrigger value="advanced" data-invalid>
-              Advanced
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      ))}
+      {/* Each variant shows the invalid tab inactive, then active */}
+      {(['default', 'line'] as const).flatMap((variant) =>
+        ['base', 'advanced'].map((value) => (
+          <Tabs key={`${variant}-${value}`} defaultValue={value}>
+            <TabsList aria-label="Manage your attribute" variant={variant}>
+              <TabsTrigger value="base">Base</TabsTrigger>
+              <TabsTrigger value="advanced" data-invalid>
+                Advanced
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        )),
+      )}
     </div>
   ),
   parameters: {
