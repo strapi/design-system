@@ -1,5 +1,18 @@
 # @strapi/design-system
 
+## 2.7.0
+
+### Minor Changes
+
+- [#2138](https://github.com/strapi/design-system/pull/2138) [`091a5f0`](https://github.com/strapi/design-system/commit/091a5f0312505196c81d152820f9bcb0047f71ec) Thanks [@mathildeleg](https://github.com/mathildeleg)! - Add the `Tabs` component to `/next`, built on the Base UI `Tabs`. The `default` variant looks like the `regular` Tabs of the old system, and `line` like the `simple` one. Set `data-invalid` on a `TabsTrigger` to turn its label red, as `hasError` did in the old Tabs.
+
+### Patch Changes
+
+- [#2131](https://github.com/strapi/design-system/pull/2131) [`d9338da`](https://github.com/strapi/design-system/commit/d9338da58414f7826c55c6d8af642ebf645578b8) Thanks [@jhoward1994](https://github.com/jhoward1994)! - Fix `Combobox` arrow keys focusing the create item before the options. Options now come first, then the create item.
+
+- Updated dependencies [[`d9338da`](https://github.com/strapi/design-system/commit/d9338da58414f7826c55c6d8af642ebf645578b8)]:
+  - @strapi/ui-primitives@2.7.0
+
 ## 2.6.0
 
 ### Minor Changes

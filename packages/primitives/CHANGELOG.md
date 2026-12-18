@@ -1,5 +1,11 @@
 # @strapi/ui-primitives
 
+## 2.7.0
+
+### Patch Changes
+
+- [#2131](https://github.com/strapi/design-system/pull/2131) [`d9338da`](https://github.com/strapi/design-system/commit/d9338da58414f7826c55c6d8af642ebf645578b8) Thanks [@jhoward1994](https://github.com/jhoward1994)! - Fix `Combobox` arrow keys focusing the create item before the options. Options now come first, then the create item.
+
 ## 2.6.0
 
 ## 2.5.0
