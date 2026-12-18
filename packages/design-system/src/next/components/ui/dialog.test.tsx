@@ -188,7 +188,7 @@ describe('Dialog', () => {
 
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
 
-    expect(overlay).toHaveClass('bg-black/20', 'supports-backdrop-filter:backdrop-blur-none');
+    expect(overlay).toHaveClass('bg-foreground/20', 'supports-backdrop-filter:backdrop-blur-none');
     expect(overlay).not.toHaveClass('bg-black/10', 'supports-backdrop-filter:backdrop-blur-xs');
   });
 
