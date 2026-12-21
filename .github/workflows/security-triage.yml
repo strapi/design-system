@@ -50,7 +50,7 @@ on:
 
 env:
   # Model Claude uses for triage.
-  TRIAGE_MODEL: claude-opus-5-5
+  TRIAGE_MODEL: claude-sonnet-5-5
   # Cooling-off window: don't adopt a release younger than this many days (supply-chain
   # hedge against just-published / yanked releases). The publish job enforces it on
   # every new yarn.lock entry. Only the first patched version of a critical alert that
