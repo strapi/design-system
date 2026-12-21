@@ -28,7 +28,7 @@ const ColorSwatch = React.forwardRef<HTMLSpanElement, ColorSwatchProps>(({ class
       ref={ref}
       data-slot="color-swatch"
       className={cn(
-        'group/color-swatch relative flex size-9 shrink-0 items-center justify-center cursor-pointer rounded-full outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'group/color-swatch relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         className,
       )}
       {...props}
@@ -36,11 +36,11 @@ const ColorSwatch = React.forwardRef<HTMLSpanElement, ColorSwatchProps>(({ class
       <span
         data-slot="color-swatch-dot"
         style={{ '--swatch-color': color } as React.CSSProperties}
-        className="flex size-7 items-center justify-center rounded-full bg-(--swatch-color) forced-color-adjust-none motion-safe:transition motion-safe:duration-150 motion-safe:ease-out group-not-data-disabled/color-swatch:group-hover/color-swatch:scale-115 group-not-data-disabled/color-swatch:group-hover/color-swatch:shadow-md group-not-data-disabled/color-swatch:group-active/color-swatch:scale-105 group-focus-visible/color-swatch:outline-2 group-focus-visible/color-swatch:outline-offset-2 group-focus-visible/color-swatch:outline-primary"
+        className="flex size-7 items-center justify-center rounded-full bg-(--swatch-color) forced-color-adjust-none group-not-data-disabled/color-swatch:group-hover/color-swatch:scale-115 group-not-data-disabled/color-swatch:group-hover/color-swatch:shadow-md group-focus-visible/color-swatch:outline-2 group-focus-visible/color-swatch:outline-offset-2 group-focus-visible/color-swatch:outline-primary group-not-data-disabled/color-swatch:group-active/color-swatch:scale-105 motion-safe:transition motion-safe:duration-150 motion-safe:ease-out"
       >
         <RadioPrimitive.Indicator
           data-slot="color-swatch-indicator"
-          className="flex items-center justify-center text-[oklch(from_var(--swatch-color)_clamp(0,(0.6-l)*1000,1)_0_0)]"
+          className="flex items-center justify-center text-contrast-(color:--swatch-color)"
         >
           <CheckIcon className="size-3" />
         </RadioPrimitive.Indicator>
