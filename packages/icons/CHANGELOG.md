@@ -1,5 +1,11 @@
 # @strapi/icons
 
+## 2.7.0
+
+### Minor Changes
+
+- [#2137](https://github.com/strapi/design-system/pull/2137) [`b509261`](https://github.com/strapi/design-system/commit/b5092615031e7eb21035b024b0b141977dda8694) Thanks [@mariekirsch](https://github.com/mariekirsch)! - feat: add `Buildings` to `@strapi/icons`, and `BuildingsIcon`, `AsteriskIcon` and `CirclesFourIcon` to `@strapi/icons/regular`
+
 ## 2.6.0
 
 ### Minor Changes
