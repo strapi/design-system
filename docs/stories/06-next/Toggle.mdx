@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ToggleStories from './Toggle.stories';
+
+<Meta of={ToggleStories} />
+
+# Toggle
+
+A button that the user presses to turn one option on or off, built on the Base UI `Toggle`. For several options side by side, use the [ToggleGroup](?path=/docs/next-togglegroup--docs).
+
+## Imports
+
+```js
+import { Toggle } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Set `defaultPressed` to press the toggle on the first render, or `pressed` and `onPressedChange` to control it.
+
+<Canvas of={ToggleStories.Base} />
+
+### Variants
+
+Set `variant="outline"` to give the toggle a border. The `default` variant has no border, for a toolbar.
+
+<Canvas of={ToggleStories.Variants} />
+
+### With icon
+
+Put the icon before the label with `data-icon="inline-start"`, or after it with `data-icon="inline-end"`, so the toggle tightens its padding on that side. A toggle with only an icon needs an `aria-label`, which names what the toggle turns on.
+
+<Canvas of={ToggleStories.WithIcon} />
+
+### Disabled
+
+<Canvas of={ToggleStories.Disabled} />
+
+## Props
+
+<ArgTypes of={ToggleStories} />
