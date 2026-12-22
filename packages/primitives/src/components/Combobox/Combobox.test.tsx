@@ -12,30 +12,45 @@ const defaultOptions = [
 interface ComponentProps extends Combobox.RootProps {
   options?: Array<Pick<Combobox.ItemProps, 'value' | 'disabled'> & { label: string }>;
   hideCreatable?: boolean;
+  /**
+   * Renders the CreateItem after the Viewport (outside the collection slot),
+   * like the design-system Combobox does.
+   */
+  createItemOutsideViewport?: boolean;
 }
 
-const Component = ({ options = defaultOptions, hideCreatable = false, ...restProps }: ComponentProps) => (
-  <Combobox.Root {...restProps}>
-    <Combobox.Trigger>
-      <Combobox.TextInput placeholder="combobox test" />
-      <Combobox.Icon />
-    </Combobox.Trigger>
-    <Combobox.Portal>
-      <Combobox.Content>
-        <Combobox.Viewport>
-          {options.map(({ label, ...itemProps }) => (
-            <Combobox.Item key={label} {...itemProps}>
-              <Combobox.ItemText>{label}</Combobox.ItemText>
-              <Combobox.ItemIndicator>check</Combobox.ItemIndicator>
-            </Combobox.Item>
-          ))}
-          <Combobox.NoValueFound>No value found</Combobox.NoValueFound>
-          {!hideCreatable ? <Combobox.CreateItem>Create this option</Combobox.CreateItem> : null}
-        </Combobox.Viewport>
-      </Combobox.Content>
-    </Combobox.Portal>
-  </Combobox.Root>
-);
+const Component = ({
+  options = defaultOptions,
+  hideCreatable = false,
+  createItemOutsideViewport = false,
+  ...restProps
+}: ComponentProps) => {
+  const createItem = !hideCreatable ? <Combobox.CreateItem>Create this option</Combobox.CreateItem> : null;
+
+  return (
+    <Combobox.Root {...restProps}>
+      <Combobox.Trigger>
+        <Combobox.TextInput placeholder="combobox test" />
+        <Combobox.Icon />
+      </Combobox.Trigger>
+      <Combobox.Portal>
+        <Combobox.Content>
+          <Combobox.Viewport>
+            {options.map(({ label, ...itemProps }) => (
+              <Combobox.Item key={label} {...itemProps}>
+                <Combobox.ItemText>{label}</Combobox.ItemText>
+                <Combobox.ItemIndicator>check</Combobox.ItemIndicator>
+              </Combobox.Item>
+            ))}
+            <Combobox.NoValueFound>No value found</Combobox.NoValueFound>
+            {!createItemOutsideViewport ? createItem : null}
+          </Combobox.Viewport>
+          {createItemOutsideViewport ? createItem : null}
+        </Combobox.Content>
+      </Combobox.Portal>
+    </Combobox.Root>
+  );
+};
 
 const render = (props?: ComponentProps, renderOptions?: RenderOptions) => ({
   user: userEvent.setup({ document }),
@@ -1014,6 +1029,62 @@ describe('Combobox', () => {
       await user.click(getByRole('option', { name: 'Option 1' }));
 
       expect(getByRole('combobox')).toHaveValue('Option 1');
+    });
+  });
+
+  describe('CreateItem rendered outside the Viewport', () => {
+    const pressAndExpectHighlighted = async (
+      { user, getByRole }: ReturnType<typeof render>,
+      key: 'ArrowDown' | 'ArrowUp',
+      expectedOrder: string[],
+    ) => {
+      for (const name of expectedOrder) {
+        await user.keyboard(`[${key}]`);
+        expect(getByRole('option', { name })).toHaveAttribute('data-highlighted');
+      }
+    };
+
+    it('should visit the options in order, then the create item, then wrap around', async () => {
+      const result = render({ visible: true, createItemOutsideViewport: true });
+
+      await result.user.click(result.getByRole('combobox'));
+
+      /**
+       * see note above
+       */
+      result.getByRole('combobox').focus();
+
+      await pressAndExpectHighlighted(result, 'ArrowDown', [
+        'Option 1',
+        'Option 2',
+        'Option 3',
+        'Create this option',
+        'Option 1',
+      ]);
+      await pressAndExpectHighlighted(result, 'ArrowUp', ['Create this option', 'Option 3']);
+
+      expect(result.getByRole('combobox')).toHaveAttribute(
+        'aria-activedescendant',
+        result.getByRole('option', { name: 'Option 3' }).id,
+      );
+    });
+
+    it('should focus the create item first when there are no options', async () => {
+      const result = render({ visible: true, createItemOutsideViewport: true, options: [] });
+
+      await result.user.click(result.getByRole('combobox'));
+
+      /**
+       * see note above
+       */
+      result.getByRole('combobox').focus();
+
+      await pressAndExpectHighlighted(result, 'ArrowDown', ['Create this option']);
+
+      expect(result.getByRole('combobox')).toHaveAttribute(
+        'aria-activedescendant',
+        result.getByRole('option', { name: 'Create this option' }).id,
+      );
     });
   });
 });
