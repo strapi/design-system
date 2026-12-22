@@ -31,6 +31,14 @@ interface TooltipProps extends Tooltip.TooltipContentProps {
   open?: boolean;
 }
 
+const isFocusVisible = (element: Element) => {
+  try {
+    return element.matches(':focus-visible');
+  } catch {
+    return true;
+  }
+};
+
 const TooltipImpl = React.forwardRef<TooltipElement, TooltipProps>(
   (
     {
@@ -56,7 +64,16 @@ const TooltipImpl = React.forwardRef<TooltipElement, TooltipProps>(
         delayDuration={delayDuration}
         disableHoverableContent={disableHoverableContent}
       >
-        <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+        <Tooltip.Trigger
+          asChild
+          onFocus={(event) => {
+            if (!isFocusVisible(event.target as Element)) {
+              event.preventDefault();
+            }
+          }}
+        >
+          {children}
+        </Tooltip.Trigger>
         <Tooltip.Portal>
           <TooltipContent ref={forwardedRef} sideOffset={8} {...restProps}>
             <Typography variant="pi" fontWeight="bold">
