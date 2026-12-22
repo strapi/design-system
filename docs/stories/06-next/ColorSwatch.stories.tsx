@@ -5,22 +5,16 @@ import { ColorSwatch, ColorSwatchGroup, FieldLegend, FieldSet } from '@strapi/de
 import { default as outdent } from 'outdent';
 import { fn } from 'storybook/test';
 
+import { DEFAULT_PALETTE, REVIEW_WORKFLOWS_PALETTE, type PaletteColor } from './color-swatch-palettes';
+
 type ColorSwatchGroupArgs = ComponentProps<typeof ColorSwatchGroup>;
 
-const COLORS = [
-  { value: 'violet', name: 'Violet', color: '#7c3aed' },
-  { value: 'rose', name: 'Rose', color: '#f43f5e' },
-  { value: 'amber', name: 'Amber', color: '#f59e0b' },
-  { value: 'emerald', name: 'Emerald', color: '#10b981' },
-  { value: 'sky', name: 'Sky', color: '#0ea5e9' },
-];
-
-const toCode = (variable: string, colors: typeof COLORS) =>
+const toCode = (variable: string, colors: PaletteColor[]) =>
   `const ${variable} = [\n${colors
     .map(({ value, name, color }) => `  { value: '${value}', name: '${name}', color: '${color}' },`)
     .join('\n')}\n];`;
 
-const COLORS_CODE = toCode('colors', COLORS);
+const COLORS_CODE = toCode('colors', DEFAULT_PALETTE);
 
 const meta: Meta<ColorSwatchGroupArgs> = {
   title: 'Next/ColorSwatch',
@@ -29,7 +23,7 @@ const meta: Meta<ColorSwatchGroupArgs> = {
   argTypes: {
     defaultValue: {
       control: 'select',
-      options: COLORS.map((color) => color.value),
+      options: DEFAULT_PALETTE.map((color) => color.value),
       description: 'The value of the swatch that is checked on the first render.',
     },
     disabled: {
@@ -52,7 +46,7 @@ export const Base = {
   render: function Render(args) {
     return (
       <ColorSwatchGroup key={args.defaultValue} aria-label="Color" {...args}>
-        {COLORS.map((item) => (
+        {DEFAULT_PALETTE.map((item) => (
           <ColorSwatch key={item.value} value={item.value} color={item.color} aria-label={item.name} />
         ))}
       </ColorSwatchGroup>
@@ -85,7 +79,7 @@ export const Controlled = {
   render: function Render() {
     const id = useId();
     const [value, setValue] = useState('violet');
-    const selected = COLORS.find((item) => item.value === value);
+    const selected = DEFAULT_PALETTE.find((item) => item.value === value);
 
     return (
       <FieldSet>
@@ -96,7 +90,7 @@ export const Controlled = {
           </span>
         </FieldLegend>
         <ColorSwatchGroup aria-labelledby={`${id}-label`} value={value} onValueChange={setValue}>
-          {COLORS.map((item) => (
+          {DEFAULT_PALETTE.map((item) => (
             <ColorSwatch key={item.value} value={item.value} color={item.color} aria-label={item.name} />
           ))}
         </ColorSwatchGroup>
@@ -146,7 +140,7 @@ export const Disabled = {
     return (
       <div className="flex flex-col gap-4">
         <ColorSwatchGroup aria-label="One color disabled" defaultValue="violet">
-          {COLORS.map((item) => (
+          {DEFAULT_PALETTE.map((item) => (
             <ColorSwatch
               key={item.value}
               value={item.value}
@@ -157,7 +151,7 @@ export const Disabled = {
           ))}
         </ColorSwatchGroup>
         <ColorSwatchGroup aria-label="Every color disabled" defaultValue="violet" disabled>
-          {COLORS.map((item) => (
+          {DEFAULT_PALETTE.map((item) => (
             <ColorSwatch key={item.value} value={item.value} color={item.color} aria-label={item.name} />
           ))}
         </ColorSwatchGroup>
@@ -191,6 +185,38 @@ export const Disabled = {
                 ))}
               </ColorSwatchGroup>
             </>
+          );
+        `,
+      },
+    },
+  },
+} satisfies Story;
+
+export const ReviewWorkflowsPalette = {
+  name: 'review workflows palette (deprecated)',
+  render: function Render() {
+    return (
+      <ColorSwatchGroup aria-label="Stage color" defaultValue="primary600">
+        {REVIEW_WORKFLOWS_PALETTE.map((item) => (
+          <ColorSwatch key={item.value} value={item.value} color={item.color} aria-label={item.name} />
+        ))}
+      </ColorSwatchGroup>
+    );
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: outdent`
+          import { ColorSwatch, ColorSwatchGroup } from '@strapi/design-system/next';
+
+          ${toCode('stageColors', REVIEW_WORKFLOWS_PALETTE)}
+
+          export const StageColorPicker = () => (
+            <ColorSwatchGroup aria-label="Stage color" defaultValue="primary600">
+              {stageColors.map((item) => (
+                <ColorSwatch key={item.value} value={item.value} color={item.color} aria-label={item.name} />
+              ))}
+            </ColorSwatchGroup>
           );
         `,
       },
