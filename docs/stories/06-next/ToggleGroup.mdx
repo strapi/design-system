@@ -1,0 +1,51 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ToggleGroupStories from './ToggleGroup.stories';
+
+<Meta of={ToggleGroupStories} />
+
+# ToggleGroup
+
+A set of buttons that the user presses to turn an option on or off, built on the Base UI `ToggleGroup`.
+
+## Imports
+
+```js
+import { ToggleGroup, ToggleGroupItem } from '@strapi/design-system/next';
+```
+
+`Toggle` is the same button on its own, for one option outside a group.
+
+## Usage
+
+Give each `ToggleGroupItem` a `value`. The value of the group is an array of the values of the pressed items. Set `defaultValue` to press items on the first render, or `value` and `onValueChange` to control them. Give the `ToggleGroup` an `aria-label` to name the group, and give an item with only an icon an `aria-label` too.
+
+By default the user can press one item at a time, and can release it. Set `multiple` to let the user press more than one. The arrow keys move the focus from one item to the next.
+
+<Canvas of={ToggleGroupStories.Base} />
+
+### Variants
+
+Set `variant="outline"` and `spacing={0}` on the `ToggleGroup` to join the items into one bar. With a larger `spacing`, the outlined items stand apart. The `default` variant has no border, for a toolbar.
+
+<Canvas of={ToggleGroupStories.Variants} />
+
+### Sizes
+
+Set `size` on the `ToggleGroup` to `sm`, `default` or `lg`. The items take the size of their group.
+
+<Canvas of={ToggleGroupStories.Sizes} />
+
+### Multiple
+
+<Canvas of={ToggleGroupStories.Multiple} />
+
+### Disabled
+
+Set `disabled` on the `ToggleGroup` to disable every item, or on a `ToggleGroupItem` to disable that item only.
+
+<Canvas of={ToggleGroupStories.Disabled} />
+
+## Props
+
+<ArgTypes of={ToggleGroupStories} />
