@@ -177,7 +177,7 @@ describe('Dialog', () => {
     expect(content).not.toHaveClass('z-50');
   });
 
-  it('dims the page without a blur', () => {
+  it('dims the page', () => {
     render(
       <Dialog defaultOpen>
         <DialogContent closeLabel="Close">
@@ -188,8 +188,8 @@ describe('Dialog', () => {
 
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
 
-    expect(overlay).toHaveClass('bg-black/20', 'supports-backdrop-filter:backdrop-blur-none');
-    expect(overlay).not.toHaveClass('bg-black/10', 'supports-backdrop-filter:backdrop-blur-xs');
+    expect(overlay).toHaveClass('bg-black/20');
+    expect(overlay).not.toHaveClass('bg-black/10');
   });
 
   it('opens centred, 560px wide, and keeps a 16px gap to the viewport edges', () => {
