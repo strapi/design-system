@@ -1,5 +1,7 @@
 # @strapi/icons
 
+## 2.7.1
+
 ## 2.7.0
 
 ### Minor Changes
