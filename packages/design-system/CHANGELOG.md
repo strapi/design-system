@@ -1,5 +1,14 @@
 # @strapi/design-system
 
+## 2.7.1
+
+### Patch Changes
+
+- [#2143](https://github.com/strapi/design-system/pull/2143) [`7f1c5ee`](https://github.com/strapi/design-system/commit/7f1c5eee8fe333fa9cda31751bd5de6aeaf64885) Thanks [@valfur03](https://github.com/valfur03)! - The `/next` `Drawer` no longer blurs the page behind it.
+
+- Updated dependencies []:
+  - @strapi/ui-primitives@2.7.1
+
 ## 2.7.0
 
 ### Minor Changes
