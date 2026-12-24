@@ -5,6 +5,6 @@
  * Do not import './styles.css' here. The library build owns that file as its own entry
  */
 
-export * from './components/ui';
+export * from './components';
 export * from '../hooks/useColorScheme';
 export { cn } from 'cn';
