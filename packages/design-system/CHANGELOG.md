@@ -1,5 +1,18 @@
 # @strapi/design-system
 
+## 2.8.0
+
+### Minor Changes
+
+- [#2142](https://github.com/strapi/design-system/pull/2142) [`0909db8`](https://github.com/strapi/design-system/commit/0909db8495cf7702c84cb73481798fbd6b383d80) Thanks [@mathildeleg](https://github.com/mathildeleg)! - Add the `ToggleGroup` and `Toggle` components to `/next`, built on the Base UI `ToggleGroup` and `Toggle`.
+
+### Patch Changes
+
+- [#2143](https://github.com/strapi/design-system/pull/2143) [`7f1c5ee`](https://github.com/strapi/design-system/commit/7f1c5eee8fe333fa9cda31751bd5de6aeaf64885) Thanks [@valfur03](https://github.com/valfur03)! - The `/next` `Drawer` no longer blurs the page behind it.
+
+- Updated dependencies []:
+  - @strapi/ui-primitives@2.8.0
+
 ## 2.7.0
 
 ### Minor Changes
