@@ -19,39 +19,43 @@ const ToggleGroupContext = React.createContext<
   orientation: 'horizontal',
 });
 
-const ToggleGroup = React.forwardRef<
-  HTMLDivElement,
-  ToggleGroupPrimitive.Props &
-    VariantProps<typeof toggleVariants> & {
-      spacing?: number;
-      orientation?: 'horizontal' | 'vertical';
-    }
->(({ className, style, variant, size, spacing = 2, orientation = 'horizontal', children, ...props }, ref) => {
-  return (
-    <ToggleGroupPrimitive
-      ref={ref}
-      data-slot="toggle-group"
-      data-variant={variant}
-      data-size={size}
-      data-spacing={spacing}
-      data-orientation={orientation}
-      orientation={orientation}
-      // oxlint-disable-next-line shadcn/no-inline-styles -- The only property set here is `--gap`. The rule cannot check the style of the caller
-      style={(state) =>
-        ({ ...(typeof style === 'function' ? style(state) : style), '--gap': spacing }) as React.CSSProperties
-      }
-      className={cn(
-        'group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=0]:data-[variant=outline]:shadow-xs data-vertical:flex-col data-vertical:items-stretch',
-        className,
-      )}
-      {...props}
-    >
-      <ToggleGroupContext.Provider value={{ variant, size, spacing, orientation }}>
-        {children}
-      </ToggleGroupContext.Provider>
-    </ToggleGroupPrimitive>
-  );
-});
+type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Props<Value> &
+  VariantProps<typeof toggleVariants> & {
+    spacing?: number;
+    orientation?: 'horizontal' | 'vertical';
+  };
+
+// `forwardRef` drops the `Value` generic of the Base UI ToggleGroup, so the cast puts it back
+const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
+  ({ className, style, variant, size, spacing = 2, orientation = 'horizontal', children, ...props }, ref) => {
+    return (
+      <ToggleGroupPrimitive
+        ref={ref}
+        data-slot="toggle-group"
+        data-variant={variant}
+        data-size={size}
+        data-spacing={spacing}
+        data-orientation={orientation}
+        orientation={orientation}
+        // oxlint-disable-next-line shadcn/no-inline-styles -- The only property set here is `--gap`. The rule cannot check the style of the caller
+        style={(state) =>
+          ({ ...(typeof style === 'function' ? style(state) : style), '--gap': spacing }) as React.CSSProperties
+        }
+        className={cn(
+          'group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=0]:data-[variant=outline]:shadow-xs data-vertical:flex-col data-vertical:items-stretch',
+          className,
+        )}
+        {...props}
+      >
+        <ToggleGroupContext.Provider value={{ variant, size, spacing, orientation }}>
+          {children}
+        </ToggleGroupContext.Provider>
+      </ToggleGroupPrimitive>
+    );
+  },
+) as <Value extends string = string>(
+  props: ToggleGroupProps<Value> & React.RefAttributes<HTMLDivElement>,
+) => React.JSX.Element;
 
 const ToggleGroupItem = React.forwardRef<
   HTMLButtonElement,

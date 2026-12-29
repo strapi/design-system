@@ -26,6 +26,31 @@ describe('ToggleGroup', () => {
     expect(onValueChange).toHaveBeenCalledWith(['published'], expect.anything());
   });
 
+  it('keeps the type of its values when the caller controls it', async () => {
+    type Status = 'draft' | 'published';
+
+    const user = userEvent.setup();
+
+    // `test:ts` fails here if the ToggleGroup loses its `Value` generic
+    const Controlled = () => {
+      const [value, setValue] = React.useState<Status[]>(['draft']);
+
+      return (
+        <ToggleGroup aria-label="Status" value={value} onValueChange={setValue}>
+          <ToggleGroupItem value="draft">Draft</ToggleGroupItem>
+          <ToggleGroupItem value="published">Published</ToggleGroupItem>
+        </ToggleGroup>
+      );
+    };
+
+    render(<Controlled />);
+
+    await user.click(screen.getByRole('button', { name: 'Published' }));
+
+    expect(screen.getByRole('button', { name: 'Draft' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Published' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('keeps several items pressed when it is multiple', async () => {
     const user = userEvent.setup();
 
