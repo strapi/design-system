@@ -1,0 +1,70 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+
+import * as ColorSwatchStories from './ColorSwatch.stories';
+import { DEFAULT_PALETTE, REVIEW_WORKFLOWS_PALETTE, PaletteTable } from './color-swatch-palettes';
+
+<Meta of={ColorSwatchStories} />
+
+# ColorSwatch
+
+A control to pick one color from a fixed list, such as the color of a tag, a stage or a space. It is built on the Base UI `RadioGroup` and `Radio`. It has no label, error or selected value text. Compose it with the [Field](?path=/docs/next-field--docs) parts.
+
+## Imports
+
+```js
+import { ColorSwatchGroup, ColorSwatch } from '@strapi/design-system/next';
+```
+
+## Usage
+
+Give each `ColorSwatch` a `value` and a `color`. The `value` is what the group stores, so it can be a name or a hex. Take the `color` from one of the [palettes](#palettes). Give each swatch an `aria-label` with the name of the color, and give the `ColorSwatchGroup` an `aria-label` or an `aria-labelledby`.
+
+The arrow keys move the check from one swatch to the next. The check icon turns black on a light color and white on a dark one.
+
+<Canvas of={ColorSwatchStories.Base} />
+
+### Controlled
+
+Set `value` and `onValueChange` on the `ColorSwatchGroup`. Put the group in a `FieldSet`, and show the selected name next to the `FieldLegend`. Point `aria-labelledby` on the group at the "Color" text only, and hide the selected name from screen readers with `aria-hidden`. A screen reader already reads the name of the checked swatch, so the group name must not change with each pick.
+
+<Canvas of={ColorSwatchStories.Controlled} />
+
+### Disabled
+
+Set `disabled` on a `ColorSwatch` to disable one color. Set `disabled` on the `ColorSwatchGroup` to disable every color.
+
+<Canvas of={ColorSwatchStories.Disabled} />
+
+## Palettes
+
+Take the colors from one of these palettes. Do not add other colors. When two features use the same palette, they look the same and they use the same color names.
+
+### Default palette
+
+Use this palette for each new feature. Each color has a contrast of 4.9:1 or more with white. The hex values are the Tailwind v3 shades. Tailwind v4 changes them a little, so use the hex values, not the Tailwind variables.
+
+<PaletteTable colors={DEFAULT_PALETTE} tokenLabel="Tailwind shade" />
+
+### Review workflows palette (deprecated)
+
+{/* TODO v3: remove the deprecated review workflows palette */}
+
+The review workflow stages use this palette. It is deprecated, and the next major version of the design system will probably remove it. You can still use it in this version, but use the default palette for a new feature. The light colors, such as Lilac or White, have less than 3:1 contrast with a white page.
+
+<PaletteTable colors={REVIEW_WORKFLOWS_PALETTE} tokenLabel="Old theme token" />
+
+<Canvas of={ColorSwatchStories.ReviewWorkflowsPalette} />
+
+## Accessibility
+
+- **Names:** give each `ColorSwatch` an `aria-label` with the name of the color. Without it, the swatch has no name.
+- **Color is not enough:** a user who cannot tell colors apart needs the name. Show the name of the selected color near the group, as in the controlled story. You can also set a `title` on each swatch.
+- **Contrast:** use opaque colors that have at least 3:1 contrast with the background. The colors of the default palette do. A swatch has no border, so a very light color can disappear on a white page. The check icon changes color on its own, but it needs an opaque color to do so.
+- **Errors:** the swatches have no invalid style. Put the message in a `FieldError`, and set `aria-invalid` and `aria-describedby` on the `ColorSwatchGroup`, not on each swatch. Set `required` on the group to mark it as required.
+- **Forms:** give the group a `name` to send its value with a native `<form>`.
+- **Keyboard:** Tab moves focus into the group, to the checked swatch. The arrow keys move focus and check the next swatch. Space checks the focused swatch. A disabled swatch cannot get focus.
+- **Layout:** the group has a `-m-1` margin, so the dots line up with the label. The focus ring and the hover shadow reach 4px outside it. Do not clip them with `overflow: hidden`.
+
+## Props
+
+<ArgTypes of={ColorSwatchStories} />

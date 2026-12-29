@@ -187,3 +187,7 @@
     text-decoration: inherit;
   }
 }
+
+@utility text-contrast-* {
+  color: oklch(from --value(--color-*, [color]) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+}
